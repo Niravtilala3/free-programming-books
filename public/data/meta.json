@@ -1,0 +1,638 @@
+{
+  "totalResources": 10585,
+  "typeCounts": {
+    "books": 4734,
+    "courses": 4487,
+    "casts": 513,
+    "more": 851
+  },
+  "topCategories": [
+    {
+      "name": "JavaScript",
+      "count": 1029
+    },
+    {
+      "name": "Python",
+      "count": 824
+    },
+    {
+      "name": "Java",
+      "count": 479
+    },
+    {
+      "name": "HTML and CSS",
+      "count": 402
+    },
+    {
+      "name": "PHP",
+      "count": 340
+    },
+    {
+      "name": "C++",
+      "count": 235
+    },
+    {
+      "name": "C",
+      "count": 231
+    },
+    {
+      "name": "Machine Learning",
+      "count": 175
+    },
+    {
+      "name": "C#",
+      "count": 164
+    },
+    {
+      "name": "Ruby",
+      "count": 158
+    },
+    {
+      "name": "TypeScript",
+      "count": 155
+    },
+    {
+      "name": "Mathematics",
+      "count": 147
+    },
+    {
+      "name": "Git",
+      "count": 145
+    },
+    {
+      "name": "Go",
+      "count": 140
+    },
+    {
+      "name": "Android",
+      "count": 134
+    },
+    {
+      "name": "R",
+      "count": 129
+    },
+    {
+      "name": "Linux",
+      "count": 128
+    },
+    {
+      "name": "Language Agnostic",
+      "count": 128
+    },
+    {
+      "name": "Algorithms & Data Structures",
+      "count": 125
+    },
+    {
+      "name": "Rust",
+      "count": 107
+    },
+    {
+      "name": "Misc",
+      "count": 96
+    },
+    {
+      "name": "Data Science",
+      "count": 94
+    },
+    {
+      "name": "Nest.js",
+      "count": 90
+    },
+    {
+      "name": "Flutter",
+      "count": 87
+    },
+    {
+      "name": "Artificial Intelligence",
+      "count": 85
+    },
+    {
+      "name": "SQL",
+      "count": 80
+    },
+    {
+      "name": "Kotlin",
+      "count": 79
+    },
+    {
+      "name": "Cloud Computing",
+      "count": 74
+    },
+    {
+      "name": "Software Architecture",
+      "count": 70
+    },
+    {
+      "name": "Docker",
+      "count": 66
+    },
+    {
+      "name": "Web Development",
+      "count": 63
+    },
+    {
+      "name": "IDE and editors",
+      "count": 63
+    },
+    {
+      "name": "Databases",
+      "count": 62
+    },
+    {
+      "name": "Haskell",
+      "count": 60
+    },
+    {
+      "name": "Swift",
+      "count": 60
+    },
+    {
+      "name": "0 - 言語非依存",
+      "count": 60
+    },
+    {
+      "name": "Scala",
+      "count": 58
+    },
+    {
+      "name": "Security",
+      "count": 55
+    },
+    {
+      "name": "Competitive Programming",
+      "count": 55
+    },
+    {
+      "name": "Perl",
+      "count": 54
+    },
+    {
+      "name": "Programación",
+      "count": 52
+    },
+    {
+      "name": "Problem Sets",
+      "count": 50
+    },
+    {
+      "name": "Game Development",
+      "count": 49
+    },
+    {
+      "name": "Lisp",
+      "count": 47
+    },
+    {
+      "name": "Algorithms and Data Structures",
+      "count": 47
+    },
+    {
+      "name": "DevOps",
+      "count": 45
+    },
+    {
+      "name": "Networking",
+      "count": 44
+    },
+    {
+      "name": "Bash",
+      "count": 43
+    },
+    {
+      "name": "Deep Learning",
+      "count": 43
+    },
+    {
+      "name": "Dart",
+      "count": 42
+    }
+  ],
+  "topLanguages": [
+    {
+      "code": "en",
+      "name": "English",
+      "count": 2446
+    },
+    {
+      "code": "langs",
+      "name": "English (By Language)",
+      "count": 1641
+    },
+    {
+      "code": "subjects",
+      "name": "English (By Subject)",
+      "count": 815
+    },
+    {
+      "code": "pt_BR",
+      "name": "Portuguese (Brazil)",
+      "count": 545
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "count": 513
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "count": 406
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "count": 393
+    },
+    {
+      "code": "zh",
+      "name": "Chinese (Simplified)",
+      "count": 392
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "count": 377
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "count": 377
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "count": 343
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "count": 301
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "count": 205
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "count": 188
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "count": 180
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "count": 164
+    },
+    {
+      "code": "pl",
+      "name": "Polish",
+      "count": 137
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "count": 136
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "count": 123
+    },
+    {
+      "code": "tr",
+      "name": "Turkish",
+      "count": 105
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "count": 96
+    },
+    {
+      "code": "fa_IR",
+      "name": "Persian",
+      "count": 87
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "count": 87
+    },
+    {
+      "code": "cs",
+      "name": "Czech",
+      "count": 46
+    },
+    {
+      "code": "th",
+      "name": "Thai",
+      "count": 45
+    },
+    {
+      "code": "fi",
+      "name": "Finnish",
+      "count": 43
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian",
+      "count": 42
+    },
+    {
+      "code": "si",
+      "name": "Sinhala",
+      "count": 32
+    },
+    {
+      "code": "el",
+      "name": "Greek",
+      "count": 27
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "count": 24
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "count": 24
+    },
+    {
+      "code": "my",
+      "name": "my",
+      "count": 23
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian",
+      "count": 22
+    },
+    {
+      "code": "he",
+      "name": "Hebrew",
+      "count": 20
+    },
+    {
+      "code": "sv",
+      "name": "Swedish",
+      "count": 20
+    },
+    {
+      "code": "ne",
+      "name": "Nepali",
+      "count": 19
+    },
+    {
+      "code": "et",
+      "name": "Estonian",
+      "count": 18
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian",
+      "count": 17
+    },
+    {
+      "code": "nl",
+      "name": "Dutch",
+      "count": 13
+    },
+    {
+      "code": "pt_PT",
+      "name": "Portuguese (Portugal)",
+      "count": 13
+    },
+    {
+      "code": "ro",
+      "name": "Romanian",
+      "count": 12
+    },
+    {
+      "code": "km",
+      "name": "Khmer",
+      "count": 12
+    },
+    {
+      "code": "sr",
+      "name": "Serbian",
+      "count": 10
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "count": 10
+    },
+    {
+      "code": "da",
+      "name": "Danish",
+      "count": 8
+    },
+    {
+      "code": "sk",
+      "name": "Slovak",
+      "count": 5
+    },
+    {
+      "code": "kk",
+      "name": "kk",
+      "count": 5
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijani",
+      "count": 4
+    },
+    {
+      "code": "lv",
+      "name": "Latvian",
+      "count": 4
+    },
+    {
+      "code": "ca",
+      "name": "Catalan",
+      "count": 3
+    },
+    {
+      "code": "zh_TW",
+      "name": "Chinese (Traditional)",
+      "count": 3
+    },
+    {
+      "code": "hy",
+      "name": "Armenian",
+      "count": 1
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian",
+      "count": 1
+    },
+    {
+      "code": "no",
+      "name": "Norwegian",
+      "count": 1
+    },
+    {
+      "code": "pa",
+      "name": "pa",
+      "count": 1
+    }
+  ],
+  "formatCounts": {
+    "PDF": 1659,
+    "ODT": 4,
+    "PDF&RLM;": 1,
+    "HTML": 930,
+    "WEB": 4389,
+    "HTML&RLM;": 1,
+    "EPUB": 140,
+    "[LATEX]HTTPS://GITHUB.COM/BRUTEFORCEMAN/DYNAMIC-PROGRAMMING-BOOK": 1,
+    "[JUPYTER NOTEBOOK]HTTPS://GITHUB.COM/RAQUEEB/ML-PYTHON": 1,
+    "[SCRIPTS]HTTPS://GITHUB.COM/RAQUEEB/MLTRAINING": 1,
+    "GITHUB": 1,
+    "MOBI": 29,
+    "PDFS": 2,
+    "KINDLE": 53,
+    "[HTML]HTTPS://GITHUB.COM/AARONMACARON/THE-LITTLE-GO-BOOK-DE/BLOB/MASTER/DE/GO.MD": 1,
+    "ONLINE": 3,
+    "TEX": 2,
+    "[PDF]HTTPS://GITHUB.COM/PBOUDA/PYQT-UND-PYSIDE-BUCH/RELEASES/LATEST": 1,
+    "HTTPS://SCRUMLEVEL.COM/FILES/SCRUMLEVEL.EPUB": 1,
+    "HTTPS://SCRUMMANAGER.NET/FILES/SCRUM_MASTER.EPUB": 1,
+    "[PDF]HTTPS://RAULEXPOSITO.COM/ASSETS/PDF/GO.PDF": 1,
+    "HTTPS://RAULEXPOSITO.COM/ASSETS/EPUB/GO.EPUB": 1,
+    "[EPUB]HTTPS://PICODOTDEV.GITHUB.IO/BLOG-BITIX/ASSETS/CUSTOM/PLUGINTAPESTRY.EPUB": 1,
+    "HTTPS://GITHUB.COM/PABLOREYES/OCPJP-RESUMEN-ESPANOL/BLOB/MASTER/OCPJP6%20RESUMEN.PDF": 1,
+    "VIDEO": 3728,
+    "HTTPS://WEB.ARCHIVE.ORG/WEB/20150421012120/HTTP://WWW.CURSOSDEPROGRAMACIONADISTANCIA.COM/STATIC/PDF/MATERIAL-SIN-PERSONALIZAR-PYTHON.PDF": 1,
+    "ASCIIDOC": 2,
+    "PDF VERSION ALSO AVAILABLE": 1,
+    "PPTX": 1,
+    "WORD": 3,
+    "PDF - REGISZTRÁCIÓ SZÜKSÉGES": 1,
+    "DOCX": 1,
+    "EMAIL ADDRESS *REQUESTED*": 3,
+    "NOT REQUIRED": 3,
+    "MD": 1,
+    "[HTML]HTTPS://GITHUB.COM/FRANCESCOMALATESTA/THE-LITTLE-GO-BOOK-ITA/BLOB/MASTER/IT/GO.MD": 1,
+    "HTTP://WWW.HTML.IT": 1,
+    "HTTP://GPIANCASTELLI.ALTERVISTA.ORG/DIP3-IT/D/DIVEINTOPYTHON3-IT-PDF-LATEST.ZIP": 1,
+    "HTTP://DO1.DR-CHUCK.COM/PYTHONLEARN/IT_IT/PYTHONLEARN.EPUB": 1,
+    "HTML & PDF": 6,
+    "[PDF]HTTPS://WWW.IPA.GO.JP/FILES/000064005.PDF": 1,
+    "[PDF]HTTPS://RAW.GITHUB.COM/PROGIT-JA/PROGIT/MASTER/PROGIT.JA.PDF": 1,
+    "HTTPS://RAW.GITHUB.COM/PROGIT-JA/PROGIT/MASTER/PROGIT.JA.EPUB": 1,
+    "[PDF]HTTP://GRADLE.MONOCHROMEROAD.COM/DOCS/USERGUIDE/USERGUIDE.PDF": 1,
+    "HTTPS://WWW.KAMISHIMA.NET/ARCHIVE/MLMPYJA.PDF": 1,
+    "HTTPS://WWW.KAMISHIMA.NET/ARCHIVE/MLMPYJA.EPUB": 1,
+    "[PDF]HTTPS://DOC.RUST-JP.RS/BOOK-JA-PDF/BOOK.PDF": 1,
+    "[PDF]HTTPS://FUTURE-ARCHITECT.GITHUB.IO/TYPESCRIPT-GUIDE/TYPESCRIPT-GUIDE.PDF": 1,
+    "[HTML]HTTPS://GITHUB.COM/BYOUNGHOONKIM/THE-LITTLE-GO-BOOK/BLOB/MASTER/KO/GO.MD": 1,
+    "[PDF]HTTPS://WWW.SYNCFUSION.COM/ACCOUNT/LOGON?RETURNURL=%2FRESOURCES%2FTECHPORTAL%2FEBOOKS%2FANDROID": 1,
+    "PDF - OLDER VERSIONS": 1,
+    "IPYNB": 3,
+    "[:PACKAGE: EXAMPLES]HTTPS://GITHUB.COM/3DGEN/CPPWASM-BOOK/TREE/MASTER/EXAMPLES": 2,
+    "HTTP://S.NTNU.NO/BASHGUIDE.PDF": 1,
+    "MARKDOWN": 7,
+    "DOCBOOK": 1,
+    "POSTSCRIPT": 2,
+    "HTTPS://UMANOVSKIS.SE/FILES/ARM-BAREMETAL-EBOOK.PDF": 1,
+    "HTTPS://WWW.GNU.ORG/SOFTWARE/GNU-C-MANUAL/GNU-C-MANUAL.PDF": 1,
+    "[PDF": 2,
+    "EPUB]HTTPS://INTROPROGRAMMING.INFO/ENGLISH-INTRO-CSHARP-BOOK/DOWNLOADS/": 1,
+    "XPS": 1,
+    "LATEX": 4,
+    "HTTPS://CASTLE-ENGINE.IO/MODERN_PASCAL_INTRODUCTION.HTML": 1,
+    "HTTPS://CASTLE-ENGINE.IO/MODERN_PASCAL_INTRODUCTION.PDF": 1,
+    "[PDF]HTTPS://WWW.OPENMYMIND.NET/ASSETS/GO/GO.PDF": 1,
+    "HTTPS://WWW.OPENMYMIND.NET/ASSETS/GO/GO.EPUB": 1,
+    "[PDF]HTTPS://DOCS.GRADLE.ORG/CURRENT/USERGUIDE/USERGUIDE.PDF": 1,
+    "[PDF]HTTP://GRAILS.GITHUB.IO/GRAILS-DOC/LATEST/GUIDE/SINGLE.PDF": 1,
+    "[PDF]HTTP://MISLAV.NET/2011/10/DIVE-INTO-HTML5/": 1,
+    "ZIPPED HTML+IMAGES": 1,
+    "EPUB + EXERCISES": 2,
+    "INTERACTIVE VERSION BY TRINKET": 2,
+    "[PDF]HTTPS://DOCS.SPRING.IO/SPRING-BOOT/DOCS/CURRENT/REFERENCE/PDF/SPRING-BOOT-REFERENCE.PDF": 1,
+    "LIVEBOOK": 1,
+    "KINDLE; EMAIL ADDRESS *REQUESTED*": 1,
+    "[PDF]HTTPS://GOALKICKER.COM/ANGULARJSBOOK/ANGULARJSNOTESFORPROFESSIONALS.PDF": 1,
+    "[:PACKAGE: DEMOS": 1,
+    "OPEN-SOURCED EXAMPLES]HTTPS://GITHUB.COM/NGOKEVIN/ANGULARBOOK": 1,
+    "[PDF]HTTP://NIKHILM.GITHUB.IO/UVBOOK/AN%20INTRODUCTION%20TO%20LIBUV.PDF": 1,
+    "HTTP://NIKHILM.GITHUB.IO/UVBOOK/AN%20INTRODUCTION%20TO%20LIBUV.EPUB": 1,
+    "[PDF]HTTPS://GITHUB.COM/VISIONMEDIA/MASTERINGNODE/BLOB/MASTER/BOOK.PDF": 1,
+    "HTML; *EMAIL REQUIRED FOR PDF*": 1,
+    "[PDF]HTTPS://WEB.ARCHIVE.ORG/WEB/20210713122108/HTTPS://JULIA.QUANTECON.ORG/_DOWNLOADS/PDF/QUANTITATIVE_ECONOMICS_WITH_JULIA.PDF": 1,
+    "PS": 1,
+    "INFO": 1,
+    "HTTPS://DOWNLOADS.MYSQL.COM/DOCS/MYSQL-TUTORIAL-EXCERPT-8.0-EN.PDF": 1,
+    "HTTPS://DOWNLOAD.PINGCAP.ORG/TIDB-STABLE-EN-MANUAL.PDF": 1,
+    "[GITHUB REPO]HTTPS://GITHUB.COM/OCAML/OCAMLUNIX/": 1,
+    "EXERCISES SOURCES": 1,
+    "HTTPS://WWW.ICT.RU.AC.ZA/RESOURCES/CSPW/THINKCSPY3/THINKCSPY3.PDF": 1,
+    "TEXT": 3,
+    "JUPYTER NOTEBOOKS": 1,
+    "PUBLISHED EARLIER AS \"THE DEFINITIVE GUIDE TO LIFT\"": 1,
+    "[PDF]HTTP://GROUPS.GOOGLE.COM/GROUP/THE-LIFT-BOOK": 1,
+    "POSTSCRIPT OR PDF": 1,
+    "[PDF]HTTPS://GOALKICKER.COM/TYPESCRIPTBOOK2/TYPESCRIPTNOTESFORPROFESSIONALS.PDF": 1,
+    "[PDF]HTTPS://GOALKICKER.COM/ANGULAR2BOOK/ANGULAR2NOTESFORPROFESSIONALS.PDF": 1,
+    "[:PACKAGE: CODE SAMPLES]HTTPS://GITHUB.COM/ANKITSHARMA-007/BLOGGING-APP-WITH-ANGULAR-CLOUDFIRESTORE": 1,
+    "TEX AND PDF": 1,
+    "[HTML]HTTPS://GITHUB.COM/NAINGLINAUNG/THE-LITTLE-GO-BOOK/BLOB/MASTER/MM/GO.MD": 1,
+    "HTTPS://GITHUB.COM/NAINGLINAUNG/THE-LITTLE-GO-BOOK/BLOB/MASTER/MM/GO.PDF": 1,
+    "HTTPS://GITHUB.COM/NAINGLINAUNG/THE-LITTLE-GO-BOOK/BLOB/MASTER/MM/GO.EPUB": 1,
+    "[PDF]HTTPS://WWW.INF.UFPR.BR/CURSOS/CI067/DOCS/NOTASAULA.PDF": 1,
+    "HTTP://DO1.DR-CHUCK.COM/PYTHONLEARN/PT_BR/PYTHONLEARN.EPUB": 1,
+    "[HTML]HTTPS://GITHUB.COM/SEFUS/THE-LITTLE-GO-BOOK/BLOB/MASTER/RU/GO.MD": 1,
+    "HTTPS://SEFUS.RU/DL/GO.EPUB": 1,
+    "[PDF]HTTPS://GITHUB.COM/SIM1984/UDR-BOOK/RELEASES/DOWNLOAD/1/UDR.PDF": 1,
+    "SLIDES": 2,
+    "JUPYTER NOTEBOOK": 1,
+    "HTTPS://WWW.COMP.NUS.EDU.SG/~STEVENHA/MYTEACHING/COMPETITIVE_PROGRAMMING/CP1.PDF": 1,
+    "HTTPS://WWW.COMP.NUS.EDU.SG/~STEVENHA/MYTEACHING/COMPETITIVE_PROGRAMMING/CP2.PDF": 1,
+    "VIDEOS": 1,
+    "[PDF]HTTPS://FREERTOS.ORG/FR-CONTENT-SRC/UPLOADS/2018/07/161204_MASTERING_THE_FREERTOS_REAL_TIME_KERNEL-A_HANDS-ON_TUTORIAL_GUIDE.PDF": 1,
+    "EBPUB": 1,
+    "KINDLE...]HTTPS://THEREALPENAZ91.ITCH.IO/2DGD-F0TH#DOWNLOAD": 1,
+    "JUPYTER BOOK": 1,
+    "[PDF]HTTPS://WWW.TUTORIALSPOINT.COM/MACHINE_LEARNING_WITH_PYTHON/MACHINE_LEARNING_WITH_PYTHON_TUTORIAL.PDF": 1,
+    "HTTPS://WWW.PEOPLE.VCU.EDU/~RHAMMACK/BOOKOFPROOF/MAIN.PDF": 1,
+    "USE DOWNLOAD MENU TO DOWNLOAD": 1,
+    "EMAIL ADDRESS REQUIRED FOR PDF": 1,
+    "HTTPS://STITZ-ZEAGER.COM/SZPRECALCULUS07042013.PDF": 1,
+    "[HTML]HTTPS://BASECAMP.COM/GETTINGREAL": 1,
+    "HTTPS://BASECAMP.COM/GETTINGREAL/GETTING-REAL.PDF": 1,
+    "EPUB & ODT": 1,
+    "[PDF]HTTPS://GITHUB.COM/HECTORCORREA/SOLR-FOR-NEWBIES/BLOB/MASTER/TUTORIAL.PDF": 1,
+    "[PDF]HTTPS://GITHUB.COM/OWASP/WSTG/RELEASES/DOWNLOAD/V4.2/WSTG-V4.2.PDF": 1,
+    "AZW3": 1,
+    "[EPUB": 1,
+    "PDF]HTTPS://WWW.MICROSOFT.COM/EN-US/DOWNLOAD/DETAILS.ASPX?ID=34774": 1,
+    "[HTML]HTTPS://GITHUB.COM/UMUTPHP/THE-LITTLE-GO-BOOK/BLOB/MASTER/TR/GO.MD": 1,
+    "HTTPS://GITHUB.COM/UMUTPHP/THE-LITTLE-GO-BOOK/RELEASES/DOWNLOAD/V07/THE-LITTLE-GO-BOOK-TR.PDF": 1,
+    "HTTPS://GITHUB.COM/UMUTPHP/THE-LITTLE-GO-BOOK/RELEASES/DOWNLOAD/V07/THE-LITTLE-GO-BOOK-TR.EPUB": 1,
+    "[HTML]HTTPS://KEVINGO.GITBOOKS.IO/THE-LITTLE-GO-BOOK/": 1,
+    "YOUTUBE": 1,
+    "VIDEO LENGTH 7:13:56": 1,
+    "EDUBE INTERACTIVE": 1,
+    "COURSERA READING MATERIALS WITH YOUTUBE VIDEOS": 1,
+    "NETIDO INTERACTIVE AGENCY": 2,
+    "CURSO EM VIDEO": 2,
+    "VIDEOCAST": 2,
+    "HTML/PDF": 3,
+    "HTML & DOWNLOADABLE AS PNG": 1,
+    "SVG": 1,
+    "[PDF]HTTPS://DOCS.EMMET.IO/CHEATSHEET-A5.PDF": 1,
+    "[PDF]HTTPS://HTMLCHEATSHEET.COM/HTML-CHEAT-SHEET.PDF": 1,
+    "[PDF]HTTPS://WEBSITESETUP.ORG/WP-CONTENT/UPLOADS/2020/09/PHP-CHEAT-SHEET.PDF": 1,
+    "HTML SITE WITH PDF LINKS": 2
+  }
+}
