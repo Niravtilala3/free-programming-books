@@ -1,0 +1,1544 @@
+{
+  ".astro/content-assets.mjs": {
+    "mtime": 1785570027.9946446,
+    "seen": 1789219507.185344,
+    "ast_hash": "8aeea624d36ca2b4c7d0e0748b76ba28",
+    "semantic_hash": "8aeea624d36ca2b4c7d0e0748b76ba28"
+  },
+  ".astro/content-modules.mjs": {
+    "mtime": 1785570028.004895,
+    "seen": 1789219507.185347,
+    "ast_hash": "8aeea624d36ca2b4c7d0e0748b76ba28",
+    "semantic_hash": "8aeea624d36ca2b4c7d0e0748b76ba28"
+  },
+  ".astro/content.d.ts": {
+    "mtime": 1787415252.39977,
+    "seen": 1789219507.185348,
+    "ast_hash": "694fbff66ae0bf0e069742b823f8645e",
+    "semantic_hash": "694fbff66ae0bf0e069742b823f8645e"
+  },
+  ".astro/data-store.json": {
+    "mtime": 1785570028.0063407,
+    "seen": 1789219507.185348,
+    "ast_hash": "400b8f7cb0f824bd6449876556912e55",
+    "semantic_hash": "400b8f7cb0f824bd6449876556912e55"
+  },
+  ".astro/settings.json": {
+    "mtime": 1786950499.5783272,
+    "seen": 1789219507.1853492,
+    "ast_hash": "710d202cce82aaa05f337fa49c198921",
+    "semantic_hash": "710d202cce82aaa05f337fa49c198921"
+  },
+  ".astro/types.d.ts": {
+    "mtime": 1787415252.399951,
+    "seen": 1789219507.1853492,
+    "ast_hash": "f3d48b2aa569815a445d3509aa161559",
+    "semantic_hash": "f3d48b2aa569815a445d3509aa161559"
+  },
+  "astro.config.mjs": {
+    "mtime": 1785569636.828047,
+    "seen": 1789219507.18535,
+    "ast_hash": "8de4800528057be9eb2a052cf9bfdd8e",
+    "semantic_hash": "8de4800528057be9eb2a052cf9bfdd8e"
+  },
+  "package.json": {
+    "mtime": 1785569611.9747658,
+    "seen": 1789219507.18535,
+    "ast_hash": "e8318663694c6a0eefde70a8c2f81ac3",
+    "semantic_hash": "e8318663694c6a0eefde70a8c2f81ac3"
+  },
+  "public/data/catalog.json": {
+    "mtime": 1787415251.9932556,
+    "seen": 1789219507.18535,
+    "ast_hash": "479bff6f3f39c1385da2a2dc5eb36fd1",
+    "semantic_hash": "479bff6f3f39c1385da2a2dc5eb36fd1"
+  },
+  "public/data/meta.json": {
+    "mtime": 1787415251.9935088,
+    "seen": 1789219507.185351,
+    "ast_hash": "5b540d6bdfc6a16f84170f5e37463e05",
+    "semantic_hash": "5b540d6bdfc6a16f84170f5e37463e05"
+  },
+  "scripts/parse-repo.js": {
+    "mtime": 1785569630.310495,
+    "seen": 1789219507.185351,
+    "ast_hash": "8cf80bc2642f282fa7c0f9cebd1e04e2",
+    "semantic_hash": "8cf80bc2642f282fa7c0f9cebd1e04e2"
+  },
+  "scripts/rtl_ltr_linter.py": {
+    "mtime": 1785569568.067236,
+    "seen": 1789219507.185351,
+    "ast_hash": "e1db9f4838fc398c0ab9a25e51c1cd64",
+    "semantic_hash": "e1db9f4838fc398c0ab9a25e51c1cd64"
+  },
+  "src/components/Footer.astro": {
+    "mtime": 1785569659.811552,
+    "seen": 1789219507.1853518,
+    "ast_hash": "2f0239fa8a20131da62c208ecb80cfdf",
+    "semantic_hash": "2f0239fa8a20131da62c208ecb80cfdf"
+  },
+  "src/components/Navbar.astro": {
+    "mtime": 1785569656.3409097,
+    "seen": 1789219507.1853518,
+    "ast_hash": "bf1087199c2958a601242ebda703d8ea",
+    "semantic_hash": "bf1087199c2958a601242ebda703d8ea"
+  },
+  "src/components/ResourceCard.astro": {
+    "mtime": 1785569843.3755589,
+    "seen": 1789219507.1853518,
+    "ast_hash": "e4890514e91eedbcefd4c00f48ff1cdc",
+    "semantic_hash": "e4890514e91eedbcefd4c00f48ff1cdc"
+  },
+  "src/components/SearchModal.tsx": {
+    "mtime": 1785569820.264651,
+    "seen": 1789219507.185353,
+    "ast_hash": "6807fb6f47e0848c51c640fea4365b0d",
+    "semantic_hash": "6807fb6f47e0848c51c640fea4365b0d"
+  },
+  "src/components/SearchWrapper.astro": {
+    "mtime": 1785569826.7011087,
+    "seen": 1789219507.185353,
+    "ast_hash": "c2ac51dedace386ad54f1fffc62b2f7e",
+    "semantic_hash": "c2ac51dedace386ad54f1fffc62b2f7e"
+  },
+  "src/data/catalog.json": {
+    "mtime": 1787415251.9870682,
+    "seen": 1789219507.185353,
+    "ast_hash": "b89193612dfe106aa349e7fb43b8cae1",
+    "semantic_hash": "b89193612dfe106aa349e7fb43b8cae1"
+  },
+  "src/data/meta.json": {
+    "mtime": 1787415251.9873292,
+    "seen": 1789219507.185354,
+    "ast_hash": "5b540d6bdfc6a16f84170f5e37463e05",
+    "semantic_hash": "5b540d6bdfc6a16f84170f5e37463e05"
+  },
+  "src/layouts/Layout.astro": {
+    "mtime": 1785570020.540826,
+    "seen": 1789219507.185354,
+    "ast_hash": "c2eaf8fbd94b33829b52cd6d935141cd",
+    "semantic_hash": "c2eaf8fbd94b33829b52cd6d935141cd"
+  },
+  "src/pages/books.astro": {
+    "mtime": 1785569905.7634263,
+    "seen": 1789219507.185354,
+    "ast_hash": "c64e9fa60217ed9e7d47bff46e200ea7",
+    "semantic_hash": "c64e9fa60217ed9e7d47bff46e200ea7"
+  },
+  "src/pages/casts.astro": {
+    "mtime": 1785569947.2170014,
+    "seen": 1789219507.185355,
+    "ast_hash": "9bdc73ee173687c5e13b53cc5f98860b",
+    "semantic_hash": "9bdc73ee173687c5e13b53cc5f98860b"
+  },
+  "src/pages/category/[...slug].astro": {
+    "mtime": 1785569982.230988,
+    "seen": 1789219507.185355,
+    "ast_hash": "04699151f402206cb6aab8766039f2c6",
+    "semantic_hash": "04699151f402206cb6aab8766039f2c6"
+  },
+  "src/pages/courses.astro": {
+    "mtime": 1785569926.6879961,
+    "seen": 1789219507.185355,
+    "ast_hash": "0b6f4f48eb71aa3cb7742a1530d5d632",
+    "semantic_hash": "0b6f4f48eb71aa3cb7742a1530d5d632"
+  },
+  "src/pages/index.astro": {
+    "mtime": 1785569881.139736,
+    "seen": 1789219507.1853561,
+    "ast_hash": "69bd5e76c5460483b047e4985b7fbcc8",
+    "semantic_hash": "69bd5e76c5460483b047e4985b7fbcc8"
+  },
+  "src/pages/more.astro": {
+    "mtime": 1785569967.396586,
+    "seen": 1789219507.1853561,
+    "ast_hash": "cfcbe874aadcf240d9a7ee7349a7c858",
+    "semantic_hash": "cfcbe874aadcf240d9a7ee7349a7c858"
+  },
+  "src/pages/reading-list.astro": {
+    "mtime": 1785570012.745149,
+    "seen": 1789219507.1853561,
+    "ast_hash": "41af04f12da317e3ff9d910b1613e88c",
+    "semantic_hash": "41af04f12da317e3ff9d910b1613e88c"
+  },
+  "tailwind.config.mjs": {
+    "mtime": 1785569639.7198005,
+    "seen": 1789219507.1853561,
+    "ast_hash": "b44781597aac969dd23098c9df69c674",
+    "semantic_hash": "b44781597aac969dd23098c9df69c674"
+  },
+  "tsconfig.json": {
+    "mtime": 1785569771.6326008,
+    "seen": 1789219507.185357,
+    "ast_hash": "a94519945f584b0e67f3f674808769a7",
+    "semantic_hash": "a94519945f584b0e67f3f674808769a7"
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1785569568.0488803,
+    "seen": 1789219507.185357,
+    "ast_hash": "81c511fb6f27ffdba7e9e8bfb7c2d3b0",
+    "semantic_hash": "81c511fb6f27ffdba7e9e8bfb7c2d3b0"
+  },
+  ".github/actions/awesomebot-gh-summary-action/action.yml": {
+    "mtime": 1785569568.0490043,
+    "seen": 1789219507.185357,
+    "ast_hash": "502ecc10fe34a2f87384a2e3866f62de",
+    "semantic_hash": "502ecc10fe34a2f87384a2e3866f62de"
+  },
+  ".github/dependabot.yml": {
+    "mtime": 1785569568.0490594,
+    "seen": 1789219507.185358,
+    "ast_hash": "60493b5b0976bf30b7cf0efdf8212cc1",
+    "semantic_hash": "60493b5b0976bf30b7cf0efdf8212cc1"
+  },
+  ".github/workflows/check-urls.yml": {
+    "mtime": 1785569568.0491848,
+    "seen": 1789219507.185358,
+    "ast_hash": "cd97fa9bb1af758f28887a510b908793",
+    "semantic_hash": "cd97fa9bb1af758f28887a510b908793"
+  },
+  ".github/workflows/comment-pr.yml": {
+    "mtime": 1785569568.0492496,
+    "seen": 1789219507.185358,
+    "ast_hash": "f6f7a1ecdbf7af2589362aa68a88dcf8",
+    "semantic_hash": "f6f7a1ecdbf7af2589362aa68a88dcf8"
+  },
+  ".github/workflows/detect-conflicting-prs.yml": {
+    "mtime": 1785569568.04931,
+    "seen": 1789219507.185359,
+    "ast_hash": "6d9ed062b827b023cf34ac23ae2f0059",
+    "semantic_hash": "6d9ed062b827b023cf34ac23ae2f0059"
+  },
+  ".github/workflows/fpb-lint.yml": {
+    "mtime": 1785569568.0493655,
+    "seen": 1789219507.185359,
+    "ast_hash": "0d1d9bd65090a93808914f49c158ece6",
+    "semantic_hash": "0d1d9bd65090a93808914f49c158ece6"
+  },
+  ".github/workflows/issues-pinner.yml": {
+    "mtime": 1785569568.049417,
+    "seen": 1789219507.185359,
+    "ast_hash": "1c0c559e8604053459ab184502157649",
+    "semantic_hash": "1c0c559e8604053459ab184502157649"
+  },
+  ".github/workflows/rtl-ltr-linter.yml": {
+    "mtime": 1785569568.0494754,
+    "seen": 1789219507.18536,
+    "ast_hash": "b66d22b92680e1130a187ff9b1d4576d",
+    "semantic_hash": "b66d22b92680e1130a187ff9b1d4576d"
+  },
+  ".github/workflows/stale.yml": {
+    "mtime": 1785569568.049532,
+    "seen": 1789219507.18536,
+    "ast_hash": "0bb5087de4eae0f5910862f2707beb17",
+    "semantic_hash": "0bb5087de4eae0f5910862f2707beb17"
+  },
+  "README.md": {
+    "mtime": 1785569568.049777,
+    "seen": 1789219507.18536,
+    "ast_hash": "e45ec39b2e86a8eea593d62ffef6b171",
+    "semantic_hash": "e45ec39b2e86a8eea593d62ffef6b171"
+  },
+  "_config.yml": {
+    "mtime": 1785569568.0498233,
+    "seen": 1789219507.18536,
+    "ast_hash": "21a39c62b125d6ec786ae2f65465f4de",
+    "semantic_hash": "21a39c62b125d6ec786ae2f65465f4de"
+  },
+  "_includes/head-custom.html": {
+    "mtime": 1785569568.0499253,
+    "seen": 1789219507.185361,
+    "ast_hash": "1b46b26beb01467fd989d004f13bd2c9",
+    "semantic_hash": "1b46b26beb01467fd989d004f13bd2c9"
+  },
+  "books/free-programming-books-ar.md": {
+    "mtime": 1785569568.0500293,
+    "seen": 1789219507.185361,
+    "ast_hash": "dfdfa3f679c904cabb890bd474fee6be",
+    "semantic_hash": "dfdfa3f679c904cabb890bd474fee6be"
+  },
+  "books/free-programming-books-az.md": {
+    "mtime": 1785569568.0500834,
+    "seen": 1789219507.185361,
+    "ast_hash": "54a5c0acbaf5dababb7d1204c30e586b",
+    "semantic_hash": "54a5c0acbaf5dababb7d1204c30e586b"
+  },
+  "books/free-programming-books-bg.md": {
+    "mtime": 1785569568.0501337,
+    "seen": 1789219507.1853619,
+    "ast_hash": "6275d21fb350055b4731885119019622",
+    "semantic_hash": "6275d21fb350055b4731885119019622"
+  },
+  "books/free-programming-books-bn.md": {
+    "mtime": 1785569568.0502048,
+    "seen": 1789219507.1853619,
+    "ast_hash": "ff9a35e8b6d85f7f5dbebe892af0456f",
+    "semantic_hash": "ff9a35e8b6d85f7f5dbebe892af0456f"
+  },
+  "books/free-programming-books-ca.md": {
+    "mtime": 1785569568.0502574,
+    "seen": 1789219507.1853619,
+    "ast_hash": "c9282cf030e48af184784b575cb67de6",
+    "semantic_hash": "c9282cf030e48af184784b575cb67de6"
+  },
+  "books/free-programming-books-cs-cp.md": {
+    "mtime": 1785569568.050283,
+    "seen": 1789219507.185363,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "books/free-programming-books-cs.md": {
+    "mtime": 1785569568.050376,
+    "seen": 1789219507.185363,
+    "ast_hash": "829ab40cc6d6914da5d10d88da759a31",
+    "semantic_hash": "829ab40cc6d6914da5d10d88da759a31"
+  },
+  "books/free-programming-books-da.md": {
+    "mtime": 1785569568.0504303,
+    "seen": 1789219507.185363,
+    "ast_hash": "a2f03f48f9e8bc34bcf0943654f3c2da",
+    "semantic_hash": "a2f03f48f9e8bc34bcf0943654f3c2da"
+  },
+  "books/free-programming-books-de.md": {
+    "mtime": 1785569568.050505,
+    "seen": 1789219507.185363,
+    "ast_hash": "e0691a5433ea6c247bed55b9cf911c65",
+    "semantic_hash": "e0691a5433ea6c247bed55b9cf911c65"
+  },
+  "books/free-programming-books-el.md": {
+    "mtime": 1785569568.050585,
+    "seen": 1789219507.185364,
+    "ast_hash": "2560d76691bc45baa0cede40054c634f",
+    "semantic_hash": "2560d76691bc45baa0cede40054c634f"
+  },
+  "books/free-programming-books-en.md": {
+    "mtime": 1785569568.0506434,
+    "seen": 1789219507.185364,
+    "ast_hash": "d799e80076679727ce27331209c21913",
+    "semantic_hash": "d799e80076679727ce27331209c21913"
+  },
+  "books/free-programming-books-es.md": {
+    "mtime": 1785569568.05073,
+    "seen": 1789219507.185364,
+    "ast_hash": "04c98180b9ba722563f756e551cc8fef",
+    "semantic_hash": "04c98180b9ba722563f756e551cc8fef"
+  },
+  "books/free-programming-books-et.md": {
+    "mtime": 1785569568.0508118,
+    "seen": 1789219507.185365,
+    "ast_hash": "5ca3cc7d4374969d6374526eba62b8f5",
+    "semantic_hash": "5ca3cc7d4374969d6374526eba62b8f5"
+  },
+  "books/free-programming-books-fa_IR.md": {
+    "mtime": 1785569568.0508654,
+    "seen": 1789219507.185365,
+    "ast_hash": "0c7e3e5f6f3b56e636ac6b2ba88919ca",
+    "semantic_hash": "0c7e3e5f6f3b56e636ac6b2ba88919ca"
+  },
+  "books/free-programming-books-fi.md": {
+    "mtime": 1785569568.0509171,
+    "seen": 1789219507.185365,
+    "ast_hash": "990bc669a8c892f9b7419d33ab7c2a1c",
+    "semantic_hash": "990bc669a8c892f9b7419d33ab7c2a1c"
+  },
+  "books/free-programming-books-fr.md": {
+    "mtime": 1785569568.0509963,
+    "seen": 1789219507.185365,
+    "ast_hash": "9a15821145b00715008741bf443078a4",
+    "semantic_hash": "9a15821145b00715008741bf443078a4"
+  },
+  "books/free-programming-books-he.md": {
+    "mtime": 1785569568.051056,
+    "seen": 1789219507.185366,
+    "ast_hash": "b5078ae8d4ccd465c5cc49af5b84b668",
+    "semantic_hash": "b5078ae8d4ccd465c5cc49af5b84b668"
+  },
+  "books/free-programming-books-hi.md": {
+    "mtime": 1785569568.051117,
+    "seen": 1789219507.185366,
+    "ast_hash": "2f8a4fcc77c5a29f7390556589e8f07d",
+    "semantic_hash": "2f8a4fcc77c5a29f7390556589e8f07d"
+  },
+  "books/free-programming-books-hu.md": {
+    "mtime": 1785569568.0512009,
+    "seen": 1789219507.185366,
+    "ast_hash": "b1cc059f2b65bfce5db683d0692d4ee3",
+    "semantic_hash": "b1cc059f2b65bfce5db683d0692d4ee3"
+  },
+  "books/free-programming-books-hy.md": {
+    "mtime": 1785569568.051261,
+    "seen": 1789219507.185366,
+    "ast_hash": "0858c817a3838611f9756d9bc2cbf11d",
+    "semantic_hash": "0858c817a3838611f9756d9bc2cbf11d"
+  },
+  "books/free-programming-books-id.md": {
+    "mtime": 1785569568.0513391,
+    "seen": 1789219507.185367,
+    "ast_hash": "22092f2f0cac476c090a2be77683f2d6",
+    "semantic_hash": "22092f2f0cac476c090a2be77683f2d6"
+  },
+  "books/free-programming-books-it.md": {
+    "mtime": 1785569568.051427,
+    "seen": 1789219507.185367,
+    "ast_hash": "6fe7a8ecf137b50a0d16735a24679816",
+    "semantic_hash": "6fe7a8ecf137b50a0d16735a24679816"
+  },
+  "books/free-programming-books-ja.md": {
+    "mtime": 1785569568.0515337,
+    "seen": 1789219507.185367,
+    "ast_hash": "0a402c961d40d035c13e7eee5c901ee4",
+    "semantic_hash": "0a402c961d40d035c13e7eee5c901ee4"
+  },
+  "books/free-programming-books-ko.md": {
+    "mtime": 1785569568.0516837,
+    "seen": 1789219507.185368,
+    "ast_hash": "5bc6a915c6bb3aeb718917183e32de4c",
+    "semantic_hash": "5bc6a915c6bb3aeb718917183e32de4c"
+  },
+  "books/free-programming-books-langs.md": {
+    "mtime": 1785569568.0520034,
+    "seen": 1789219507.185368,
+    "ast_hash": "9b7c32e7d5f760023149dc93fc81bf2a",
+    "semantic_hash": "9b7c32e7d5f760023149dc93fc81bf2a"
+  },
+  "books/free-programming-books-lv.md": {
+    "mtime": 1785569568.0521088,
+    "seen": 1789219507.185368,
+    "ast_hash": "fac71ab66613e6a7e9908a02e1ae024f",
+    "semantic_hash": "fac71ab66613e6a7e9908a02e1ae024f"
+  },
+  "books/free-programming-books-ml.md": {
+    "mtime": 1785569568.052183,
+    "seen": 1789219507.185369,
+    "ast_hash": "0f9e8f0d9f8558769f314d243f6cebe5",
+    "semantic_hash": "0f9e8f0d9f8558769f314d243f6cebe5"
+  },
+  "books/free-programming-books-my.md": {
+    "mtime": 1785569568.0522318,
+    "seen": 1789219507.185369,
+    "ast_hash": "be634d79df9c4c2db753a159c868768b",
+    "semantic_hash": "be634d79df9c4c2db753a159c868768b"
+  },
+  "books/free-programming-books-nl.md": {
+    "mtime": 1785569568.052277,
+    "seen": 1789219507.185369,
+    "ast_hash": "f031cd1eb63c48fef7146e4d10207689",
+    "semantic_hash": "f031cd1eb63c48fef7146e4d10207689"
+  },
+  "books/free-programming-books-no.md": {
+    "mtime": 1785569568.0523283,
+    "seen": 1789219507.185369,
+    "ast_hash": "6b799f984ca21a64ba668066b689bb8c",
+    "semantic_hash": "6b799f984ca21a64ba668066b689bb8c"
+  },
+  "books/free-programming-books-pl.md": {
+    "mtime": 1785569568.0524323,
+    "seen": 1789219507.1853702,
+    "ast_hash": "5f8963569af94ae86f3abb85c0943e79",
+    "semantic_hash": "5f8963569af94ae86f3abb85c0943e79"
+  },
+  "books/free-programming-books-pt_BR.md": {
+    "mtime": 1785569568.052513,
+    "seen": 1789219507.1853702,
+    "ast_hash": "0e35fc755689ccf167ba1d71505eb1d7",
+    "semantic_hash": "0e35fc755689ccf167ba1d71505eb1d7"
+  },
+  "books/free-programming-books-pt_PT.md": {
+    "mtime": 1785569568.0525959,
+    "seen": 1789219507.1853702,
+    "ast_hash": "f90807a0cd0477d1a3c7af0cb4bd29e1",
+    "semantic_hash": "f90807a0cd0477d1a3c7af0cb4bd29e1"
+  },
+  "books/free-programming-books-ro.md": {
+    "mtime": 1785569568.0526545,
+    "seen": 1789219507.185371,
+    "ast_hash": "21c8ce845bca556404b278f0cd74f65b",
+    "semantic_hash": "21c8ce845bca556404b278f0cd74f65b"
+  },
+  "books/free-programming-books-ru.md": {
+    "mtime": 1785569568.0527403,
+    "seen": 1789219507.185371,
+    "ast_hash": "ac61f6c2e3cad7e32c612bb85ac6b4ea",
+    "semantic_hash": "ac61f6c2e3cad7e32c612bb85ac6b4ea"
+  },
+  "books/free-programming-books-sk.md": {
+    "mtime": 1785569568.0528052,
+    "seen": 1789219507.185371,
+    "ast_hash": "df645bf8649e2af8ff0d55486a3b4d55",
+    "semantic_hash": "df645bf8649e2af8ff0d55486a3b4d55"
+  },
+  "books/free-programming-books-sl.md": {
+    "mtime": 1785569568.0528543,
+    "seen": 1789219507.1853719,
+    "ast_hash": "05ac765b5cedf741fab069e379036707",
+    "semantic_hash": "05ac765b5cedf741fab069e379036707"
+  },
+  "books/free-programming-books-sr.md": {
+    "mtime": 1785569568.0529075,
+    "seen": 1789219507.1853719,
+    "ast_hash": "c96f1779cfebeee0048c3ee30902db55",
+    "semantic_hash": "c96f1779cfebeee0048c3ee30902db55"
+  },
+  "books/free-programming-books-subjects.md": {
+    "mtime": 1785569568.0531683,
+    "seen": 1789219507.1853719,
+    "ast_hash": "9dba95420e80c7324cfc3c72d0e50fc9",
+    "semantic_hash": "9dba95420e80c7324cfc3c72d0e50fc9"
+  },
+  "books/free-programming-books-sv.md": {
+    "mtime": 1785569568.053269,
+    "seen": 1789219507.1853719,
+    "ast_hash": "ba45248da0e095530af4b246392ee64a",
+    "semantic_hash": "ba45248da0e095530af4b246392ee64a"
+  },
+  "books/free-programming-books-ta.md": {
+    "mtime": 1785569568.0533774,
+    "seen": 1789219507.1853728,
+    "ast_hash": "246cee7c8d52d3f26d27485b7d53921d",
+    "semantic_hash": "246cee7c8d52d3f26d27485b7d53921d"
+  },
+  "books/free-programming-books-te.md": {
+    "mtime": 1785569568.0534403,
+    "seen": 1789219507.1853728,
+    "ast_hash": "7418319bdc29fd59c91f1f2332f4161f",
+    "semantic_hash": "7418319bdc29fd59c91f1f2332f4161f"
+  },
+  "books/free-programming-books-th.md": {
+    "mtime": 1785569568.0534925,
+    "seen": 1789219507.1853728,
+    "ast_hash": "e106844350ef97d3022fed8c10f47b6a",
+    "semantic_hash": "e106844350ef97d3022fed8c10f47b6a"
+  },
+  "books/free-programming-books-tr.md": {
+    "mtime": 1785569568.053579,
+    "seen": 1789219507.185374,
+    "ast_hash": "ce3f6d8f3a480d8ce9d48dbf7a359d03",
+    "semantic_hash": "ce3f6d8f3a480d8ce9d48dbf7a359d03"
+  },
+  "books/free-programming-books-uk.md": {
+    "mtime": 1785569568.0536292,
+    "seen": 1789219507.185374,
+    "ast_hash": "189ed32ec6fb6873e78f8cb028415866",
+    "semantic_hash": "189ed32ec6fb6873e78f8cb028415866"
+  },
+  "books/free-programming-books-ur.md": {
+    "mtime": 1785569568.0536811,
+    "seen": 1789219507.185374,
+    "ast_hash": "c8b79c3b674302d5ab251d20e681f38a",
+    "semantic_hash": "c8b79c3b674302d5ab251d20e681f38a"
+  },
+  "books/free-programming-books-vi.md": {
+    "mtime": 1785569568.0537395,
+    "seen": 1789219507.185375,
+    "ast_hash": "537f9eeb6a96d3980c019233841bc9be",
+    "semantic_hash": "537f9eeb6a96d3980c019233841bc9be"
+  },
+  "books/free-programming-books-zh.md": {
+    "mtime": 1785569568.0538404,
+    "seen": 1789219507.185375,
+    "ast_hash": "25432cffe4d4af325bfedc332b9c07eb",
+    "semantic_hash": "25432cffe4d4af325bfedc332b9c07eb"
+  },
+  "casts/free-podcasts-screencasts-ar.md": {
+    "mtime": 1785569568.053946,
+    "seen": 1789219507.185375,
+    "ast_hash": "8ad2a5e7eaf1cdc101edbfe5310235d2",
+    "semantic_hash": "8ad2a5e7eaf1cdc101edbfe5310235d2"
+  },
+  "casts/free-podcasts-screencasts-cs.md": {
+    "mtime": 1785569568.053995,
+    "seen": 1789219507.185376,
+    "ast_hash": "4c3ab944c510943236208b1bfd158209",
+    "semantic_hash": "4c3ab944c510943236208b1bfd158209"
+  },
+  "casts/free-podcasts-screencasts-de.md": {
+    "mtime": 1785569568.0540366,
+    "seen": 1789219507.185376,
+    "ast_hash": "bad5f87d9bce718a2404ac22321c1bc1",
+    "semantic_hash": "bad5f87d9bce718a2404ac22321c1bc1"
+  },
+  "casts/free-podcasts-screencasts-en.md": {
+    "mtime": 1785569568.0541239,
+    "seen": 1789219507.185376,
+    "ast_hash": "d07d3cd14cff2c870159fe8660070973",
+    "semantic_hash": "d07d3cd14cff2c870159fe8660070973"
+  },
+  "casts/free-podcasts-screencasts-es.md": {
+    "mtime": 1785569568.054225,
+    "seen": 1789219507.185376,
+    "ast_hash": "704472d8a33c2cc6a624a1d20fe96ab0",
+    "semantic_hash": "704472d8a33c2cc6a624a1d20fe96ab0"
+  },
+  "casts/free-podcasts-screencasts-fa_IR.md": {
+    "mtime": 1785569568.0542793,
+    "seen": 1789219507.1853771,
+    "ast_hash": "009beaa9b43a7ef960fe86ebce7fa77f",
+    "semantic_hash": "009beaa9b43a7ef960fe86ebce7fa77f"
+  },
+  "casts/free-podcasts-screencasts-fi.md": {
+    "mtime": 1785569568.0543268,
+    "seen": 1789219507.1853771,
+    "ast_hash": "ee5092613fc183f3aed38b01b39bd42c",
+    "semantic_hash": "ee5092613fc183f3aed38b01b39bd42c"
+  },
+  "casts/free-podcasts-screencasts-fr.md": {
+    "mtime": 1785569568.0543785,
+    "seen": 1789219507.1853771,
+    "ast_hash": "31ed21bd09b4190ee34d58d4d4cd5667",
+    "semantic_hash": "31ed21bd09b4190ee34d58d4d4cd5667"
+  },
+  "casts/free-podcasts-screencasts-he.md": {
+    "mtime": 1785569568.0544286,
+    "seen": 1789219507.185378,
+    "ast_hash": "208e53dd127014385b3e15a0514fbf73",
+    "semantic_hash": "208e53dd127014385b3e15a0514fbf73"
+  },
+  "casts/free-podcasts-screencasts-id.md": {
+    "mtime": 1785569568.054481,
+    "seen": 1789219507.185378,
+    "ast_hash": "2a55fdd230775b235c6c3a1b7afbeced",
+    "semantic_hash": "2a55fdd230775b235c6c3a1b7afbeced"
+  },
+  "casts/free-podcasts-screencasts-my.md": {
+    "mtime": 1785569568.0545278,
+    "seen": 1789219507.185378,
+    "ast_hash": "60b78757493f60cd84ee40b8fa7eb9da",
+    "semantic_hash": "60b78757493f60cd84ee40b8fa7eb9da"
+  },
+  "casts/free-podcasts-screencasts-nl.md": {
+    "mtime": 1785569568.0545769,
+    "seen": 1789219507.185378,
+    "ast_hash": "45517a72626520b45bec602d5af88231",
+    "semantic_hash": "45517a72626520b45bec602d5af88231"
+  },
+  "casts/free-podcasts-screencasts-pl.md": {
+    "mtime": 1785569568.054624,
+    "seen": 1789219507.185379,
+    "ast_hash": "6147a55a43dc7c51e0213039bef424e7",
+    "semantic_hash": "6147a55a43dc7c51e0213039bef424e7"
+  },
+  "casts/free-podcasts-screencasts-pt_BR.md": {
+    "mtime": 1785569568.054703,
+    "seen": 1789219507.185379,
+    "ast_hash": "4dc3896ca04b8b0fde2c7de3753afa40",
+    "semantic_hash": "4dc3896ca04b8b0fde2c7de3753afa40"
+  },
+  "casts/free-podcasts-screencasts-pt_PT.md": {
+    "mtime": 1785569568.0547752,
+    "seen": 1789219507.185379,
+    "ast_hash": "52539d453aa0c0db66c18c90fddebeab",
+    "semantic_hash": "52539d453aa0c0db66c18c90fddebeab"
+  },
+  "casts/free-podcasts-screencasts-ru.md": {
+    "mtime": 1785569568.0548768,
+    "seen": 1789219507.185379,
+    "ast_hash": "3c203dca7613e05814b0e02f4660d848",
+    "semantic_hash": "3c203dca7613e05814b0e02f4660d848"
+  },
+  "casts/free-podcasts-screencasts-si.md": {
+    "mtime": 1785569568.0549393,
+    "seen": 1789219507.18538,
+    "ast_hash": "bf8a921389c06aa6c3d3dd08585ab75b",
+    "semantic_hash": "bf8a921389c06aa6c3d3dd08585ab75b"
+  },
+  "casts/free-podcasts-screencasts-sv.md": {
+    "mtime": 1785569568.055034,
+    "seen": 1789219507.18538,
+    "ast_hash": "f560dcd626904ca29625941004a98deb",
+    "semantic_hash": "f560dcd626904ca29625941004a98deb"
+  },
+  "casts/free-podcasts-screencasts-tr.md": {
+    "mtime": 1785569568.0551155,
+    "seen": 1789219507.18538,
+    "ast_hash": "b4301982626a035c1fd8f8608bd19add",
+    "semantic_hash": "b4301982626a035c1fd8f8608bd19add"
+  },
+  "casts/free-podcasts-screencasts-uk.md": {
+    "mtime": 1785569568.0551906,
+    "seen": 1789219507.1853812,
+    "ast_hash": "f6f87ed65ec10984168471f2b4ae7f5e",
+    "semantic_hash": "f6f87ed65ec10984168471f2b4ae7f5e"
+  },
+  "casts/free-podcasts-screencasts-zh.md": {
+    "mtime": 1785569568.055249,
+    "seen": 1789219507.1853812,
+    "ast_hash": "05c7e9ed31a27224a1bab7d61bef40ca",
+    "semantic_hash": "05c7e9ed31a27224a1bab7d61bef40ca"
+  },
+  "courses/free-courses-ar.md": {
+    "mtime": 1785569568.0553846,
+    "seen": 1789219507.1853812,
+    "ast_hash": "deead94c73c88327cde65929741462c3",
+    "semantic_hash": "deead94c73c88327cde65929741462c3"
+  },
+  "courses/free-courses-bg.md": {
+    "mtime": 1785569568.0554576,
+    "seen": 1789219507.1853812,
+    "ast_hash": "a8c5d10801a2856f7a7315fc34c5c2c9",
+    "semantic_hash": "a8c5d10801a2856f7a7315fc34c5c2c9"
+  },
+  "courses/free-courses-bn.md": {
+    "mtime": 1785569568.0555406,
+    "seen": 1789219507.185382,
+    "ast_hash": "c1cc5d4b53780f21feba4e683af726a6",
+    "semantic_hash": "c1cc5d4b53780f21feba4e683af726a6"
+  },
+  "courses/free-courses-de.md": {
+    "mtime": 1785569568.0556343,
+    "seen": 1789219507.185382,
+    "ast_hash": "33d7bd3361fc0593f96482c522814734",
+    "semantic_hash": "33d7bd3361fc0593f96482c522814734"
+  },
+  "courses/free-courses-el.md": {
+    "mtime": 1785569568.055696,
+    "seen": 1789219507.185382,
+    "ast_hash": "6788f84fd456f4ce552342f13ad11999",
+    "semantic_hash": "6788f84fd456f4ce552342f13ad11999"
+  },
+  "courses/free-courses-en.md": {
+    "mtime": 1785569568.05596,
+    "seen": 1789219507.1853828,
+    "ast_hash": "183a2dcd2d1214ab76f91f9967c02d0c",
+    "semantic_hash": "183a2dcd2d1214ab76f91f9967c02d0c"
+  },
+  "courses/free-courses-es.md": {
+    "mtime": 1785569568.0560763,
+    "seen": 1789219507.1853828,
+    "ast_hash": "778d3522230af0d88276ac4bf05f414b",
+    "semantic_hash": "778d3522230af0d88276ac4bf05f414b"
+  },
+  "courses/free-courses-fa_IR.md": {
+    "mtime": 1785569568.056211,
+    "seen": 1789219507.1853828,
+    "ast_hash": "4009ed2ae4e62c44127096dd3342c2d7",
+    "semantic_hash": "4009ed2ae4e62c44127096dd3342c2d7"
+  },
+  "courses/free-courses-fi.md": {
+    "mtime": 1785569568.0562694,
+    "seen": 1789219507.1853828,
+    "ast_hash": "b7134becb91f646d03efa9e3785bc016",
+    "semantic_hash": "b7134becb91f646d03efa9e3785bc016"
+  },
+  "courses/free-courses-fr.md": {
+    "mtime": 1785569568.056366,
+    "seen": 1789219507.185384,
+    "ast_hash": "050e85966b2b0721659fbce55d302e21",
+    "semantic_hash": "050e85966b2b0721659fbce55d302e21"
+  },
+  "courses/free-courses-he.md": {
+    "mtime": 1785569568.056425,
+    "seen": 1789219507.185384,
+    "ast_hash": "3afb6d0e8c01326bda09baf56748352b",
+    "semantic_hash": "3afb6d0e8c01326bda09baf56748352b"
+  },
+  "courses/free-courses-hi.md": {
+    "mtime": 1785569568.0565622,
+    "seen": 1789219507.185384,
+    "ast_hash": "1df468c1ee951a0cff58713d47a491f9",
+    "semantic_hash": "1df468c1ee951a0cff58713d47a491f9"
+  },
+  "courses/free-courses-id.md": {
+    "mtime": 1785569568.0566611,
+    "seen": 1789219507.185385,
+    "ast_hash": "e604c00b6b9178822226f8aa92971333",
+    "semantic_hash": "e604c00b6b9178822226f8aa92971333"
+  },
+  "courses/free-courses-it.md": {
+    "mtime": 1785569568.056761,
+    "seen": 1789219507.185385,
+    "ast_hash": "706d75b1f7fdeabd1f7be0dc1bf7c596",
+    "semantic_hash": "706d75b1f7fdeabd1f7be0dc1bf7c596"
+  },
+  "courses/free-courses-ja.md": {
+    "mtime": 1785569568.0568361,
+    "seen": 1789219507.185385,
+    "ast_hash": "3ee340cce19aa438d79b4afa414e2b8e",
+    "semantic_hash": "3ee340cce19aa438d79b4afa414e2b8e"
+  },
+  "courses/free-courses-kk.md": {
+    "mtime": 1785569568.0569124,
+    "seen": 1789219507.185385,
+    "ast_hash": "82d1f1b3dbbec040ab8b750e7af1092a",
+    "semantic_hash": "82d1f1b3dbbec040ab8b750e7af1092a"
+  },
+  "courses/free-courses-km.md": {
+    "mtime": 1785569568.0569777,
+    "seen": 1789219507.185386,
+    "ast_hash": "ddf70bb468469c33baaf710a883d5540",
+    "semantic_hash": "ddf70bb468469c33baaf710a883d5540"
+  },
+  "courses/free-courses-kn.md": {
+    "mtime": 1785569568.0570462,
+    "seen": 1789219507.185386,
+    "ast_hash": "fcd314df61d9f8dc39677baad466b7d9",
+    "semantic_hash": "fcd314df61d9f8dc39677baad466b7d9"
+  },
+  "courses/free-courses-ko.md": {
+    "mtime": 1785569568.0571315,
+    "seen": 1789219507.185386,
+    "ast_hash": "e5100d51c1b759dd0a7f164b1ac1b50d",
+    "semantic_hash": "e5100d51c1b759dd0a7f164b1ac1b50d"
+  },
+  "courses/free-courses-ml.md": {
+    "mtime": 1785569568.0572515,
+    "seen": 1789219507.185387,
+    "ast_hash": "abd6ab7964fec195624d7bb108a5235e",
+    "semantic_hash": "abd6ab7964fec195624d7bb108a5235e"
+  },
+  "courses/free-courses-mr.md": {
+    "mtime": 1785569568.05731,
+    "seen": 1789219507.185387,
+    "ast_hash": "8bbae3c4583ab83f26de9242c8a67e87",
+    "semantic_hash": "8bbae3c4583ab83f26de9242c8a67e87"
+  },
+  "courses/free-courses-my.md": {
+    "mtime": 1785569568.0573697,
+    "seen": 1789219507.185387,
+    "ast_hash": "a61d05fa7b9d6bdb26b10d5ae7eaa829",
+    "semantic_hash": "a61d05fa7b9d6bdb26b10d5ae7eaa829"
+  },
+  "courses/free-courses-ne.md": {
+    "mtime": 1785569568.0574274,
+    "seen": 1789219507.185387,
+    "ast_hash": "5f94ef43c9e77b63c8c75b644e80b543",
+    "semantic_hash": "5f94ef43c9e77b63c8c75b644e80b543"
+  },
+  "courses/free-courses-no.md": {
+    "mtime": 1785569568.0574756,
+    "seen": 1789219507.185388,
+    "ast_hash": "8ebfc0948f4012ab9aa404a4bb18c5ab",
+    "semantic_hash": "8ebfc0948f4012ab9aa404a4bb18c5ab"
+  },
+  "courses/free-courses-pa.md": {
+    "mtime": 1785569568.057523,
+    "seen": 1789219507.185388,
+    "ast_hash": "05bdd244f51e2a195bddce376ada8d04",
+    "semantic_hash": "05bdd244f51e2a195bddce376ada8d04"
+  },
+  "courses/free-courses-pl.md": {
+    "mtime": 1785569568.0576024,
+    "seen": 1789219507.185388,
+    "ast_hash": "1f0da2e4e035a4bdf71e0a177195c6a9",
+    "semantic_hash": "1f0da2e4e035a4bdf71e0a177195c6a9"
+  },
+  "courses/free-courses-pt_BR.md": {
+    "mtime": 1785569568.057701,
+    "seen": 1789219507.185389,
+    "ast_hash": "fc6059b1458342756ef02b269e5d09bb",
+    "semantic_hash": "fc6059b1458342756ef02b269e5d09bb"
+  },
+  "courses/free-courses-pt_PT.md": {
+    "mtime": 1785569568.0577753,
+    "seen": 1789219507.185389,
+    "ast_hash": "4d8a5090cb1576d5da2aab5675cee117",
+    "semantic_hash": "4d8a5090cb1576d5da2aab5675cee117"
+  },
+  "courses/free-courses-ro.md": {
+    "mtime": 1785569568.0578346,
+    "seen": 1789219507.185389,
+    "ast_hash": "95ed000cc069e9831ebec617de64d936",
+    "semantic_hash": "95ed000cc069e9831ebec617de64d936"
+  },
+  "courses/free-courses-ru.md": {
+    "mtime": 1785569568.0579486,
+    "seen": 1789219507.18539,
+    "ast_hash": "b02403a0ce5e8e5a6181ec6d4e52b852",
+    "semantic_hash": "b02403a0ce5e8e5a6181ec6d4e52b852"
+  },
+  "courses/free-courses-si.md": {
+    "mtime": 1785569568.058029,
+    "seen": 1789219507.18539,
+    "ast_hash": "a0194adebdb4e0b32e9a9e66cc87be78",
+    "semantic_hash": "a0194adebdb4e0b32e9a9e66cc87be78"
+  },
+  "courses/free-courses-sv.md": {
+    "mtime": 1785569568.0580778,
+    "seen": 1789219507.18539,
+    "ast_hash": "8daa5097863e0472b16601e8fb0177e0",
+    "semantic_hash": "8daa5097863e0472b16601e8fb0177e0"
+  },
+  "courses/free-courses-ta.md": {
+    "mtime": 1785569568.0581443,
+    "seen": 1789219507.18539,
+    "ast_hash": "b6bffd209e98a0e20392ad188c0b54ad",
+    "semantic_hash": "b6bffd209e98a0e20392ad188c0b54ad"
+  },
+  "courses/free-courses-te.md": {
+    "mtime": 1785569568.0582118,
+    "seen": 1789219507.1853912,
+    "ast_hash": "72320cbd701737cf5c0cbcf4c0113a6d",
+    "semantic_hash": "72320cbd701737cf5c0cbcf4c0113a6d"
+  },
+  "courses/free-courses-th.md": {
+    "mtime": 1785569568.058301,
+    "seen": 1789219507.1853912,
+    "ast_hash": "858d33293f8d8b61edc077738e6098d3",
+    "semantic_hash": "858d33293f8d8b61edc077738e6098d3"
+  },
+  "courses/free-courses-tr.md": {
+    "mtime": 1785569568.058379,
+    "seen": 1789219507.1853912,
+    "ast_hash": "ad9da3c3d421236f60d7e206a468aa46",
+    "semantic_hash": "ad9da3c3d421236f60d7e206a468aa46"
+  },
+  "courses/free-courses-uk.md": {
+    "mtime": 1785569568.0584364,
+    "seen": 1789219507.1853921,
+    "ast_hash": "cee13da9de71de7d6d834d212c1533f9",
+    "semantic_hash": "cee13da9de71de7d6d834d212c1533f9"
+  },
+  "courses/free-courses-ur.md": {
+    "mtime": 1785569568.0585191,
+    "seen": 1789219507.1853921,
+    "ast_hash": "227bcf21b14b01c8e2ea5d641c0993d0",
+    "semantic_hash": "227bcf21b14b01c8e2ea5d641c0993d0"
+  },
+  "courses/free-courses-vi.md": {
+    "mtime": 1785569568.0586362,
+    "seen": 1789219507.1853921,
+    "ast_hash": "11eb84ece2b7ce0d6048b910ab9f0c52",
+    "semantic_hash": "11eb84ece2b7ce0d6048b910ab9f0c52"
+  },
+  "courses/free-courses-zh.md": {
+    "mtime": 1785569568.0587225,
+    "seen": 1789219507.1853921,
+    "ast_hash": "c13e783ce61db59d785aacc7daa1156d",
+    "semantic_hash": "c13e783ce61db59d785aacc7daa1156d"
+  },
+  "courses/free-courses-zh_TW.md": {
+    "mtime": 1785569568.0587761,
+    "seen": 1789219507.1853929,
+    "ast_hash": "cd22e2afea5f504c2db008f87bdf90f6",
+    "semantic_hash": "cd22e2afea5f504c2db008f87bdf90f6"
+  },
+  "docs/CODE_OF_CONDUCT-bn.md": {
+    "mtime": 1785569568.0588825,
+    "seen": 1789219507.1853929,
+    "ast_hash": "cd6ad98cf9e4f24bd06c95d1d33a59d9",
+    "semantic_hash": "cd6ad98cf9e4f24bd06c95d1d33a59d9"
+  },
+  "docs/CODE_OF_CONDUCT-bs.md": {
+    "mtime": 1785569568.0589523,
+    "seen": 1789219507.1853929,
+    "ast_hash": "f735bd40452d1b292e8e77727150ede2",
+    "semantic_hash": "f735bd40452d1b292e8e77727150ede2"
+  },
+  "docs/CODE_OF_CONDUCT-de.md": {
+    "mtime": 1785569568.05902,
+    "seen": 1789219507.1853938,
+    "ast_hash": "e84faa7e1bb0477ce2fc9f05f2f37d0c",
+    "semantic_hash": "e84faa7e1bb0477ce2fc9f05f2f37d0c"
+  },
+  "docs/CODE_OF_CONDUCT-el.md": {
+    "mtime": 1785569568.0591042,
+    "seen": 1789219507.1853938,
+    "ast_hash": "f9f2232dc2b80402e802b2d5b67d1813",
+    "semantic_hash": "f9f2232dc2b80402e802b2d5b67d1813"
+  },
+  "docs/CODE_OF_CONDUCT-es.md": {
+    "mtime": 1785569568.059165,
+    "seen": 1789219507.1853938,
+    "ast_hash": "b3f90f4bfeed29a9d6d97279e49f47a8",
+    "semantic_hash": "b3f90f4bfeed29a9d6d97279e49f47a8"
+  },
+  "docs/CODE_OF_CONDUCT-fa_IR.md": {
+    "mtime": 1785569568.0592132,
+    "seen": 1789219507.1853938,
+    "ast_hash": "84dd6a9e863ee48dc183644bac91e9cf",
+    "semantic_hash": "84dd6a9e863ee48dc183644bac91e9cf"
+  },
+  "docs/CODE_OF_CONDUCT-fil.md": {
+    "mtime": 1785569568.059262,
+    "seen": 1789219507.185395,
+    "ast_hash": "942f0f047bed4bd906a2d297d7365732",
+    "semantic_hash": "942f0f047bed4bd906a2d297d7365732"
+  },
+  "docs/CODE_OF_CONDUCT-fr.md": {
+    "mtime": 1785569568.0593123,
+    "seen": 1789219507.185395,
+    "ast_hash": "52d599ef838a76de5985cb52b9d19d2a",
+    "semantic_hash": "52d599ef838a76de5985cb52b9d19d2a"
+  },
+  "docs/CODE_OF_CONDUCT-hi.md": {
+    "mtime": 1785569568.0593965,
+    "seen": 1789219507.185395,
+    "ast_hash": "718bb89fa5b06409b2e86596405c5695",
+    "semantic_hash": "718bb89fa5b06409b2e86596405c5695"
+  },
+  "docs/CODE_OF_CONDUCT-id.md": {
+    "mtime": 1785569568.0594635,
+    "seen": 1789219507.185396,
+    "ast_hash": "c588f72fa91d9fd890ae2428cda49f6f",
+    "semantic_hash": "c588f72fa91d9fd890ae2428cda49f6f"
+  },
+  "docs/CODE_OF_CONDUCT-it.md": {
+    "mtime": 1785569568.0595355,
+    "seen": 1789219507.185396,
+    "ast_hash": "c829a41b0923151729cedb91a862176c",
+    "semantic_hash": "c829a41b0923151729cedb91a862176c"
+  },
+  "docs/CODE_OF_CONDUCT-ja.md": {
+    "mtime": 1785569568.0595937,
+    "seen": 1789219507.185396,
+    "ast_hash": "84258c341a4b347fa5329062560285a1",
+    "semantic_hash": "84258c341a4b347fa5329062560285a1"
+  },
+  "docs/CODE_OF_CONDUCT-km.md": {
+    "mtime": 1785569568.0596826,
+    "seen": 1789219507.185396,
+    "ast_hash": "cc2740b408ef37ca3dbd8b5b7b76778a",
+    "semantic_hash": "cc2740b408ef37ca3dbd8b5b7b76778a"
+  },
+  "docs/CODE_OF_CONDUCT-kn.md": {
+    "mtime": 1785569568.0597608,
+    "seen": 1789219507.185397,
+    "ast_hash": "f247b59a008173b7cc0cb4e29bfcc05f",
+    "semantic_hash": "f247b59a008173b7cc0cb4e29bfcc05f"
+  },
+  "docs/CODE_OF_CONDUCT-ko.md": {
+    "mtime": 1785569568.059814,
+    "seen": 1789219507.185397,
+    "ast_hash": "41b9254d1accfeece3999a61ebea5b0e",
+    "semantic_hash": "41b9254d1accfeece3999a61ebea5b0e"
+  },
+  "docs/CODE_OF_CONDUCT-ml.md": {
+    "mtime": 1785569568.0598888,
+    "seen": 1789219507.185397,
+    "ast_hash": "ebed038ff68a15b133127f897814d9cc",
+    "semantic_hash": "ebed038ff68a15b133127f897814d9cc"
+  },
+  "docs/CODE_OF_CONDUCT-mr.md": {
+    "mtime": 1785569568.0599813,
+    "seen": 1789219507.185397,
+    "ast_hash": "fb06cfe6ee5486accc779aae4bbf7734",
+    "semantic_hash": "fb06cfe6ee5486accc779aae4bbf7734"
+  },
+  "docs/CODE_OF_CONDUCT-no.md": {
+    "mtime": 1785569568.0600357,
+    "seen": 1789219507.185398,
+    "ast_hash": "b541065e7239116ab0ee57332b9975e9",
+    "semantic_hash": "b541065e7239116ab0ee57332b9975e9"
+  },
+  "docs/CODE_OF_CONDUCT-np.md": {
+    "mtime": 1785569568.060115,
+    "seen": 1789219507.185398,
+    "ast_hash": "6314dca26f155344a1d8b7e53e265bca",
+    "semantic_hash": "6314dca26f155344a1d8b7e53e265bca"
+  },
+  "docs/CODE_OF_CONDUCT-pl.md": {
+    "mtime": 1785569568.060166,
+    "seen": 1789219507.1854012,
+    "ast_hash": "4166c6a1e4e0a2db70559a4e8a4ec457",
+    "semantic_hash": "4166c6a1e4e0a2db70559a4e8a4ec457"
+  },
+  "docs/CODE_OF_CONDUCT-pt_BR.md": {
+    "mtime": 1785569568.06022,
+    "seen": 1789219507.1854012,
+    "ast_hash": "66e06aab04bc2ccefab5a1fd234f25d0",
+    "semantic_hash": "66e06aab04bc2ccefab5a1fd234f25d0"
+  },
+  "docs/CODE_OF_CONDUCT-ru.md": {
+    "mtime": 1785569568.0602918,
+    "seen": 1789219507.1854012,
+    "ast_hash": "924442bd3f6341cca314b06dc6de3f18",
+    "semantic_hash": "924442bd3f6341cca314b06dc6de3f18"
+  },
+  "docs/CODE_OF_CONDUCT-si.md": {
+    "mtime": 1785569568.0603604,
+    "seen": 1789219507.1854022,
+    "ast_hash": "eb0dfe04838bdf03921cfa6ebc415074",
+    "semantic_hash": "eb0dfe04838bdf03921cfa6ebc415074"
+  },
+  "docs/CODE_OF_CONDUCT-sl.md": {
+    "mtime": 1785569568.060408,
+    "seen": 1789219507.1854022,
+    "ast_hash": "693abaf2c2da62d10d0c29dec24ee711",
+    "semantic_hash": "693abaf2c2da62d10d0c29dec24ee711"
+  },
+  "docs/CODE_OF_CONDUCT-sv.md": {
+    "mtime": 1785569568.0604696,
+    "seen": 1789219507.1854022,
+    "ast_hash": "496a57e9d39dc1ba3c4e29a5d1ebcef6",
+    "semantic_hash": "496a57e9d39dc1ba3c4e29a5d1ebcef6"
+  },
+  "docs/CODE_OF_CONDUCT-ta.md": {
+    "mtime": 1785569568.0605643,
+    "seen": 1789219507.1854029,
+    "ast_hash": "8bdc327bdc2cee7de3e7b6f1058e1567",
+    "semantic_hash": "8bdc327bdc2cee7de3e7b6f1058e1567"
+  },
+  "docs/CODE_OF_CONDUCT-te.md": {
+    "mtime": 1785569568.060643,
+    "seen": 1789219507.1854029,
+    "ast_hash": "d83cef76c5c66eb576aae5a148523cc7",
+    "semantic_hash": "d83cef76c5c66eb576aae5a148523cc7"
+  },
+  "docs/CODE_OF_CONDUCT-th.md": {
+    "mtime": 1785569568.0607219,
+    "seen": 1789219507.1854029,
+    "ast_hash": "0c4dc00991808519f32ca259e69066fb",
+    "semantic_hash": "0c4dc00991808519f32ca259e69066fb"
+  },
+  "docs/CODE_OF_CONDUCT-tr.md": {
+    "mtime": 1785569568.060774,
+    "seen": 1789219507.1854029,
+    "ast_hash": "c0aec5958d8ab909d3a5c457febcd9f3",
+    "semantic_hash": "c0aec5958d8ab909d3a5c457febcd9f3"
+  },
+  "docs/CODE_OF_CONDUCT-uk.md": {
+    "mtime": 1785569568.0609436,
+    "seen": 1789219507.1854038,
+    "ast_hash": "33276131fc3af353ed5f67ec7529e66c",
+    "semantic_hash": "33276131fc3af353ed5f67ec7529e66c"
+  },
+  "docs/CODE_OF_CONDUCT-vi.md": {
+    "mtime": 1785569568.061021,
+    "seen": 1789219507.1854038,
+    "ast_hash": "1b0cfc10bab2dccc30f26905ec5846fb",
+    "semantic_hash": "1b0cfc10bab2dccc30f26905ec5846fb"
+  },
+  "docs/CODE_OF_CONDUCT-zh.md": {
+    "mtime": 1785569568.0610776,
+    "seen": 1789219507.1854038,
+    "ast_hash": "2f09c760d3cd37841f22e94fcfc8b1f7",
+    "semantic_hash": "2f09c760d3cd37841f22e94fcfc8b1f7"
+  },
+  "docs/CODE_OF_CONDUCT.md": {
+    "mtime": 1785569568.0611439,
+    "seen": 1789219507.185405,
+    "ast_hash": "db520c3aed71f11bf7ccebbe69ad9112",
+    "semantic_hash": "db520c3aed71f11bf7ccebbe69ad9112"
+  },
+  "docs/CONTRIBUTING-ca.md": {
+    "mtime": 1785569568.061227,
+    "seen": 1789219507.185405,
+    "ast_hash": "182b63340b8be2cfc7ae842ea31ef00e",
+    "semantic_hash": "182b63340b8be2cfc7ae842ea31ef00e"
+  },
+  "docs/CONTRIBUTING-de.md": {
+    "mtime": 1785569568.0613222,
+    "seen": 1789219507.185405,
+    "ast_hash": "88ac151c74719c248391344c7f6a78f2",
+    "semantic_hash": "88ac151c74719c248391344c7f6a78f2"
+  },
+  "docs/CONTRIBUTING-el.md": {
+    "mtime": 1785569568.0614212,
+    "seen": 1789219507.185405,
+    "ast_hash": "4872b7294579b1d16067ef1ef6770ecb",
+    "semantic_hash": "4872b7294579b1d16067ef1ef6770ecb"
+  },
+  "docs/CONTRIBUTING-es.md": {
+    "mtime": 1785569568.0615134,
+    "seen": 1789219507.185406,
+    "ast_hash": "c666e7515b1dd6057afc1b330130195e",
+    "semantic_hash": "c666e7515b1dd6057afc1b330130195e"
+  },
+  "docs/CONTRIBUTING-fa_IR.md": {
+    "mtime": 1785569568.0616086,
+    "seen": 1789219507.185406,
+    "ast_hash": "ce9857c6794215d945f841228047829c",
+    "semantic_hash": "ce9857c6794215d945f841228047829c"
+  },
+  "docs/CONTRIBUTING-fil.md": {
+    "mtime": 1785569568.061702,
+    "seen": 1789219507.185406,
+    "ast_hash": "08c964521c2edf86d9759958bd4258d0",
+    "semantic_hash": "08c964521c2edf86d9759958bd4258d0"
+  },
+  "docs/CONTRIBUTING-fr.md": {
+    "mtime": 1785569568.0617802,
+    "seen": 1789219507.185407,
+    "ast_hash": "6444ead24abded12585ba2fd6df2418b",
+    "semantic_hash": "6444ead24abded12585ba2fd6df2418b"
+  },
+  "docs/CONTRIBUTING-hi.md": {
+    "mtime": 1785569568.0618632,
+    "seen": 1789219507.185407,
+    "ast_hash": "6d4a22be8888dd04cdd40533680f7ccb",
+    "semantic_hash": "6d4a22be8888dd04cdd40533680f7ccb"
+  },
+  "docs/CONTRIBUTING-id.md": {
+    "mtime": 1785569568.0619454,
+    "seen": 1789219507.185407,
+    "ast_hash": "d2042909120d955eae89e0ac2e81ce0f",
+    "semantic_hash": "d2042909120d955eae89e0ac2e81ce0f"
+  },
+  "docs/CONTRIBUTING-it.md": {
+    "mtime": 1785569568.0620704,
+    "seen": 1789219507.185407,
+    "ast_hash": "8ba80662c5e0d65292f4da7794f33e5c",
+    "semantic_hash": "8ba80662c5e0d65292f4da7794f33e5c"
+  },
+  "docs/CONTRIBUTING-ja.md": {
+    "mtime": 1785569568.0621557,
+    "seen": 1789219507.185408,
+    "ast_hash": "f3df4bbcd56e3c7a4efc9ddea5e39e6a",
+    "semantic_hash": "f3df4bbcd56e3c7a4efc9ddea5e39e6a"
+  },
+  "docs/CONTRIBUTING-kn.md": {
+    "mtime": 1785569568.0622592,
+    "seen": 1789219507.185408,
+    "ast_hash": "e3b8f8d6a552f332e6d0d6de013b7e54",
+    "semantic_hash": "e3b8f8d6a552f332e6d0d6de013b7e54"
+  },
+  "docs/CONTRIBUTING-ko.md": {
+    "mtime": 1785569568.0623488,
+    "seen": 1789219507.185408,
+    "ast_hash": "180b4b4b14d492ebfadb6655457c0e66",
+    "semantic_hash": "180b4b4b14d492ebfadb6655457c0e66"
+  },
+  "docs/CONTRIBUTING-ml.md": {
+    "mtime": 1785569568.0624607,
+    "seen": 1789219507.185408,
+    "ast_hash": "2336e54da7e32873f87474d40d2565b7",
+    "semantic_hash": "2336e54da7e32873f87474d40d2565b7"
+  },
+  "docs/CONTRIBUTING-np.md": {
+    "mtime": 1785569568.0625665,
+    "seen": 1789219507.185409,
+    "ast_hash": "3b89802b84ea08f37d7ca1870a1ed5fd",
+    "semantic_hash": "3b89802b84ea08f37d7ca1870a1ed5fd"
+  },
+  "docs/CONTRIBUTING-pt_BR.md": {
+    "mtime": 1785569568.0626688,
+    "seen": 1789219507.185409,
+    "ast_hash": "88776399014a8ce6d4363f54b040015b",
+    "semantic_hash": "88776399014a8ce6d4363f54b040015b"
+  },
+  "docs/CONTRIBUTING-ru.md": {
+    "mtime": 1785569568.0627604,
+    "seen": 1789219507.185409,
+    "ast_hash": "ce6e0a0acd3aa892a704c2e75f36532c",
+    "semantic_hash": "ce6e0a0acd3aa892a704c2e75f36532c"
+  },
+  "docs/CONTRIBUTING-sv.md": {
+    "mtime": 1785569568.0629077,
+    "seen": 1789219507.18541,
+    "ast_hash": "3276f08df628588f9ee9532b5c9c605e",
+    "semantic_hash": "3276f08df628588f9ee9532b5c9c605e"
+  },
+  "docs/CONTRIBUTING-ta.md": {
+    "mtime": 1785569568.0630138,
+    "seen": 1789219507.18541,
+    "ast_hash": "fa78dc2fdaa362d9e7f2482ddd4b82e3",
+    "semantic_hash": "fa78dc2fdaa362d9e7f2482ddd4b82e3"
+  },
+  "docs/CONTRIBUTING-te.md": {
+    "mtime": 1785569568.0631232,
+    "seen": 1789219507.18541,
+    "ast_hash": "19d54a7aca42523bd568f8326527f526",
+    "semantic_hash": "19d54a7aca42523bd568f8326527f526"
+  },
+  "docs/CONTRIBUTING-vi.md": {
+    "mtime": 1785569568.063213,
+    "seen": 1789219507.18541,
+    "ast_hash": "9f014e27f8177b24f9166a605351d383",
+    "semantic_hash": "9f014e27f8177b24f9166a605351d383"
+  },
+  "docs/CONTRIBUTING-zh.md": {
+    "mtime": 1785569568.0633087,
+    "seen": 1789219507.185411,
+    "ast_hash": "95cd205c2daf11be5ce7625e9bcd4c94",
+    "semantic_hash": "95cd205c2daf11be5ce7625e9bcd4c94"
+  },
+  "docs/CONTRIBUTING-zh_TW.md": {
+    "mtime": 1785569568.0633914,
+    "seen": 1789219507.185411,
+    "ast_hash": "37b60aedc06e7d37495da3e98e3932c5",
+    "semantic_hash": "37b60aedc06e7d37495da3e98e3932c5"
+  },
+  "docs/CONTRIBUTING.md": {
+    "mtime": 1785569568.0634665,
+    "seen": 1789219507.185411,
+    "ast_hash": "b45fd68fe83d532d8c3df31297502df0",
+    "semantic_hash": "b45fd68fe83d532d8c3df31297502df0"
+  },
+  "docs/HOWTO-ar.md": {
+    "mtime": 1785569568.063566,
+    "seen": 1789219507.1854122,
+    "ast_hash": "6cb80d55e80ce6f3bd6abae001dcbb85",
+    "semantic_hash": "6cb80d55e80ce6f3bd6abae001dcbb85"
+  },
+  "docs/HOWTO-bn.md": {
+    "mtime": 1785569568.0636451,
+    "seen": 1789219507.1854122,
+    "ast_hash": "1f920098e49af13455f5208abf66f455",
+    "semantic_hash": "1f920098e49af13455f5208abf66f455"
+  },
+  "docs/HOWTO-bs.md": {
+    "mtime": 1785569568.0637162,
+    "seen": 1789219507.1854122,
+    "ast_hash": "080eb15b6116cb0fd368303e6fd160eb",
+    "semantic_hash": "080eb15b6116cb0fd368303e6fd160eb"
+  },
+  "docs/HOWTO-de.md": {
+    "mtime": 1785569568.0637705,
+    "seen": 1789219507.1854122,
+    "ast_hash": "b84cc02a4cfb65b2c8b692ba9ddf8c47",
+    "semantic_hash": "b84cc02a4cfb65b2c8b692ba9ddf8c47"
+  },
+  "docs/HOWTO-el.md": {
+    "mtime": 1785569568.0638938,
+    "seen": 1789219507.1854131,
+    "ast_hash": "6d414db30749e94089e01c05a7c5628a",
+    "semantic_hash": "6d414db30749e94089e01c05a7c5628a"
+  },
+  "docs/HOWTO-es.md": {
+    "mtime": 1785569568.0639575,
+    "seen": 1789219507.1854131,
+    "ast_hash": "0a75b3649093246ea7b21839a1ecf749",
+    "semantic_hash": "0a75b3649093246ea7b21839a1ecf749"
+  },
+  "docs/HOWTO-fa_IR.md": {
+    "mtime": 1785569568.0640175,
+    "seen": 1789219507.1854131,
+    "ast_hash": "1521393fa5d6a9cef6cfdca6b1d93c16",
+    "semantic_hash": "1521393fa5d6a9cef6cfdca6b1d93c16"
+  },
+  "docs/HOWTO-fil.md": {
+    "mtime": 1785569568.064074,
+    "seen": 1789219507.1854138,
+    "ast_hash": "9cf25bc9e9b8cca62a5faf5b2139d68b",
+    "semantic_hash": "9cf25bc9e9b8cca62a5faf5b2139d68b"
+  },
+  "docs/HOWTO-fr.md": {
+    "mtime": 1785569568.064131,
+    "seen": 1789219507.1854138,
+    "ast_hash": "35f4a839cd8eeade016e809f5a17648e",
+    "semantic_hash": "35f4a839cd8eeade016e809f5a17648e"
+  },
+  "docs/HOWTO-he.md": {
+    "mtime": 1785569568.0641983,
+    "seen": 1789219507.1854138,
+    "ast_hash": "e138eef757f04922f8ac3456cffa4082",
+    "semantic_hash": "e138eef757f04922f8ac3456cffa4082"
+  },
+  "docs/HOWTO-hi.md": {
+    "mtime": 1785569568.0642867,
+    "seen": 1789219507.1854138,
+    "ast_hash": "5d0f413d8bdc636ba3a6b6457f6d0a8d",
+    "semantic_hash": "5d0f413d8bdc636ba3a6b6457f6d0a8d"
+  },
+  "docs/HOWTO-id.md": {
+    "mtime": 1785569568.0643506,
+    "seen": 1789219507.185415,
+    "ast_hash": "691c806e4753bea7af8f29d8a99b3220",
+    "semantic_hash": "691c806e4753bea7af8f29d8a99b3220"
+  },
+  "docs/HOWTO-it.md": {
+    "mtime": 1785569568.064412,
+    "seen": 1789219507.185415,
+    "ast_hash": "00b359858bf4322c618005dba6a560e1",
+    "semantic_hash": "00b359858bf4322c618005dba6a560e1"
+  },
+  "docs/HOWTO-ja.md": {
+    "mtime": 1785569568.064469,
+    "seen": 1789219507.185415,
+    "ast_hash": "4173de81a82884b0b8a561b05e68c75d",
+    "semantic_hash": "4173de81a82884b0b8a561b05e68c75d"
+  },
+  "docs/HOWTO-km.md": {
+    "mtime": 1785569568.064529,
+    "seen": 1789219507.185416,
+    "ast_hash": "a216b94501e6d74daf471f9b5e2069b3",
+    "semantic_hash": "a216b94501e6d74daf471f9b5e2069b3"
+  },
+  "docs/HOWTO-kn.md": {
+    "mtime": 1785569568.064607,
+    "seen": 1789219507.185416,
+    "ast_hash": "742728151edee17a5ce0519b58196f5f",
+    "semantic_hash": "742728151edee17a5ce0519b58196f5f"
+  },
+  "docs/HOWTO-ko.md": {
+    "mtime": 1785569568.0646718,
+    "seen": 1789219507.185416,
+    "ast_hash": "6b5c5a58bdc869dbe1124f4d8dbaa1df",
+    "semantic_hash": "6b5c5a58bdc869dbe1124f4d8dbaa1df"
+  },
+  "docs/HOWTO-ml.md": {
+    "mtime": 1785569568.064754,
+    "seen": 1789219507.185416,
+    "ast_hash": "96ff4bb48962e31c4aca68e2a86e8f64",
+    "semantic_hash": "96ff4bb48962e31c4aca68e2a86e8f64"
+  },
+  "docs/HOWTO-nl.md": {
+    "mtime": 1785569568.0648153,
+    "seen": 1789219507.185417,
+    "ast_hash": "5aa296b833b9df047b565d23fb6339a8",
+    "semantic_hash": "5aa296b833b9df047b565d23fb6339a8"
+  },
+  "docs/HOWTO-no.md": {
+    "mtime": 1785569568.064886,
+    "seen": 1789219507.185417,
+    "ast_hash": "ad6ce186a5250377c76c09fd5ed4aec1",
+    "semantic_hash": "ad6ce186a5250377c76c09fd5ed4aec1"
+  },
+  "docs/HOWTO-np.md": {
+    "mtime": 1785569568.0649655,
+    "seen": 1789219507.185417,
+    "ast_hash": "ddadf440cd42afe96e392f196fc78d53",
+    "semantic_hash": "ddadf440cd42afe96e392f196fc78d53"
+  },
+  "docs/HOWTO-pl.md": {
+    "mtime": 1785569568.065041,
+    "seen": 1789219507.185418,
+    "ast_hash": "619dbf5b3cfa46720a0e283ebc69a6ea",
+    "semantic_hash": "619dbf5b3cfa46720a0e283ebc69a6ea"
+  },
+  "docs/HOWTO-pt_BR.md": {
+    "mtime": 1785569568.0651038,
+    "seen": 1789219507.185418,
+    "ast_hash": "9a93eaa11934071ae22b3b41643a871f",
+    "semantic_hash": "9a93eaa11934071ae22b3b41643a871f"
+  },
+  "docs/HOWTO-pt_PT.md": {
+    "mtime": 1785569568.065163,
+    "seen": 1789219507.185418,
+    "ast_hash": "f0dd748cd46ba923e053072f4ff6b9e4",
+    "semantic_hash": "f0dd748cd46ba923e053072f4ff6b9e4"
+  },
+  "docs/HOWTO-ru.md": {
+    "mtime": 1785569568.065255,
+    "seen": 1789219507.185418,
+    "ast_hash": "46ef11cbcdb5a7d9724bad994a7463f1",
+    "semantic_hash": "46ef11cbcdb5a7d9724bad994a7463f1"
+  },
+  "docs/HOWTO-sl.md": {
+    "mtime": 1785569568.0653188,
+    "seen": 1789219507.185419,
+    "ast_hash": "ea79f223f4c19c23c19af9da68501981",
+    "semantic_hash": "ea79f223f4c19c23c19af9da68501981"
+  },
+  "docs/HOWTO-sv.md": {
+    "mtime": 1785569568.0653856,
+    "seen": 1789219507.185419,
+    "ast_hash": "11e7cf4cec11e6fa1d26420a25d334e1",
+    "semantic_hash": "11e7cf4cec11e6fa1d26420a25d334e1"
+  },
+  "docs/HOWTO-ta.md": {
+    "mtime": 1785569568.0654724,
+    "seen": 1789219507.185419,
+    "ast_hash": "37a8c256d195775a5905eb999fa1a675",
+    "semantic_hash": "37a8c256d195775a5905eb999fa1a675"
+  },
+  "docs/HOWTO-te.md": {
+    "mtime": 1785569568.0655615,
+    "seen": 1789219507.18542,
+    "ast_hash": "eb023fd3e07e373a09bcd8092af93ec2",
+    "semantic_hash": "eb023fd3e07e373a09bcd8092af93ec2"
+  },
+  "docs/HOWTO-th.md": {
+    "mtime": 1785569568.0656435,
+    "seen": 1789219507.18542,
+    "ast_hash": "61ea8f893c3ef7127c8e8b1cb79fb76a",
+    "semantic_hash": "61ea8f893c3ef7127c8e8b1cb79fb76a"
+  },
+  "docs/HOWTO-tr.md": {
+    "mtime": 1785569568.0656984,
+    "seen": 1789219507.18542,
+    "ast_hash": "e2c78433223712191e1523bb10f77e08",
+    "semantic_hash": "e2c78433223712191e1523bb10f77e08"
+  },
+  "docs/HOWTO-uk.md": {
+    "mtime": 1785569568.0657668,
+    "seen": 1789219507.18542,
+    "ast_hash": "8861c6ad2e516d0415dd80b8df982061",
+    "semantic_hash": "8861c6ad2e516d0415dd80b8df982061"
+  },
+  "docs/HOWTO-vi.md": {
+    "mtime": 1785569568.0658233,
+    "seen": 1789219507.185421,
+    "ast_hash": "087b4c9fba17fd8f9f159ba8887a064b",
+    "semantic_hash": "087b4c9fba17fd8f9f159ba8887a064b"
+  },
+  "docs/HOWTO-zh.md": {
+    "mtime": 1785569568.0659008,
+    "seen": 1789219507.185421,
+    "ast_hash": "c85ec11217ec72a7ca0e9e33fb2df0f8",
+    "semantic_hash": "c85ec11217ec72a7ca0e9e33fb2df0f8"
+  },
+  "docs/HOWTO-zh_TW.md": {
+    "mtime": 1785569568.0659769,
+    "seen": 1789219507.185421,
+    "ast_hash": "df3590978065dc862c52a1ef8fca1310",
+    "semantic_hash": "df3590978065dc862c52a1ef8fca1310"
+  },
+  "docs/HOWTO.md": {
+    "mtime": 1785569568.0660567,
+    "seen": 1789219507.1854222,
+    "ast_hash": "f4967edc51fcee557a46b2df9cf78d8d",
+    "semantic_hash": "f4967edc51fcee557a46b2df9cf78d8d"
+  },
+  "docs/README.md": {
+    "mtime": 1785569568.0661492,
+    "seen": 1789219507.1854222,
+    "ast_hash": "e680b39991a7a4698a7863fe3f58418a",
+    "semantic_hash": "e680b39991a7a4698a7863fe3f58418a"
+  },
+  "more/free-programming-cheatsheets.md": {
+    "mtime": 1785569568.0663688,
+    "seen": 1789219507.1854222,
+    "ast_hash": "01c9db83455008fcee15cd51176493f9",
+    "semantic_hash": "01c9db83455008fcee15cd51176493f9"
+  },
+  "more/free-programming-interactive-tutorials-de.md": {
+    "mtime": 1785569568.0664322,
+    "seen": 1789219507.1854231,
+    "ast_hash": "3612c087b621390a0df1591457f7a5ed",
+    "semantic_hash": "3612c087b621390a0df1591457f7a5ed"
+  },
+  "more/free-programming-interactive-tutorials-en.md": {
+    "mtime": 1785569568.0665112,
+    "seen": 1789219507.1854231,
+    "ast_hash": "aa054eafb100aa8dd4733f4932828529",
+    "semantic_hash": "aa054eafb100aa8dd4733f4932828529"
+  },
+  "more/free-programming-interactive-tutorials-ja.md": {
+    "mtime": 1785569568.0665927,
+    "seen": 1789219507.1854231,
+    "ast_hash": "b5b5f11ec76056635b4d806e0187ce2c",
+    "semantic_hash": "b5b5f11ec76056635b4d806e0187ce2c"
+  },
+  "more/free-programming-interactive-tutorials-ru.md": {
+    "mtime": 1785569568.0666506,
+    "seen": 1789219507.1854231,
+    "ast_hash": "3b9638a9b93b7ab783085932444dcb47",
+    "semantic_hash": "3b9638a9b93b7ab783085932444dcb47"
+  },
+  "more/free-programming-interactive-tutorials-zh.md": {
+    "mtime": 1785569568.0667121,
+    "seen": 1789219507.1854239,
+    "ast_hash": "9e682a6ae9ea85b05439b0fcfe5de3e9",
+    "semantic_hash": "9e682a6ae9ea85b05439b0fcfe5de3e9"
+  },
+  "more/free-programming-playgrounds-de.md": {
+    "mtime": 1785569568.066769,
+    "seen": 1789219507.1854239,
+    "ast_hash": "2e9f0e55e8ff957908edfe9c725c8fe5",
+    "semantic_hash": "2e9f0e55e8ff957908edfe9c725c8fe5"
+  },
+  "more/free-programming-playgrounds-zh.md": {
+    "mtime": 1785569568.0668204,
+    "seen": 1789219507.1854239,
+    "ast_hash": "9816e8d36c6c979e04bbff46fbf3bc95",
+    "semantic_hash": "9816e8d36c6c979e04bbff46fbf3bc95"
+  },
+  "more/free-programming-playgrounds.md": {
+    "mtime": 1785569568.0669034,
+    "seen": 1789219507.1854248,
+    "ast_hash": "0bfd063995826f557bc824a919c15922",
+    "semantic_hash": "0bfd063995826f557bc824a919c15922"
+  },
+  "more/problem-sets-competitive-programming.md": {
+    "mtime": 1785569568.0670798,
+    "seen": 1789219507.1854248,
+    "ast_hash": "90a3a26ccb135e7acfea3eb6b9144271",
+    "semantic_hash": "90a3a26ccb135e7acfea3eb6b9144271"
+  },
+  "scripts/rtl_ltr_linter_config.yml": {
+    "mtime": 1785569568.06733,
+    "seen": 1789219507.1854248,
+    "ast_hash": "d7bac26b2993475f6fb1956850c2c23e",
+    "semantic_hash": "d7bac26b2993475f6fb1956850c2c23e"
+  }
+}
