@@ -17,6 +17,7 @@ export interface ResourceCatalogProps {
   totalCount?: number;
   typeLabel?: string;
   dataUrl?: string;
+  fixedCategory?: string;
 }
 
 const PAGE_SIZE = 24;
@@ -48,6 +49,7 @@ export default function ResourceCatalog({
   totalCount,
   typeLabel,
   dataUrl,
+  fixedCategory,
 }: ResourceCatalogProps) {
   const [allItems, setAllItems] = useState<CatalogItem[]>(initialItems || []);
   const [hasLoadedFull, setHasLoadedFull] = useState(false);
@@ -56,7 +58,7 @@ export default function ResourceCatalog({
   // Filters & Sorting state
   const [search, setSearch] = useState('');
   const [selectedLang, setSelectedLang] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(fixedCategory || '');
   const [selectedFormat, setSelectedFormat] = useState('All');
   const [sortBy, setSortBy] = useState<'title-asc' | 'title-desc' | 'category'>('title-asc');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -126,7 +128,7 @@ export default function ResourceCatalog({
       setSelectedLang(lang);
       hasFilter = true;
     }
-    if (cat) {
+    if (!fixedCategory && cat) {
       setSelectedCategory(cat);
       hasFilter = true;
     }
@@ -149,7 +151,7 @@ export default function ResourceCatalog({
     }, 50);
 
     return () => clearTimeout(timer);
-  }, [fetchFullCatalog]);
+  }, [fetchFullCatalog, fixedCategory]);
 
   // Update URL params when filters change (debounced 200ms + try/catch for Safari rate limits)
   useEffect(() => {
@@ -160,13 +162,13 @@ export default function ResourceCatalog({
         const params = new URLSearchParams();
         if (search.trim()) params.set('q', search.trim());
         if (selectedLang) params.set('lang', selectedLang);
-        if (selectedCategory) params.set('cat', selectedCategory);
+        if (!fixedCategory && selectedCategory) params.set('cat', selectedCategory);
         if (selectedFormat && selectedFormat !== 'All') params.set('format', selectedFormat);
         if (sortBy && sortBy !== 'title-asc') params.set('sort', sortBy);
 
         const queryString = params.toString();
         const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
-        window.history.replaceState(null, '', newUrl);
+        window.history.replaceState(window.history.state, '', newUrl);
       } catch (err) {
         // Safari rate limits replaceState (max 100 calls per 30 seconds) or SecurityError
         console.warn('Failed to update URL history state:', err);
@@ -174,7 +176,7 @@ export default function ResourceCatalog({
     }, 200);
 
     return () => clearTimeout(timer);
-  }, [search, selectedLang, selectedCategory, selectedFormat, sortBy]);
+  }, [search, selectedLang, selectedCategory, selectedFormat, sortBy, fixedCategory]);
 
   // Handle browser popstate navigation (back/forward)
   useEffect(() => {
@@ -189,7 +191,9 @@ export default function ResourceCatalog({
 
       setSearch(q);
       setSelectedLang(lang);
-      setSelectedCategory(cat);
+      if (!fixedCategory) {
+        setSelectedCategory(cat);
+      }
       setSelectedFormat(format);
       if (sort === 'title-asc' || sort === 'title-desc' || sort === 'category') {
         setSortBy(sort);
@@ -197,14 +201,14 @@ export default function ResourceCatalog({
         setSortBy('title-asc');
       }
 
-      if (q || lang || cat || (format && format !== 'All')) {
+      if (q || lang || (!fixedCategory && cat) || (format && format !== 'All')) {
         fetchFullCatalog();
       }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [fetchFullCatalog]);
+  }, [fetchFullCatalog, fixedCategory]);
 
   // Filter change handlers that automatically trigger catalog fetch if needed
   const handleSearchChange = (val: string) => {
@@ -239,7 +243,7 @@ export default function ResourceCatalog({
   const handleResetFilters = () => {
     setSearch('');
     setSelectedLang('');
-    setSelectedCategory('');
+    setSelectedCategory(fixedCategory || '');
     setSelectedFormat('All');
     setSortBy('title-asc');
     setVisibleCount(PAGE_SIZE);
@@ -250,11 +254,11 @@ export default function ResourceCatalog({
     return filterAndSortItems(allItems, {
       search,
       selectedLang,
-      selectedCategory,
+      selectedCategory: fixedCategory || selectedCategory,
       selectedFormat,
       sortBy,
     });
-  }, [allItems, search, selectedLang, selectedCategory, selectedFormat, sortBy]);
+  }, [allItems, search, selectedLang, selectedCategory, selectedFormat, sortBy, fixedCategory]);
 
   const visibleItems = useMemo(() => {
     return filteredItems.slice(0, visibleCount);
@@ -308,7 +312,7 @@ export default function ResourceCatalog({
   const isFiltered = Boolean(
     search.trim() ||
     selectedLang ||
-    selectedCategory ||
+    (!fixedCategory && selectedCategory) ||
     (selectedFormat && selectedFormat !== 'All') ||
     sortBy !== 'title-asc'
   );
@@ -348,6 +352,7 @@ export default function ResourceCatalog({
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search by title, author, topic..."
+              aria-label="Search resources by title, author, or topic"
               className="bg-transparent text-sm text-white placeholder-slate-500 outline-none flex-1 font-medium"
             />
             {search && (
@@ -378,19 +383,21 @@ export default function ResourceCatalog({
           </select>
 
           {/* Category Selector */}
-          <select
-            value={selectedCategory}
-            onChange={(e) => handleCategoryChange(e.target.value)}
-            className="bg-slate-900/80 text-sm text-slate-300 border border-slate-700/60 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 transition-colors max-w-[200px]"
-            aria-label="Filter by category"
-          >
-            <option value="">All Categories</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          {!fixedCategory && (
+            <select
+              value={selectedCategory}
+              onChange={(e) => handleCategoryChange(e.target.value)}
+              className="bg-slate-900/80 text-sm text-slate-300 border border-slate-700/60 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 transition-colors max-w-[200px]"
+              aria-label="Filter by category"
+            >
+              <option value="">All Categories</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          )}
 
           {/* Sort Selector */}
           <select

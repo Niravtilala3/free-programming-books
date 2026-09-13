@@ -11,7 +11,10 @@ const languages = [...new Set(allCourses.map((c: any) => c.langName).filter(Bool
 const initialItems = allCourses.slice(0, 24);
 ---
 
-<Layout title="Free Online Courses | DevFreeBooks">
+<Layout
+  title="Free Online Courses | DevFreeBooks"
+  description={`Browse ${allCourses.length.toLocaleString()} free courses, tutorials, and MOOCs across ${categories.length} topics.`}
+>
   <SearchWrapper />
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

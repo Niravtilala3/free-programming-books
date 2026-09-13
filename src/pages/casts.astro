@@ -11,7 +11,10 @@ const languages = [...new Set(allCasts.map((c: any) => c.langName).filter(Boolea
 const initialItems = allCasts.slice(0, 24);
 ---
 
-<Layout title="Free Podcasts & Screencasts | DevFreeBooks">
+<Layout
+  title="Free Podcasts & Screencasts | DevFreeBooks"
+  description={`Browse ${allCasts.length.toLocaleString()} free tech podcasts and screencasts across ${categories.length} topics.`}
+>
   <SearchWrapper />
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

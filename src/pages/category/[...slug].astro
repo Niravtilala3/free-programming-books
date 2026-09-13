@@ -5,7 +5,7 @@ import ResourceCatalog from '../../components/ResourceCatalog';
 import catalog from '../../data/catalog.json';
 
 export function getStaticPaths() {
-  const allCategories = [...new Set((catalog as any[]).map((r) => r.category))];
+  const allCategories = [...new Set((catalog as any[]).map((r) => r.category).filter(Boolean))];
   return allCategories.map((cat) => ({
     params: { slug: cat },
     props: { category: cat },
@@ -21,7 +21,10 @@ const initialItems = items.slice(0, 24);
 const cleanName = category.replace(/<[^>]+>/g, '').replace(/\\/g, '');
 ---
 
-<Layout title={`${cleanName} Resources | DevFreeBooks`}>
+<Layout
+  title={`${cleanName} Resources | DevFreeBooks`}
+  description={`Browse ${items.length.toLocaleString()} free programming books, courses, and resources for ${cleanName}.`}
+>
   <SearchWrapper />
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -44,6 +47,7 @@ const cleanName = category.replace(/<[^>]+>/g, '').replace(/\\/g, '');
       languages={languages}
       totalCount={items.length}
       dataUrl="/data/catalog.json"
+      fixedCategory={category}
     />
   </section>
 </Layout>
