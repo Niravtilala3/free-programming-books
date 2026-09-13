@@ -69,7 +69,7 @@ const LANGUAGE_NAMES = {
   uz: 'Uzbek'
 };
 
-function cleanText(text) {
+export function cleanText(text) {
   if (!text) return '';
   return text
     .replace(/<a\b[^>]*>(.*?)<\/a>/gi, '$1')
@@ -81,7 +81,7 @@ function cleanText(text) {
     .trim();
 }
 
-function parseMarkdownFile(filePath) {
+export function parseMarkdownFile(filePath) {
   const filename = path.basename(filePath);
   const dirName = path.basename(path.dirname(filePath)); // books, courses, casts, more
 
@@ -217,7 +217,7 @@ function parseMarkdownFile(filePath) {
   return items;
 }
 
-function processAll() {
+export function processAll() {
   const dirs = ['books', 'courses', 'casts', 'more'];
   let catalog = [];
 
@@ -284,43 +284,67 @@ function processAll() {
   fs.mkdirSync(dataDirSrc, { recursive: true });
   fs.mkdirSync(dataDirPub, { recursive: true });
 
-  // Type-specific datasets
-  const books = uniqueCatalog.filter((item) => item.type === 'books');
-  const courses = uniqueCatalog.filter((item) => item.type === 'courses');
-  const casts = uniqueCatalog.filter((item) => item.type === 'casts');
-  const more = uniqueCatalog.filter((item) => item.type === 'more');
+  // Single-pass partitioning for type bundles and search index
+  const books = [];
+  const courses = [];
+  const casts = [];
+  const more = [];
+  const searchIndex = [];
 
-  // Lightweight search index
-  const searchIndex = uniqueCatalog.map((item) => ({
-    id: item.id,
-    title: item.title,
-    url: item.url,
-    type: item.type,
-    category: item.category,
-    subcategory: item.subcategory,
-    authors: item.authors,
-    formats: item.formats,
-    langName: item.langName
-  }));
+  for (const item of uniqueCatalog) {
+    if (item.type === 'books') {
+      books.push(item);
+    } else if (item.type === 'courses') {
+      courses.push(item);
+    } else if (item.type === 'casts') {
+      casts.push(item);
+    } else if (item.type === 'more') {
+      more.push(item);
+    }
 
-  // Write files
+    searchIndex.push({
+      id: item.id,
+      title: item.title,
+      url: item.url,
+      type: item.type,
+      category: item.category,
+      subcategory: item.subcategory,
+      authors: item.authors,
+      formats: item.formats,
+      langName: item.langName
+    });
+  }
+
+  const booksJson = JSON.stringify(books);
+  const coursesJson = JSON.stringify(courses);
+  const castsJson = JSON.stringify(casts);
+  const moreJson = JSON.stringify(more);
+  const searchIndexJson = JSON.stringify(searchIndex);
+
+  // Write files to src/data (for SSG imports) and public/data (for client-side fetching)
   fs.writeFileSync(path.join(dataDirSrc, 'catalog.json'), JSON.stringify(uniqueCatalog, null, 2));
   fs.writeFileSync(path.join(dataDirSrc, 'meta.json'), JSON.stringify(meta, null, 2));
+  fs.writeFileSync(path.join(dataDirSrc, 'books.json'), booksJson);
+  fs.writeFileSync(path.join(dataDirSrc, 'courses.json'), coursesJson);
+  fs.writeFileSync(path.join(dataDirSrc, 'casts.json'), castsJson);
+  fs.writeFileSync(path.join(dataDirSrc, 'more.json'), moreJson);
 
   fs.writeFileSync(path.join(dataDirPub, 'catalog.json'), JSON.stringify(uniqueCatalog));
   fs.writeFileSync(path.join(dataDirPub, 'meta.json'), JSON.stringify(meta, null, 2));
-  fs.writeFileSync(path.join(dataDirPub, 'books.json'), JSON.stringify(books));
-  fs.writeFileSync(path.join(dataDirPub, 'courses.json'), JSON.stringify(courses));
-  fs.writeFileSync(path.join(dataDirPub, 'casts.json'), JSON.stringify(casts));
-  fs.writeFileSync(path.join(dataDirPub, 'more.json'), JSON.stringify(more));
-  fs.writeFileSync(path.join(dataDirPub, 'search-index.json'), JSON.stringify(searchIndex));
+  fs.writeFileSync(path.join(dataDirPub, 'books.json'), booksJson);
+  fs.writeFileSync(path.join(dataDirPub, 'courses.json'), coursesJson);
+  fs.writeFileSync(path.join(dataDirPub, 'casts.json'), castsJson);
+  fs.writeFileSync(path.join(dataDirPub, 'more.json'), moreJson);
+  fs.writeFileSync(path.join(dataDirPub, 'search-index.json'), searchIndexJson);
 
   console.log(`Successfully parsed ${uniqueCatalog.length} resources!`);
   console.log(`- books: ${books.length}`);
   console.log(`- courses: ${courses.length}`);
   console.log(`- casts: ${casts.length}`);
   console.log(`- more: ${more.length}`);
-  console.log(`Saved type bundles & search-index to public/data/`);
+  console.log(`Saved type bundles & search-index to public/data/ and src/data/`);
 }
 
-processAll();
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  processAll();
+}
