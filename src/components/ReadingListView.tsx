@@ -130,6 +130,10 @@ export default function ReadingListView() {
   const handleCopyLink = async (url: string, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!url) {
+      showToast('No URL available to copy');
+      return;
+    }
     const ok = await copyToClipboard(url);
     if (ok) {
       showToast('Copied link to clipboard!');
@@ -261,7 +265,7 @@ export default function ReadingListView() {
       {/* Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         {/* Search inside reading list */}
-        <div className="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60 w-full sm:w-72">
+        <div className="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60 focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500/30 w-full sm:w-72">
           <svg className="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
@@ -271,6 +275,7 @@ export default function ReadingListView() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter saved items..."
+            aria-label="Filter saved items"
             className="bg-transparent text-sm text-white placeholder-slate-500 outline-none flex-1"
           />
           {search && (
@@ -347,6 +352,7 @@ export default function ReadingListView() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setFilterType('All')}
+            aria-pressed={filterType === 'All'}
             className={`text-xs px-3 py-1.5 rounded-lg border font-medium transition-all ${
               filterType === 'All'
                 ? 'bg-emerald-500 text-slate-950 font-bold border-emerald-400 shadow-md shadow-emerald-500/20'
@@ -366,6 +372,7 @@ export default function ReadingListView() {
               <button
                 key={type}
                 onClick={() => setFilterType(type)}
+                aria-pressed={isActive}
                 className={`text-xs px-3 py-1.5 rounded-lg border font-medium transition-all flex items-center gap-1.5 ${
                   isActive
                     ? 'bg-emerald-500 text-slate-950 font-bold border-emerald-400 shadow-md shadow-emerald-500/20'
@@ -423,7 +430,7 @@ export default function ReadingListView() {
                   <button
                     onClick={(e) => handleCopyLink(item.url, e)}
                     title="Copy resource URL"
-                    aria-label="Copy resource URL"
+                    aria-label={`Copy URL for ${item.title}`}
                     className="p-1.5 rounded-lg bg-slate-800/60 text-slate-500 border border-slate-700/60 hover:text-slate-200 hover:border-slate-600 transition-all"
                   >
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -436,7 +443,7 @@ export default function ReadingListView() {
                   <button
                     onClick={() => handleRemove(item.id, item.title)}
                     title="Remove from reading list"
-                    aria-label="Remove from reading list"
+                    aria-label={`Remove "${item.title}" from reading list`}
                     className="p-1.5 rounded-lg bg-slate-800/60 text-slate-500 border border-slate-700/60 hover:text-red-400 hover:border-red-500/40 hover:bg-red-500/10 transition-all"
                   >
                     <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -478,9 +485,9 @@ export default function ReadingListView() {
               {/* Footer: Format badges & Open link */}
               <div className="flex items-center justify-between mt-auto pt-2 border-t border-slate-800/50">
                 <div className="flex flex-wrap gap-1">
-                  {(item.formats || ['WEB']).slice(0, 3).map((f) => (
+                  {(item.formats || ['WEB']).slice(0, 3).map((f, idx) => (
                     <span
-                      key={f}
+                      key={`${f}-${idx}`}
                       className={`text-[10px] px-1.5 py-0.5 rounded-md border font-mono ${
                         FORMAT_COLORS[f] || FORMAT_COLORS.WEB
                       }`}
@@ -493,6 +500,7 @@ export default function ReadingListView() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Open "${item.title}" in new tab`}
                   className="text-xs text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 group-hover:underline transition-all"
                 >
                   Open
