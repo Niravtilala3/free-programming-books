@@ -1,18 +1,13 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { isBookmarked, toggleBookmark, getBookmarks } from '../utils/bookmarks';
 import { showToast } from '../utils/toast';
+import {
+  filterAndSortItems,
+  type CatalogItem,
+  type CatalogSortOption,
+} from '../utils/catalogFilters';
 
-export interface CatalogItem {
-  id: string;
-  title: string;
-  url: string;
-  type: string;
-  category: string;
-  subcategory?: string;
-  authors: string;
-  formats: string[];
-  langName?: string;
-}
+export type { CatalogItem, CatalogSortOption };
 
 export interface ResourceCatalogProps {
   type: 'books' | 'courses' | 'casts' | 'more' | 'all';
@@ -156,19 +151,29 @@ export default function ResourceCatalog({
     return () => clearTimeout(timer);
   }, [fetchFullCatalog]);
 
-  // Update URL params when filters change
+  // Update URL params when filters change (debounced 200ms + try/catch for Safari rate limits)
   useEffect(() => {
     if (!isMountedRef.current || typeof window === 'undefined') return;
-    const params = new URLSearchParams();
-    if (search.trim()) params.set('q', search.trim());
-    if (selectedLang) params.set('lang', selectedLang);
-    if (selectedCategory) params.set('cat', selectedCategory);
-    if (selectedFormat && selectedFormat !== 'All') params.set('format', selectedFormat);
-    if (sortBy && sortBy !== 'title-asc') params.set('sort', sortBy);
 
-    const queryString = params.toString();
-    const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
-    window.history.replaceState(null, '', newUrl);
+    const timer = setTimeout(() => {
+      try {
+        const params = new URLSearchParams();
+        if (search.trim()) params.set('q', search.trim());
+        if (selectedLang) params.set('lang', selectedLang);
+        if (selectedCategory) params.set('cat', selectedCategory);
+        if (selectedFormat && selectedFormat !== 'All') params.set('format', selectedFormat);
+        if (sortBy && sortBy !== 'title-asc') params.set('sort', sortBy);
+
+        const queryString = params.toString();
+        const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
+        window.history.replaceState(null, '', newUrl);
+      } catch (err) {
+        // Safari rate limits replaceState (max 100 calls per 30 seconds) or SecurityError
+        console.warn('Failed to update URL history state:', err);
+      }
+    }, 200);
+
+    return () => clearTimeout(timer);
   }, [search, selectedLang, selectedCategory, selectedFormat, sortBy]);
 
   // Handle browser popstate navigation (back/forward)
@@ -176,21 +181,30 @@ export default function ResourceCatalog({
     if (typeof window === 'undefined') return;
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
-      setSearch(params.get('q') || '');
-      setSelectedLang(params.get('lang') || '');
-      setSelectedCategory(params.get('cat') || '');
-      setSelectedFormat(params.get('format') || 'All');
+      const q = params.get('q') || '';
+      const lang = params.get('lang') || '';
+      const cat = params.get('cat') || '';
+      const format = params.get('format') || 'All';
       const sort = params.get('sort');
+
+      setSearch(q);
+      setSelectedLang(lang);
+      setSelectedCategory(cat);
+      setSelectedFormat(format);
       if (sort === 'title-asc' || sort === 'title-desc' || sort === 'category') {
         setSortBy(sort);
       } else {
         setSortBy('title-asc');
       }
+
+      if (q || lang || cat || (format && format !== 'All')) {
+        fetchFullCatalog();
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [fetchFullCatalog]);
 
   // Filter change handlers that automatically trigger catalog fetch if needed
   const handleSearchChange = (val: string) => {
@@ -233,47 +247,13 @@ export default function ResourceCatalog({
 
   // Filter and sort items
   const filteredItems = useMemo(() => {
-    let result = allItems;
-
-    if (search.trim()) {
-      const q = search.toLowerCase().trim();
-      result = result.filter(
-        (item) =>
-          (item.title && item.title.toLowerCase().includes(q)) ||
-          (item.category && item.category.toLowerCase().includes(q)) ||
-          (item.authors && item.authors.toLowerCase().includes(q)) ||
-          (item.subcategory && item.subcategory.toLowerCase().includes(q))
-      );
-    }
-
-    if (selectedLang) {
-      result = result.filter((item) => item.langName === selectedLang);
-    }
-
-    if (selectedCategory) {
-      result = result.filter((item) => item.category === selectedCategory);
-    }
-
-    if (selectedFormat && selectedFormat !== 'All') {
-      const targetFmt = selectedFormat.toUpperCase();
-      result = result.filter((item) =>
-        item.formats && item.formats.some((f) => f.toUpperCase() === targetFmt)
-      );
-    }
-
-    // Sort
-    result = [...result].sort((a, b) => {
-      if (sortBy === 'title-asc') return (a.title || '').localeCompare(b.title || '');
-      if (sortBy === 'title-desc') return (b.title || '').localeCompare(a.title || '');
-      if (sortBy === 'category') {
-        const catCompare = (a.category || '').localeCompare(b.category || '');
-        if (catCompare !== 0) return catCompare;
-        return (a.title || '').localeCompare(b.title || '');
-      }
-      return 0;
+    return filterAndSortItems(allItems, {
+      search,
+      selectedLang,
+      selectedCategory,
+      selectedFormat,
+      sortBy,
     });
-
-    return result;
   }, [allItems, search, selectedLang, selectedCategory, selectedFormat, sortBy]);
 
   const visibleItems = useMemo(() => {
@@ -595,6 +575,12 @@ export default function ResourceCatalog({
               </article>
             );
           })}
+        </div>
+      ) : loading ? (
+        <div className="text-center py-20 text-slate-400">
+          <div className="inline-block w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-4" />
+          <p className="text-lg font-medium text-white">Searching full catalog...</p>
+          <p className="text-sm mt-1 text-slate-400">Loading comprehensive resource database</p>
         </div>
       ) : (
         <div className="text-center py-20 text-slate-500">
