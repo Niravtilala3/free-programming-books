@@ -46,7 +46,11 @@ const navItems = [
             {item.name}
             {(item.href === '/reading-list' || item.name === 'My List') && (
               <span
-                class="navbar-bookmark-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 ml-1.5"
+                class={`navbar-bookmark-count hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ml-1.5 border transition-colors leading-none ${
+                  isActive
+                    ? 'bg-slate-950/25 text-slate-950 border-slate-950/30'
+                    : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                }`}
               >
                 0
               </span>
@@ -103,7 +107,11 @@ const navItems = [
           {item.name}
           {(item.href === '/reading-list' || item.name === 'My List') && (
             <span
-              class="navbar-bookmark-count hidden px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 ml-1.5"
+              class={`navbar-bookmark-count hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ml-1.5 border transition-colors leading-none ${
+                isActive
+                  ? 'bg-slate-950/25 text-slate-950 border-slate-950/30'
+                  : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+              }`}
             >
               0
             </span>
@@ -144,8 +152,10 @@ const navItems = [
   document.addEventListener('astro:page-load', updateNavbarCount);
 
   // Trigger search focus when clicking search button
-  document.getElementById('nav-search-trigger')?.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('open-search-modal'));
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element)?.closest('#nav-search-trigger')) {
+      window.dispatchEvent(new CustomEvent('open-search-modal'));
+    }
   });
 
   // Global hotkey Ctrl+K / Cmd+K listener
