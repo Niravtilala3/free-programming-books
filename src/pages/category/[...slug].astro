@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SearchWrapper from '../../components/SearchWrapper.astro';
-import ResourceCard from '../../components/ResourceCard.astro';
+import ResourceCatalog from '../../components/ResourceCatalog';
 import catalog from '../../data/catalog.json';
 
 export function getStaticPaths() {
@@ -14,20 +14,11 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const items = (catalog as any[]).filter((r) => r.category === category);
+const categories = [category];
+const languages = [...new Set(items.map((i: any) => i.langName).filter(Boolean))].sort();
+const initialItems = items.slice(0, 24);
 
-const typeGroups: Record<string, any[]> = {};
-items.forEach((item) => {
-  (typeGroups[item.type] = typeGroups[item.type] || []).push(item);
-});
-
-const typeLabels: Record<string, string> = {
-  books: '📚 Books',
-  courses: '🎓 Courses',
-  casts: '🎧 Podcasts & Screencasts',
-  more: '📋 Cheat Sheets & More',
-};
-
-const cleanName = category.replace(/<[^>]+>/g, '').replace(/\\\\/g, '');
+const cleanName = category.replace(/<[^>]+>/g, '').replace(/\\/g, '');
 ---
 
 <Layout title={`${cleanName} Resources | DevFreeBooks`}>
@@ -45,32 +36,14 @@ const cleanName = category.replace(/<[^>]+>/g, '').replace(/\\\\/g, '');
       <p class="text-slate-400 mt-2">{items.length.toLocaleString()} free resources available</p>
     </div>
 
-    {Object.entries(typeGroups).map(([type, typeItems]) => (
-      <div class="mb-12">
-        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
-          {typeLabels[type] || type}
-          <span class="text-xs font-mono text-slate-500 bg-slate-800 px-2 py-1 rounded-lg">{typeItems.length}</span>
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {typeItems.slice(0, 30).map((item: any) => (
-            <ResourceCard
-              title={item.title}
-              url={item.url}
-              category={item.category}
-              subcategory={item.subcategory}
-              authors={item.authors}
-              formats={item.formats}
-              type={item.type}
-              id={item.id}
-            />
-          ))}
-        </div>
-        {typeItems.length > 30 && (
-          <p class="text-sm text-slate-500 mt-4 text-center">
-            Showing 30 of {typeItems.length} — use search to find specific resources
-          </p>
-        )}
-      </div>
-    ))}
+    <ResourceCatalog
+      client:load
+      type="all"
+      initialItems={initialItems}
+      categories={categories}
+      languages={languages}
+      totalCount={items.length}
+      dataUrl="/data/catalog.json"
+    />
   </section>
 </Layout>

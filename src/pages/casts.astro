@@ -1,12 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SearchWrapper from '../components/SearchWrapper.astro';
-import ResourceCard from '../components/ResourceCard.astro';
-import catalog from '../data/catalog.json';
+import ResourceCatalog from '../components/ResourceCatalog';
+import allCasts from '../data/casts.json';
 
-const casts = (catalog as any[]).filter((r) => r.type === 'casts');
-const categories = [...new Set(casts.map((b) => b.category))].sort();
-const languages = [...new Set(casts.map((b) => b.langName))].sort();
+const categories = [...new Set(allCasts.map((c: any) => c.category).filter(Boolean))].sort();
+const languages = [...new Set(allCasts.map((c: any) => c.langName).filter(Boolean))].sort();
+
+// Server-render first 24 items for instant HTML & SEO
+const initialItems = allCasts.slice(0, 24);
 ---
 
 <Layout title="Free Podcasts & Screencasts | DevFreeBooks">
@@ -20,76 +22,20 @@ const languages = [...new Set(casts.map((b) => b.langName))].sort();
           <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
             Free Podcasts & <span class="gradient-text">Screencasts</span>
           </h1>
-          <p class="text-slate-400 mt-1">Browse {casts.length.toLocaleString()} free tech podcasts and screencasts across {categories.length} topics</p>
+          <p class="text-slate-400 mt-1">
+            Browse {allCasts.length.toLocaleString()} free tech podcasts and screencasts across {categories.length} topics
+          </p>
         </div>
       </div>
     </div>
 
-    <div class="sticky top-16 z-30 glass-panel rounded-xl p-4 mb-8 flex flex-wrap items-center gap-3">
-      <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-        <svg class="w-4 h-4 text-slate-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="filter-search" type="text" placeholder="Filter by title..." class="bg-transparent text-sm text-white placeholder-slate-500 outline-none flex-1" />
-      </div>
-      <select id="filter-lang" class="bg-slate-800 text-sm text-slate-300 border border-slate-700 rounded-lg px-3 py-1.5 outline-none focus:border-emerald-500">
-        <option value="">All Languages</option>
-        {languages.map((l) => <option value={l}>{l}</option>)}
-      </select>
-      <select id="filter-category" class="bg-slate-800 text-sm text-slate-300 border border-slate-700 rounded-lg px-3 py-1.5 outline-none focus:border-emerald-500">
-        <option value="">All Categories</option>
-        {categories.map((c) => <option value={c}>{c}</option>)}
-      </select>
-      <span id="filter-count" class="text-xs text-slate-500 font-mono"></span>
-    </div>
-
-    <div id="resources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {casts.map((item: any) => (
-        <div class="resource-item" data-title={item.title.toLowerCase()} data-category={item.category} data-lang={item.langName}>
-          <ResourceCard title={item.title} url={item.url} category={item.category} subcategory={item.subcategory} authors={item.authors} formats={item.formats} type={item.type} id={item.id} />
-        </div>
-      ))}
-    </div>
-
-    <div id="load-more-container" class="text-center mt-8">
-      <button id="load-more-btn" class="px-6 py-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-sm font-semibold transition-colors">Load More Resources</button>
-    </div>
-
-    <div id="no-results" class="hidden text-center py-20 text-slate-500">
-      <p class="text-4xl mb-3">😕</p>
-      <p class="text-lg font-medium">No podcasts match your filters</p>
-    </div>
+    <ResourceCatalog
+      client:load
+      type="casts"
+      initialItems={initialItems}
+      categories={categories}
+      languages={languages}
+      totalCount={allCasts.length}
+    />
   </section>
 </Layout>
-
-<script>
-  const PAGE_SIZE = 30;
-  let visibleCount = PAGE_SIZE;
-  const allItems = document.querySelectorAll<HTMLElement>('.resource-item');
-  const searchInput = document.getElementById('filter-search') as HTMLInputElement;
-  const langSelect = document.getElementById('filter-lang') as HTMLSelectElement;
-  const catSelect = document.getElementById('filter-category') as HTMLSelectElement;
-  const countEl = document.getElementById('filter-count')!;
-  const noResults = document.getElementById('no-results')!;
-  const loadMoreBtn = document.getElementById('load-more-btn')!;
-  const loadMoreContainer = document.getElementById('load-more-container')!;
-
-  function applyFilters() {
-    const query = searchInput.value.toLowerCase().trim();
-    const lang = langSelect.value;
-    const cat = catSelect.value;
-    let matchCount = 0, shownCount = 0;
-    allItems.forEach((el) => {
-      const title = el.dataset.title || '';
-      const matches = (!query || title.includes(query)) && (!lang || el.dataset.lang === lang) && (!cat || el.dataset.category === cat);
-      if (matches) { matchCount++; if (shownCount < visibleCount) { el.style.display = ''; shownCount++; } else { el.style.display = 'none'; } }
-      else { el.style.display = 'none'; }
-    });
-    countEl.textContent = `${shownCount} of ${matchCount} shown`;
-    noResults.classList.toggle('hidden', matchCount > 0);
-    loadMoreContainer.classList.toggle('hidden', shownCount >= matchCount);
-  }
-  searchInput.addEventListener('input', () => { visibleCount = PAGE_SIZE; applyFilters(); });
-  langSelect.addEventListener('change', () => { visibleCount = PAGE_SIZE; applyFilters(); });
-  catSelect.addEventListener('change', () => { visibleCount = PAGE_SIZE; applyFilters(); });
-  loadMoreBtn.addEventListener('click', () => { visibleCount += PAGE_SIZE; applyFilters(); });
-  applyFilters();
-</script>
