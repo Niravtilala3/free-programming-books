@@ -284,14 +284,43 @@ function processAll() {
   fs.mkdirSync(dataDirSrc, { recursive: true });
   fs.mkdirSync(dataDirPub, { recursive: true });
 
+  // Type-specific datasets
+  const books = uniqueCatalog.filter((item) => item.type === 'books');
+  const courses = uniqueCatalog.filter((item) => item.type === 'courses');
+  const casts = uniqueCatalog.filter((item) => item.type === 'casts');
+  const more = uniqueCatalog.filter((item) => item.type === 'more');
+
+  // Lightweight search index
+  const searchIndex = uniqueCatalog.map((item) => ({
+    id: item.id,
+    title: item.title,
+    url: item.url,
+    type: item.type,
+    category: item.category,
+    subcategory: item.subcategory,
+    authors: item.authors,
+    formats: item.formats,
+    langName: item.langName
+  }));
+
+  // Write files
   fs.writeFileSync(path.join(dataDirSrc, 'catalog.json'), JSON.stringify(uniqueCatalog, null, 2));
   fs.writeFileSync(path.join(dataDirSrc, 'meta.json'), JSON.stringify(meta, null, 2));
 
   fs.writeFileSync(path.join(dataDirPub, 'catalog.json'), JSON.stringify(uniqueCatalog));
   fs.writeFileSync(path.join(dataDirPub, 'meta.json'), JSON.stringify(meta, null, 2));
+  fs.writeFileSync(path.join(dataDirPub, 'books.json'), JSON.stringify(books));
+  fs.writeFileSync(path.join(dataDirPub, 'courses.json'), JSON.stringify(courses));
+  fs.writeFileSync(path.join(dataDirPub, 'casts.json'), JSON.stringify(casts));
+  fs.writeFileSync(path.join(dataDirPub, 'more.json'), JSON.stringify(more));
+  fs.writeFileSync(path.join(dataDirPub, 'search-index.json'), JSON.stringify(searchIndex));
 
   console.log(`Successfully parsed ${uniqueCatalog.length} resources!`);
-  console.log(`Saved catalog to src/data/catalog.json & public/data/catalog.json`);
+  console.log(`- books: ${books.length}`);
+  console.log(`- courses: ${courses.length}`);
+  console.log(`- casts: ${casts.length}`);
+  console.log(`- more: ${more.length}`);
+  console.log(`Saved type bundles & search-index to public/data/`);
 }
 
 processAll();
