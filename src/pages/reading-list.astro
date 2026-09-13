@@ -1,156 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SearchWrapper from '../components/SearchWrapper.astro';
+import ReadingListView from '../components/ReadingListView';
 ---
 
 <Layout title="My Reading List | DevFreeBooks">
   <SearchWrapper />
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-10 flex items-center justify-between">
-      <div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
-          My Reading <span class="gradient-text">List</span>
-        </h1>
-        <p class="text-slate-400 mt-1" id="list-subtitle">Your saved resources</p>
-      </div>
-      <button id="clear-all-btn" class="hidden px-4 py-2 text-sm font-medium text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl hover:bg-red-500/20 transition-colors">
-        Clear All
-      </button>
+    <div class="mb-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
+        My Reading <span class="gradient-text">List</span>
+      </h1>
+      <p class="text-slate-400 mt-1">Manage and export your saved resources offline</p>
     </div>
 
-    <!-- Loading State -->
-    <div id="loading-state" class="flex items-center justify-center py-20 text-slate-400 gap-3">
-      <div class="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-      Loading your reading list...
-    </div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-20">
-      <p class="text-6xl mb-4">📖</p>
-      <h2 class="text-xl font-bold text-white mb-2">Your reading list is empty</h2>
-      <p class="text-slate-400 mb-8 max-w-md mx-auto">
-        Use the search modal (<kbd class="px-1.5 py-0.5 text-xs bg-slate-800 border border-slate-700 rounded font-mono">⌘K</kbd>) to find resources and bookmark them for later.
-      </p>
-      <a href="/" class="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-500 text-slate-950 font-semibold rounded-xl hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20">
-        Start Exploring
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <!-- Resources Grid (populated by JS) -->
-    <div id="reading-list-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <ReadingListView client:load />
   </section>
 </Layout>
-
-<script>
-  const formatColors: Record<string, string> = {
-    PDF: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
-    VIDEO: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
-    WEB: 'bg-slate-600/30 text-slate-300 border-slate-600/40',
-    HTML: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
-    EPUB: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-    IPYNB: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
-  };
-
-  const typeIcons: Record<string, string> = { books: '📚', courses: '🎓', casts: '🎧', more: '📋' };
-
-  async function loadReadingList() {
-    const loadingEl = document.getElementById('loading-state')!;
-    const emptyEl = document.getElementById('empty-state')!;
-    const gridEl = document.getElementById('reading-list-grid')!;
-    const clearBtn = document.getElementById('clear-all-btn')!;
-    const subtitleEl = document.getElementById('list-subtitle')!;
-
-    let savedIds: string[] = [];
-    try {
-      const raw = localStorage.getItem('reading-list');
-      if (raw) savedIds = JSON.parse(raw);
-    } catch { /* */ }
-
-    if (savedIds.length === 0) {
-      loadingEl.classList.add('hidden');
-      emptyEl.classList.remove('hidden');
-      return;
-    }
-
-    try {
-      const res = await fetch('/data/catalog.json');
-      const catalog = await res.json();
-      const idSet = new Set(savedIds);
-      const items = catalog.filter((item: any) => idSet.has(item.id));
-
-      loadingEl.classList.add('hidden');
-
-      if (items.length === 0) {
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      subtitleEl.textContent = `${items.length} saved resources`;
-      clearBtn.classList.remove('hidden');
-      gridEl.classList.remove('hidden');
-
-      gridEl.innerHTML = items.map((item: any) => `
-        <article class="group glass-panel glass-panel-hover rounded-xl p-4 flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug flex-1">
-              ${item.title}
-            </a>
-            <div class="flex items-center gap-1.5 flex-shrink-0">
-              <span class="text-lg">${typeIcons[item.type] || '📄'}</span>
-              <button onclick="removeItem('${item.id}')" class="p-1 text-red-400 hover:bg-red-500/10 rounded-md transition-colors" title="Remove">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">${item.category}</span>
-            ${item.subcategory ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">${item.subcategory}</span>` : ''}
-          </div>
-          <p class="text-xs text-slate-400 truncate">${item.authors}</p>
-          <div class="flex flex-wrap gap-1 mt-auto pt-2 border-t border-slate-800/50">
-            ${item.formats.slice(0, 3).map((f: string) => `<span class="text-[10px] px-1.5 py-0.5 rounded-md border font-mono ${formatColors[f] || formatColors.WEB}">${f}</span>`).join('')}
-          </div>
-        </article>
-      `).join('');
-
-      clearBtn.addEventListener('click', () => {
-        if (confirm('Remove all items from your reading list?')) {
-          localStorage.removeItem('reading-list');
-          location.reload();
-        }
-      });
-
-    } catch (err) {
-      loadingEl.innerHTML = '<p class="text-red-400">Failed to load catalog. Please refresh.</p>';
-    }
-  }
-
-  (window as any).removeItem = function(id: string) {
-    try {
-      const raw = localStorage.getItem('reading-list');
-      let ids: string[] = raw ? JSON.parse(raw) : [];
-      ids = ids.filter((i) => i !== id);
-      localStorage.setItem('reading-list', JSON.stringify(ids));
-      location.reload();
-    } catch { /* */ }
-  };
-
-  loadReadingList();
-</script>
-
-<style>
-  .glass-panel {
-    background: rgba(15, 23, 42, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(51, 65, 85, 0.6);
-  }
-  .glass-panel-hover:hover {
-    border-color: rgba(16, 185, 129, 0.5);
-    box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15);
-    transform: translateY(-2px);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-</style>
