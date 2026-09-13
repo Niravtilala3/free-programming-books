@@ -15,7 +15,7 @@ export const STORAGE_KEY = 'devfreebooks-bookmarks';
 export const LEGACY_STORAGE_KEY = 'reading-list';
 
 export function getBookmarks(): BookmarkItem[] {
-  if (typeof localStorage === 'undefined') return [];
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') return [];
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -63,13 +63,14 @@ export function getBookmarks(): BookmarkItem[] {
 }
 
 export function isBookmarked(id: string): boolean {
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') return false;
   if (!id) return false;
   const list = getBookmarks();
   return list.some((item) => item.id === id);
 }
 
 export function saveBookmarks(items: BookmarkItem[]): void {
-  if (typeof localStorage === 'undefined') return;
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     // Keep legacy IDs in sync for backward compatibility

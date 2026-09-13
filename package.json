@@ -8,7 +8,8 @@
     "build": "node scripts/parse-repo.js && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "parse": "node scripts/parse-repo.js"
+    "parse": "node scripts/parse-repo.js",
+    "test": "node tests/bookmarks.test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",

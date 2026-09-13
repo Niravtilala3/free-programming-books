@@ -253,4 +253,23 @@ assert.strictEqual(isBookmarked('import-2'), false);
 assert.strictEqual(isBookmarked('import-3'), false);
 console.log('✓ removeBookmark and clearBookmarks work properly');
 
+// -------------------------------------------------------------
+// Test 8: SSR Guard when window or localStorage is undefined
+// -------------------------------------------------------------
+const originalWindow = globalThis.window;
+const originalLocalStorage = globalThis.localStorage;
+
+globalThis.window = undefined;
+globalThis.localStorage = undefined;
+
+assert.deepStrictEqual(getBookmarks(), [], 'getBookmarks should return empty array in SSR environment');
+assert.strictEqual(isBookmarked('test-1'), false, 'isBookmarked should return false in SSR environment');
+assert.doesNotThrow(() => {
+  saveBookmarks([{ id: 'test-ssr', title: 'SSR Book', url: '', type: 'books', category: 'General', authors: '', formats: ['WEB'], savedAt: Date.now() }]);
+}, 'saveBookmarks should not throw in SSR environment');
+
+globalThis.window = originalWindow;
+globalThis.localStorage = originalLocalStorage;
+console.log('✓ SSR guards handle undefined window and localStorage safely');
+
 console.log('\n✅ All bookmarks unit tests passed!');
