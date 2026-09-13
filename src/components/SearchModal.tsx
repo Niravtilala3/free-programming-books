@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Fuse from 'fuse.js';
-import { isBookmarked, toggleBookmark, getBookmarks } from '../utils/bookmarks';
+import { toggleBookmark, getBookmarks } from '../utils/bookmarks';
 import { showToast } from '../utils/toast';
 
 interface Resource {
@@ -69,6 +69,7 @@ export default function SearchModal() {
   const inputRef = useRef<HTMLInputElement>(null);
   const fuseRef = useRef<Fuse<Resource> | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const isKeyboardNavRef = useRef(false);
 
   // Sync bookmarks with localStorage & external events
   useEffect(() => {
@@ -110,7 +111,7 @@ export default function SearchModal() {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        if (isOpen) close(); else setIsOpen(true);
       } else if (e.key === 'Escape' && isOpen) {
         e.preventDefault();
         close();
@@ -305,23 +306,26 @@ export default function SearchModal() {
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault();
+      isKeyboardNavRef.current = true;
       setSelectedIndex((i) => Math.min(i + 1, Math.max(0, displayedResults.length - 1)));
       return;
     }
     if (e.key === 'ArrowUp') {
       e.preventDefault();
+      isKeyboardNavRef.current = true;
       setSelectedIndex((i) => Math.max(i - 1, 0));
       return;
     }
-    if (e.key === 'Enter' && displayedResults[selectedIndex]) {
+    if (e.key === 'Enter' && e.target === inputRef.current && displayedResults[selectedIndex]) {
       e.preventDefault();
       saveSearch(query);
-      window.open(displayedResults[selectedIndex].url, '_blank');
+      window.open(displayedResults[selectedIndex].url, '_blank', 'noopener,noreferrer');
     }
   }, [displayedResults, selectedIndex, query, close, saveSearch]);
 
   // Scroll selected item into view
   useEffect(() => {
+    if (!isKeyboardNavRef.current) return;
     const el = resultsRef.current?.querySelector(`[data-result-index="${selectedIndex}"]`) as HTMLElement;
     el?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [selectedIndex]);
@@ -332,7 +336,7 @@ export default function SearchModal() {
 
   const renderResultItem = (item: Resource, globalIdx: number) => {
     const isSelected = globalIdx === selectedIndex;
-    const isBookmarkedItem = bookmarkedIds.has(item.id) || isBookmarked(item.id);
+    const isBookmarkedItem = bookmarkedIds.has(item.id);
 
     return (
       <div
@@ -345,9 +349,12 @@ export default function SearchModal() {
         }`}
         onClick={() => {
           saveSearch(query);
-          window.open(item.url, '_blank');
+          window.open(item.url, '_blank', 'noopener,noreferrer');
         }}
-        onMouseEnter={() => setSelectedIndex(globalIdx)}
+        onMouseEnter={() => {
+          isKeyboardNavRef.current = false;
+          setSelectedIndex(globalIdx);
+        }}
       >
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-white truncate group-hover:text-emerald-300 transition-colors">
