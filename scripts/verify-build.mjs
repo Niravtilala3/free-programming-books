@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
+const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 // Terminal ANSI colors
 const colors = {
@@ -130,10 +131,8 @@ function checkSEO(fullPath, relName) {
   }
 
   const metaDescMatch =
-    html.match(/<meta\s+name=["']description["']\s+content="([^"]+)"/i) ||
-    html.match(/<meta\s+name=["']description["']\s+content='([^']+)'/i) ||
-    html.match(/<meta\s+content="([^"]+)"\s+name=["']description["']/i) ||
-    html.match(/<meta\s+content='([^']+)'\s+name=["']description["']/i);
+    html.match(/<meta\b[^>]*\bname=["']description["'][^>]*\bcontent=["']([^"']+)["']/i) ||
+    html.match(/<meta\b[^>]*\bcontent=["']([^"']+)["'][^>]*\bname=["']description["']/i);
 
   if (!metaDescMatch || !metaDescMatch[1].trim()) {
     return { ok: false, error: `${relName}: Missing or empty <meta name="description">` };
@@ -188,7 +187,7 @@ async function run() {
 
   // 3. Run npm test assertions
   console.log(c.cyan(c.bold('\n3. Running unit test assertions (npm test):')));
-  const testProc = spawnSync('npm', ['test'], {
+  const testProc = spawnSync(npmCmd, ['test'], {
     cwd: ROOT_DIR,
     stdio: 'pipe',
     encoding: 'utf-8',
@@ -199,7 +198,7 @@ async function run() {
   } else {
     checkFail(
       'Unit tests failed',
-      `Exit code ${testProc.status}\n${testProc.stderr || testProc.stdout}`
+      `Exit code ${testProc.status}\n${testProc.error?.message || testProc.stderr || testProc.stdout}`
     );
   }
 
@@ -210,7 +209,7 @@ async function run() {
 
   if (!fs.existsSync(distDir) || forceBuild) {
     console.log(c.yellow('  ℹ dist/ missing or --build flag passed, executing npm run build...'));
-    const buildProc = spawnSync('npm', ['run', 'build'], {
+    const buildProc = spawnSync(npmCmd, ['run', 'build'], {
       cwd: ROOT_DIR,
       stdio: 'inherit',
     });
@@ -237,6 +236,14 @@ async function run() {
           'dist/books/index.html size check',
           `Size ${sizeStr} exceeds 500 KB limit`
         );
+      }
+
+      const booksHtml = fs.readFileSync(booksHtmlPath, 'utf-8');
+      const hasPreRenderedCards = booksHtml.includes('ResourceCatalog') && booksHtml.includes('initialItems');
+      if (hasPreRenderedCards) {
+        checkPass('dist/books/index.html pre-rendered content', 'ResourceCatalog island with pre-rendered items verified');
+      } else {
+        checkFail('dist/books/index.html pre-rendered content', 'Missing ResourceCatalog or pre-rendered cards');
       }
     } else {
       checkFail('dist/books/index.html exists', 'File not found');
