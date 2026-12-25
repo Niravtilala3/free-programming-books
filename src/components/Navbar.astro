@@ -7,40 +7,44 @@ const navItems = [
   { name: 'Courses', href: '/courses' },
   { name: 'Podcasts', href: '/casts' },
   { name: 'Cheat Sheets', href: '/more' },
-  { name: 'My List', href: '/reading-list' }
+  { name: 'My List', href: '/reading-list' },
 ];
+
+const isActiveItem = (href: string) =>
+  href === '/' ? pathname === '/' || pathname === '' : pathname === href || pathname.startsWith(`${href}/`);
 ---
 
-<header class="sticky top-0 z-50 w-full glass-panel border-b border-slate-800/80 bg-[#090d16]/80 backdrop-blur-xl">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <!-- Brand Logo -->
-    <a href="/" class="flex items-center gap-3 group">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<header class="sticky top-0 z-50 w-full border-b border-line/70 bg-canvas/85 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-2.5 sm:gap-3 group min-w-0" aria-label="DevFreeBooks home">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform flex-shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
           <path d="m9 9.5 2 2 4-4"/>
         </svg>
       </div>
-      <div class="flex flex-col">
-        <span class="font-extrabold text-lg tracking-tight text-white flex items-center gap-1.5">
+      <div class="flex flex-col min-w-0">
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-ink flex items-center gap-1.5 whitespace-nowrap">
           DevFree<span class="gradient-text">Books</span>
-          <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">v2.0</span>
+          <span class="hidden sm:inline-flex badge tone-accent px-1.5 py-0 text-[10px] font-mono font-semibold rounded-full">v2.0</span>
         </span>
-        <span class="text-[11px] text-slate-400 -mt-1 font-medium hidden sm:inline-block">Open Tech Knowledge Catalog</span>
+        <span class="text-[11px] text-ink-muted -mt-1 font-medium hidden sm:inline-block truncate">Open Tech Knowledge Catalog</span>
       </div>
     </a>
 
-    <!-- Desktop Navigation Links -->
-    <nav class="hidden md:flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-slate-800/60">
+    <!-- Desktop navigation -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-1 bg-surface/70 p-1 rounded-xl border border-line/70">
       {navItems.map((item) => {
-        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+        const isActive = isActiveItem(item.href);
         return (
           <a
             href={item.href}
-            class={`inline-flex items-center px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+            aria-current={isActive ? 'page' : undefined}
+            class={`inline-flex items-center px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
               isActive
                 ? 'bg-emerald-500 text-slate-950 font-semibold shadow-md shadow-emerald-500/20'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                : 'text-ink-soft hover:text-ink hover:bg-surface-2'
             }`}
           >
             {item.name}
@@ -48,8 +52,8 @@ const navItems = [
               <span
                 class={`navbar-bookmark-count hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ml-1.5 border transition-colors leading-none ${
                   isActive
-                    ? 'bg-slate-950/25 text-slate-950 border-slate-950/30'
-                    : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                    ? 'bg-slate-950/20 text-slate-950 border-slate-950/25'
+                    : 'bg-accent/15 text-accent border-accent/30'
                 }`}
               >
                 0
@@ -60,48 +64,67 @@ const navItems = [
       })}
     </nav>
 
-    <!-- Right Actions -->
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Search Trigger Button -->
+    <!-- Right actions -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
       <button
         id="nav-search-trigger"
-        class="flex items-center gap-2 px-3 py-1.5 bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/60 hover:border-emerald-500/50 rounded-xl text-xs font-medium transition-all group"
-        title="Open Smart Search (Cmd+K)"
+        type="button"
+        aria-label="Open search"
+        aria-keyshortcuts="Meta+K Control+K"
+        class="flex items-center gap-2 p-2 sm:px-3 sm:py-1.5 bg-field/70 hover:bg-surface-2 text-ink-soft hover:text-ink border border-line/70 hover:border-accent/50 rounded-xl text-xs font-medium transition-colors group"
+        title="Open Smart Search (Cmd/Ctrl+K)"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/>
           <path d="m21 21-4.3-4.3"/>
         </svg>
         <span class="hidden sm:inline">Search 10k+ items...</span>
-        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-slate-900 text-slate-400 border border-slate-700 rounded-md">⌘K</kbd>
+        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-surface-2 text-ink-muted border border-line/70 rounded-md">⌘K</kbd>
       </button>
 
-      <!-- GitHub Link -->
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+        class="p-2 text-ink-muted hover:text-ink bg-field/60 hover:bg-surface-2 border border-line/70 hover:border-accent/50 rounded-xl transition-colors"
+      >
+        <svg class="theme-icon-sun w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+        </svg>
+        <svg class="theme-icon-moon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
       <a
         href="https://github.com/EbookFoundation/free-programming-books"
         target="_blank"
         rel="noopener noreferrer"
-        class="p-2 text-slate-400 hover:text-white bg-slate-900/60 hover:bg-slate-800 rounded-xl border border-slate-800 transition-colors"
-        title="Source Repo on GitHub"
+        class="hidden sm:inline-flex p-2 text-ink-muted hover:text-ink bg-field/60 hover:bg-surface-2 rounded-xl border border-line/70 transition-colors"
+        title="Source repo on GitHub"
+        aria-label="Source repo on GitHub"
       >
-        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <svg class="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
         </svg>
       </a>
     </div>
   </div>
 
-  <!-- Mobile Submenu Navigation -->
-  <div class="flex md:hidden overflow-x-auto px-4 py-2 border-t border-slate-800/60 no-scrollbar gap-2">
+  <!-- Mobile navigation strip -->
+  <nav aria-label="Mobile" class="md:hidden overflow-x-auto px-4 py-1.5 border-t border-line/60 no-scrollbar flex items-center gap-1.5">
     {navItems.map((item) => {
-      const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+      const isActive = isActiveItem(item.href);
       return (
         <a
           href={item.href}
-          class={`inline-flex items-center whitespace-nowrap px-3 py-1 rounded-lg text-xs font-medium transition-all ${
+          aria-current={isActive ? 'page' : undefined}
+          class={`inline-flex items-center whitespace-nowrap px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
             isActive
               ? 'bg-emerald-500 text-slate-950 font-bold'
-              : 'text-slate-300 bg-slate-900/60 border border-slate-800'
+              : 'text-ink-soft bg-field/60 border border-line/60 hover:text-ink'
           }`}
         >
           {item.name}
@@ -109,8 +132,8 @@ const navItems = [
             <span
               class={`navbar-bookmark-count hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ml-1.5 border transition-colors leading-none ${
                 isActive
-                  ? 'bg-slate-950/25 text-slate-950 border-slate-950/30'
-                  : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                  ? 'bg-slate-950/20 text-slate-950 border-slate-950/25'
+                  : 'bg-accent/15 text-accent border-accent/30'
               }`}
             >
               0
@@ -119,13 +142,13 @@ const navItems = [
         </a>
       );
     })}
-  </div>
+  </nav>
 </header>
 
 <script>
   import { getBookmarks } from '../utils/bookmarks';
 
-  function updateNavbarCount() {
+  const updateNavbarCount = () => {
     const badges = document.querySelectorAll('.navbar-bookmark-count');
     if (!badges.length) return;
     const count = getBookmarks().length;
@@ -137,32 +160,29 @@ const navItems = [
         badge.classList.add('hidden');
       }
     });
+  };
+
+  const guard = window as any;
+  if (!guard.__fpbNavbarInit) {
+    guard.__fpbNavbarInit = true;
+    window.addEventListener('reading-list-updated', updateNavbarCount);
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'devfreebooks-bookmarks' || event.key === 'reading-list') updateNavbarCount();
+    });
+    document.addEventListener('astro:page-load', updateNavbarCount);
+
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>('#nav-search-trigger');
+      if (trigger) window.dispatchEvent(new CustomEvent('open-search-modal', { detail: { trigger } }));
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && (event.key === 'k' || event.key === 'K')) {
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent('open-search-modal'));
+      }
+    });
   }
 
-  // Initial update
   updateNavbarCount();
-
-  // Listen for bookmark events and multi-tab storage events
-  window.addEventListener('reading-list-updated', updateNavbarCount);
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'devfreebooks-bookmarks' || e.key === 'reading-list') {
-      updateNavbarCount();
-    }
-  });
-  document.addEventListener('astro:page-load', updateNavbarCount);
-
-  // Trigger search focus when clicking search button
-  document.addEventListener('click', (e) => {
-    if ((e.target as Element)?.closest('#nav-search-trigger')) {
-      window.dispatchEvent(new CustomEvent('open-search-modal'));
-    }
-  });
-
-  // Global hotkey Ctrl+K / Cmd+K listener
-  window.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-      e.preventDefault();
-      window.dispatchEvent(new CustomEvent('open-search-modal'));
-    }
-  });
 </script>

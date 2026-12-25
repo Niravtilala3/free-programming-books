@@ -1,67 +1,79 @@
 ---
+import meta from '../data/meta.json';
+
 const year = new Date().getFullYear();
+const m = meta as any;
+const categorySlugs: Record<string, string> = m.categorySlugs || {};
+const categoryCounts: Record<string, number> = m.categoryCounts || {};
+
+const footerTopics = ['JavaScript', 'Python', 'Machine Learning', 'Java', 'Git', 'Rust']
+  .filter((name) => categorySlugs[name])
+  .map((name) => ({ name, slug: categorySlugs[name], count: categoryCounts[name] || 0 }));
 ---
 
-<footer class="mt-20 border-t border-slate-800/80 bg-[#06080f] text-slate-400 relative z-10">
+<footer class="mt-20 border-t border-line/70 bg-canvas-soft/80 text-ink-muted relative z-10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-      <!-- Col 1: Brand Info -->
+      <!-- Brand -->
       <div class="md:col-span-2 space-y-4">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-bold text-lg shadow-md">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-bold text-lg shadow-md" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
             </svg>
           </div>
-          <span class="font-bold text-white text-lg">DevFree<span class="gradient-text">Books</span></span>
+          <span class="font-bold text-ink text-lg">DevFree<span class="gradient-text">Books</span></span>
         </div>
-        <p class="text-sm text-slate-400 max-w-md leading-relaxed">
-          Empowering developers worldwide with open access to high-quality programming books, interactive courses, tech podcasts, and reference guides. Powered by the open-source community data from 
-          <a href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">Free Ebook Foundation</a>.
+        <p class="text-sm text-ink-muted max-w-md leading-relaxed">
+          Open access to high-quality programming books, courses, podcasts and reference guides. Built on community-curated data from the
+          <a href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent">Free Ebook Foundation</a>.
         </p>
-        <div class="flex items-center gap-2 pt-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            10,585+ Open Resources
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <span class="badge tone-accent gap-1.5 px-3 py-1 font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            {m.totalResources.toLocaleString()} Open Resources
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300">
-            54 Languages
-          </span>
+          <span class="badge tone-neutral px-3 py-1 font-mono">{m.languageCount} Languages</span>
+          <span class="badge tone-neutral px-3 py-1 font-mono">{m.categoryCount} Topics</span>
         </div>
       </div>
 
-      <!-- Col 2: Resource Types -->
+      <!-- Resource types -->
       <div>
-        <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Resource Categories</h4>
+        <h2 class="text-sm font-semibold text-ink uppercase tracking-wider mb-4">Resource Categories</h2>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/books" class="hover:text-emerald-400 transition-colors">Free Programming Books</a></li>
-          <li><a href="/courses" class="hover:text-emerald-400 transition-colors">Interactive & Video Courses</a></li>
-          <li><a href="/casts" class="hover:text-emerald-400 transition-colors">Tech Podcasts & Screencasts</a></li>
-          <li><a href="/more" class="hover:text-emerald-400 transition-colors">Cheat Sheets & Playgrounds</a></li>
-          <li><a href="/reading-list" class="hover:text-emerald-400 transition-colors">Saved Reading List</a></li>
+          <li><a href="/books" class="text-ink-muted hover:text-accent transition-colors">Free Programming Books</a></li>
+          <li><a href="/courses" class="text-ink-muted hover:text-accent transition-colors">Interactive &amp; Video Courses</a></li>
+          <li><a href="/casts" class="text-ink-muted hover:text-accent transition-colors">Tech Podcasts &amp; Screencasts</a></li>
+          <li><a href="/more" class="text-ink-muted hover:text-accent transition-colors">Cheat Sheets &amp; Playgrounds</a></li>
+          <li><a href="/languages" class="text-ink-muted hover:text-accent transition-colors">Browse by Language</a></li>
+          <li><a href="/reading-list" class="text-ink-muted hover:text-accent transition-colors">Saved Reading List</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Popular Subjects -->
+      <!-- Popular topics -->
       <div>
-        <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Top Topics</h4>
+        <h2 class="text-sm font-semibold text-ink uppercase tracking-wider mb-4">Popular Topics</h2>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/category/JavaScript" class="hover:text-emerald-400 transition-colors">JavaScript & TypeScript</a></li>
-          <li><a href="/category/Python" class="hover:text-emerald-400 transition-colors">Python & Data Science</a></li>
-          <li><a href="/category/Machine%20Learning" class="hover:text-emerald-400 transition-colors">AI & Machine Learning</a></li>
-          <li><a href="/category/Java" class="hover:text-emerald-400 transition-colors">Java & Spring Boot</a></li>
-          <li><a href="/category/Git" class="hover:text-emerald-400 transition-colors">Git & DevOps</a></li>
+          {footerTopics.map((topic) => (
+            <li>
+              <a href={`/category/${encodeURIComponent(topic.slug)}`} class="text-ink-muted hover:text-accent transition-colors inline-flex items-center gap-2">
+                {topic.name}
+                <span class="text-[10px] font-mono text-ink-faint">{topic.count}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
 
-    <!-- Bottom Bar -->
-    <div class="mt-12 pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <p>© {year} DevFreeBooks. Built with Astro & Tailwind CSS for open education.</p>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/EbookFoundation/free-programming-books/blob/main/LICENSE" target="_blank" class="hover:text-slate-400">CC-BY 4.0 License</a>
-        <span>•</span>
-        <a href="https://github.com/EbookFoundation/free-programming-books" target="_blank" class="hover:text-slate-400">GitHub Foundation Repo</a>
+    <!-- Bottom bar -->
+    <div class="mt-12 pt-8 border-t border-line/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-faint">
+      <p>© {year} DevFreeBooks. Built with Astro &amp; Tailwind CSS for open education.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://github.com/EbookFoundation/free-programming-books/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="hover:text-ink-soft transition-colors">CC BY 4.0 License</a>
+        <span aria-hidden="true">•</span>
+        <a href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noopener noreferrer" class="hover:text-ink-soft transition-colors">GitHub Foundation Repo</a>
       </div>
     </div>
   </div>

@@ -3,51 +3,126 @@ import Layout from '../../layouts/Layout.astro';
 import SearchWrapper from '../../components/SearchWrapper.astro';
 import ResourceCatalog from '../../components/ResourceCatalog';
 import catalog from '../../data/catalog.json';
+import meta from '../../data/meta.json';
+import { filterAndSortItems, groupLanguageNames } from '../../utils/catalogFilters';
 
 export function getStaticPaths() {
-  const allCategories = [...new Set((catalog as any[]).map((r) => r.category).filter(Boolean))];
-  return allCategories.map((cat) => ({
-    params: { slug: cat },
-    props: { category: cat },
+  const items = catalog as any[];
+  const byCategory = new Map<string, any[]>();
+  for (const item of items) {
+    if (!byCategory.has(item.category)) byCategory.set(item.category, []);
+    byCategory.get(item.category)!.push(item);
+  }
+  const slugs = ((meta as any).categorySlugs || {}) as Record<string, string>;
+  return Object.entries(slugs).map(([category, slug]) => ({
+    params: { slug },
+    props: { category, slug, items: byCategory.get(category) || [] },
   }));
 }
 
-const { category } = Astro.props;
-const items = (catalog as any[]).filter((r) => r.category === category);
-const categories = [category];
-const languages = [...new Set(items.map((i: any) => i.langName).filter(Boolean))].sort();
-const initialItems = items.slice(0, 24);
+const { category, slug, items } = Astro.props as { category: string; slug: string; items: any[] };
 
-const cleanName = category.replace(/<[^>]+>/g, '').replace(/\\/g, '');
+const sortedItems = filterAndSortItems(items, { sortBy: 'title-asc' });
+const initialItems = sortedItems.slice(0, 24);
+const initialComplete = sortedItems.length <= 24;
+const languages = groupLanguageNames(items.map((item) => item.langName));
+
+const typeLabels: Array<[string, string, string]> = [
+  ['books', 'books', 'tone-accent'],
+  ['courses', 'courses', 'tone-cyan'],
+  ['casts', 'podcasts', 'tone-purple'],
+  ['more', 'cheat sheets', 'tone-amber'],
+];
+const typeCounts: Record<string, number> = {};
+for (const item of items) typeCounts[item.type] = (typeCounts[item.type] || 0) + 1;
+const breakdown = typeLabels
+  .filter(([type]) => typeCounts[type])
+  .map(([type, label]) => `${typeCounts[type].toLocaleString()} ${label}`);
+
+const description =
+  `Browse ${items.length.toLocaleString()} free ${category} resources` +
+  (breakdown.length ? ` — ${breakdown.join(', ')}` : '') +
+  '. Curated from the open-source community catalog.';
+
+const cleanCategory = category.replace(/<[^>]+>/g, '').trim();
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const dataUrl = `/data/categories/${encodeURIComponent(slug)}.json`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${cleanCategory} Resources`,
+    description,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'DevFreeBooks', url: site.href },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: sortedItems.slice(0, 10).map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.title,
+        url: item.url,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.href },
+      { '@type': 'ListItem', position: 2, name: cleanCategory, item: canonical },
+    ],
+  },
+];
 ---
 
-<Layout
-  title={`${cleanName} Resources | DevFreeBooks`}
-  description={`Browse ${items.length.toLocaleString()} free programming books, courses, and resources for ${cleanName}.`}
->
+<Layout title={`${cleanCategory} Resources | DevFreeBooks`} description={description} jsonLd={jsonLd}>
   <SearchWrapper />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-10">
-      <a href="/" class="text-sm text-slate-500 hover:text-emerald-400 transition-colors mb-4 inline-flex items-center gap-1">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-        Back to Home
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-ink-muted flex items-center gap-2 flex-wrap">
+      <a href="/" class="hover:text-accent transition-colors inline-flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Home
       </a>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-        <span class="gradient-text">{cleanName}</span>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-soft" aria-current="page">Topic</span>
+    </nav>
+
+    <div class="mb-8 sm:mb-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink break-words">
+        <span class="gradient-text">{cleanCategory}</span>
       </h1>
-      <p class="text-slate-400 mt-2">{items.length.toLocaleString()} free resources available</p>
+      <p class="text-ink-muted mt-2">
+        {items.length.toLocaleString()} free resources in this topic
+      </p>
+      {breakdown.length > 0 && (
+        <ul class="flex flex-wrap items-center gap-1.5 mt-3" aria-label="Resource types in this topic">
+          {typeLabels
+            .filter(([type]) => typeCounts[type])
+            .map(([type, label, tone]) => (
+              <li class={`badge ${tone}`}>
+                {typeCounts[type].toLocaleString()} {label}
+              </li>
+            ))}
+        </ul>
+      )}
     </div>
 
     <ResourceCatalog
       client:load
       type="all"
       initialItems={initialItems}
-      categories={categories}
+      categories={[category]}
       languages={languages}
       totalCount={items.length}
-      dataUrl="/data/catalog.json"
+      dataUrl={dataUrl}
       fixedCategory={category}
+      initialComplete={initialComplete}
     />
   </section>
 </Layout>

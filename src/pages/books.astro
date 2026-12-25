@@ -1,44 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import SearchWrapper from '../components/SearchWrapper.astro';
-import ResourceCatalog from '../components/ResourceCatalog';
-import allBooks from '../data/books.json';
-
-const categories = [...new Set(allBooks.map((b: any) => b.category).filter(Boolean))].sort();
-const languages = [...new Set(allBooks.map((b: any) => b.langName).filter(Boolean))].sort();
-
-// Server-render first 24 items for instant HTML & SEO
-const initialItems = allBooks.slice(0, 24);
+import CatalogPage from '../components/CatalogPage.astro';
+import books from '../data/books.json';
 ---
 
-<Layout
-  title="Free Programming Books | DevFreeBooks"
-  description={`Browse ${allBooks.length.toLocaleString()} free programming books across ${categories.length} topics.`}
->
-  <SearchWrapper />
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-10">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="text-4xl">📚</span>
-        <div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
-            Free Programming <span class="gradient-text">Books</span>
-          </h1>
-          <p class="text-slate-400 mt-1">
-            Browse {allBooks.length.toLocaleString()} free programming books across {categories.length} topics
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <ResourceCatalog
-      client:load
-      type="books"
-      initialItems={initialItems}
-      categories={categories}
-      languages={languages}
-      totalCount={allBooks.length}
-    />
-  </section>
-</Layout>
+<CatalogPage
+  type="books"
+  emoji="📚"
+  pageTitle="Free Programming Books | DevFreeBooks"
+  headingStart="Free Programming"
+  headingAccent="Books"
+  items={books}
+  itemLabel="free programming books"
+  navLabel="Books"
+/>

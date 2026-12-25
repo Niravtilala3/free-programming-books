@@ -1,44 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import SearchWrapper from '../components/SearchWrapper.astro';
-import ResourceCatalog from '../components/ResourceCatalog';
-import allCourses from '../data/courses.json';
-
-const categories = [...new Set(allCourses.map((c: any) => c.category).filter(Boolean))].sort();
-const languages = [...new Set(allCourses.map((c: any) => c.langName).filter(Boolean))].sort();
-
-// Server-render first 24 items for instant HTML & SEO
-const initialItems = allCourses.slice(0, 24);
+import CatalogPage from '../components/CatalogPage.astro';
+import courses from '../data/courses.json';
 ---
 
-<Layout
-  title="Free Online Courses | DevFreeBooks"
-  description={`Browse ${allCourses.length.toLocaleString()} free courses, tutorials, and MOOCs across ${categories.length} topics.`}
->
-  <SearchWrapper />
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-10">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="text-4xl">🎓</span>
-        <div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
-            Free Online <span class="gradient-text">Courses</span>
-          </h1>
-          <p class="text-slate-400 mt-1">
-            Browse {allCourses.length.toLocaleString()} free courses, tutorials, and MOOCs across {categories.length} topics
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <ResourceCatalog
-      client:load
-      type="courses"
-      initialItems={initialItems}
-      categories={categories}
-      languages={languages}
-      totalCount={allCourses.length}
-    />
-  </section>
-</Layout>
+<CatalogPage
+  type="courses"
+  emoji="🎓"
+  pageTitle="Free Online Courses | DevFreeBooks"
+  headingStart="Free Online"
+  headingAccent="Courses"
+  items={courses}
+  itemLabel="free courses, tutorials, and MOOCs"
+  navLabel="Courses"
+/>

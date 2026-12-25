@@ -2,17 +2,28 @@
 import Layout from '../layouts/Layout.astro';
 import SearchWrapper from '../components/SearchWrapper.astro';
 import ReadingListView from '../components/ReadingListView';
+import meta from '../data/meta.json';
+
+const description = `Your saved free programming books, courses, podcasts and cheat sheets — stored in your browser and available offline. Browse ${(meta as any).totalResources.toLocaleString()} curated resources on DevFreeBooks.`;
 ---
 
-<Layout title="My Reading List | DevFreeBooks">
+<Layout title="My Reading List | DevFreeBooks" description={description}>
   <SearchWrapper />
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-10">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-ink-muted flex items-center gap-2">
+      <a href="/" class="hover:text-accent transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-soft" aria-current="page">My Reading List</span>
+    </nav>
+
+    <div class="mb-8 sm:mb-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
         My Reading <span class="gradient-text">List</span>
       </h1>
-      <p class="text-slate-400 mt-1">Manage and export your saved resources offline</p>
+      <p class="text-ink-muted mt-1.5">
+        Saved resources, stored locally in your browser — ready even when you’re offline.
+      </p>
     </div>
 
     <ReadingListView client:load />

@@ -42,6 +42,7 @@ const {
   exportBookmarksJSON,
   exportBookmarksMarkdown,
   importBookmarksJSON,
+  isSafeResourceUrl,
   STORAGE_KEY,
   LEGACY_STORAGE_KEY,
 } = await import('../src/utils/bookmarks.ts');
@@ -271,5 +272,44 @@ assert.doesNotThrow(() => {
 globalThis.window = originalWindow;
 globalThis.localStorage = originalLocalStorage;
 console.log('✓ SSR guards handle undefined window and localStorage safely');
+
+// -------------------------------------------------------------
+// Test 9: Import validation, URL safety and categorySlug preservation
+// -------------------------------------------------------------
+resetEnv();
+assert.strictEqual(isSafeResourceUrl('https://example.com/book'), true);
+assert.strictEqual(isSafeResourceUrl('http://example.com/book'), true);
+assert.strictEqual(isSafeResourceUrl('javascript:alert(1)'), false);
+assert.strictEqual(isSafeResourceUrl('data:text/html,<script>alert(1)</script>'), false);
+assert.strictEqual(isSafeResourceUrl(''), false);
+
+const dangerousImport = importBookmarksJSON(
+  JSON.stringify([
+    { id: 'xss', title: 'Bad', url: 'javascript:alert(1)', type: 'books', category: 'X', formats: ['WEB'] },
+    { id: 'ok', title: 'Good', url: 'https://good.example/book', type: 'books', category: 'Rust', categorySlug: 'rust', formats: ['PDF'] },
+  ])
+);
+assert.strictEqual(dangerousImport.success, true);
+assert.strictEqual(dangerousImport.count, 1, 'Only the safe bookmark should be imported');
+assert.strictEqual(getBookmarks().length, 1);
+assert.strictEqual(getBookmarks()[0].url, 'https://good.example/book');
+assert.strictEqual(getBookmarks()[0].categorySlug, 'rust');
+assert.strictEqual(isSafeResourceUrl(getBookmarks()[0].url), true);
+console.log('✓ Import rejects unsafe URLs and preserves categorySlug');
+
+// -------------------------------------------------------------
+// Test 10: Markdown export escapes parentheses in URLs
+// -------------------------------------------------------------
+resetEnv();
+toggleBookmark({
+  ...sampleBook,
+  id: 'wiki-1',
+  title: 'Wiki [Book]',
+  url: 'https://en.wikipedia.org/wiki/Clipper(s)',
+});
+const wikiMd = exportBookmarksMarkdown();
+assert.ok(wikiMd.includes('https://en.wikipedia.org/wiki/Clipper%28s%29'), 'Parentheses in URLs should be escaped for Markdown');
+assert.ok(wikiMd.includes('Wiki \\[Book\\]'), 'Brackets in titles should be escaped for Markdown');
+console.log('✓ Markdown export escapes brackets and parentheses');
 
 console.log('\n✅ All bookmarks unit tests passed!');

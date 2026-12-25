@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SearchWrapper from './SearchWrapper.astro';
+import ResourceCatalog from './ResourceCatalog';
+import { filterAndSortItems, groupLanguageNames, type CatalogItem } from '../utils/catalogFilters';
+
+interface Props {
+  type: 'books' | 'courses' | 'casts' | 'more';
+  emoji: string;
+  pageTitle: string;
+  headingStart: string;
+  headingAccent: string;
+  items: CatalogItem[];
+  itemLabel: string;
+  navLabel: string;
+}
+
+const { type, emoji, pageTitle, headingStart, headingAccent, items, itemLabel, navLabel } = Astro.props;
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+
+const categories = [...new Set(items.map((item) => item.category).filter(Boolean))].sort((a, b) =>
+  collator.compare(a, b)
+);
+const languages = groupLanguageNames(items.map((item) => item.langName));
+
+// Server-render the same first page the hydrated island shows, sorted consistently.
+const initialItems = filterAndSortItems(items, { sortBy: 'title-asc' }).slice(0, 24);
+const description = `Browse ${items.length.toLocaleString()} ${itemLabel} across ${categories.length} topics and ${languages.length} language editions.`;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description,
+  url: canonical,
+  isPartOf: { '@type': 'WebSite', name: 'DevFreeBooks', url: site.href },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: initialItems.slice(0, 10).map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.title,
+      url: item.url,
+    })),
+  },
+};
+---
+
+<Layout title={pageTitle} description={description} jsonLd={jsonLd}>
+  <SearchWrapper />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-ink-muted flex items-center gap-2">
+      <a href="/" class="hover:text-accent transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-soft" aria-current="page">{navLabel}</span>
+    </nav>
+
+    <div class="mb-8 sm:mb-10">
+      <div class="flex items-start sm:items-center gap-3 mb-2">
+        <span class="text-3xl sm:text-4xl leading-none" aria-hidden="true">{emoji}</span>
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+            {headingStart} <span class="gradient-text">{headingAccent}</span>
+          </h1>
+          <p class="text-ink-muted mt-1.5">
+            {items.length.toLocaleString()} {itemLabel} across {categories.length} topics
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <ResourceCatalog
+      client:load
+      type={type}
+      initialItems={initialItems}
+      categories={categories}
+      languages={languages}
+      totalCount={items.length}
+    />
+  </section>
+</Layout>

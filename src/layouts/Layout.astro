@@ -8,73 +8,194 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
-  title = "DevFreeBooks | Free Programming Books, Courses & Learning Resources",
-  description = "A modern, developer-friendly catalog of 10,000+ free programming books, interactive courses, tech podcasts, and cheat sheets curated from GitHub.",
-  image = "/og-image.png"
+  title = 'DevFreeBooks | Free Programming Books, Courses & Learning Resources',
+  description = 'Explore 10,000+ free programming books, courses, podcasts and cheat sheets in 50+ languages, curated from the Free Ebook Foundation community catalog.',
+  image = '/og-image.png',
+  jsonLd,
+  noindex = false,
 } = Astro.props;
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'DevFreeBooks',
+  alternateName: 'Free Programming Books',
+  url: site.href,
+  description,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: new URL('/books?q={search_term_string}', site).href,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.classList.toggle('light', theme === 'light');
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="theme-color" content="#070b12" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonical} />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DevFreeBooks" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DevFreeBooks — free programming books, courses, podcasts and cheat sheets" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- Self-hosted variable fonts -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" set:html={serializeJsonLd(websiteJsonLd)} />
+    {extraJsonLd.map((entry) => <script type="application/ld+json" set:html={serializeJsonLd(entry)} />)}
 
     <ClientRouter />
-
-    <script is:inline>
-      // Apply theme preference on load
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-          return 'light';
-        }
-        return 'dark';
-      })();
-
-      if (theme === 'light') {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.classList.add('light');
-      } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
-      }
-    </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-[#090d16] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-300">
-    <div class="fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.12),rgba(255,255,255,0))] pointer-events-none z-0"></div>
-    <div class="fixed inset-0 bg-[linear-gradient(to_right,#1e293b08_1px,transparent_1px),linear-gradient(to_bottom,#1e293b08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0"></div>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink antialiased">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="page-orbs" aria-hidden="true"></div>
+    <div class="page-grid" aria-hidden="true"></div>
 
     <Navbar />
 
-    <main class="flex-grow z-10">
+    <main id="main-content" tabindex="-1" class="relative z-10 flex-grow outline-none">
       <slot />
     </main>
 
     <Footer />
   </body>
 </html>
+
+<script>
+  import {
+    applyTheme,
+    getActiveTheme,
+    getPreferredTheme,
+    themeToggleLabel,
+    toggleTheme,
+    watchSystemTheme,
+  } from '../utils/theme';
+
+  const startup = () => {
+    applyTheme(getPreferredTheme());
+
+    const syncToggleLabels = () => {
+      const theme = getActiveTheme();
+      const label = themeToggleLabel(theme);
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+      });
+    };
+
+    syncToggleLabels();
+    watchSystemTheme();
+
+    window.addEventListener('theme-changed', syncToggleLabels);
+    document.addEventListener('astro:page-load', syncToggleLabels);
+
+    // Avoid a light/dark flash while ClientRouter swaps in the next page.
+    document.addEventListener('astro:before-swap', (event) => {
+      const nextDocument = (event as any).newDocument as Document | undefined;
+      if (!nextDocument) return;
+      const theme = getActiveTheme();
+      const root = nextDocument.documentElement;
+      root.classList.toggle('dark', theme === 'dark');
+      root.classList.toggle('light', theme === 'light');
+      root.dataset.theme = theme;
+    });
+
+    document.addEventListener('astro:after-swap', () => {
+      applyTheme(getActiveTheme());
+    });
+
+    if ('serviceWorker' in navigator && import.meta.env.PROD) {
+      window.addEventListener(
+        'load',
+        () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            /* offline support is progressive enhancement */
+          });
+        },
+        { once: true }
+      );
+    }
+  };
+
+  const guard = window as any;
+  if (!guard.__fpbShellInit) {
+    guard.__fpbShellInit = true;
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const toggle = target?.closest<HTMLButtonElement>('[data-theme-toggle]');
+      if (toggle) {
+        event.preventDefault();
+        toggleTheme();
+        return;
+      }
+      const heroSearch = target?.closest<HTMLElement>('#hero-search');
+      if (heroSearch) {
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent('open-search-modal', { detail: { trigger: heroSearch } }));
+      }
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'theme') applyTheme(getPreferredTheme());
+    });
+    startup();
+  }
+</script>

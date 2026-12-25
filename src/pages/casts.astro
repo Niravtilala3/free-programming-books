@@ -1,44 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import SearchWrapper from '../components/SearchWrapper.astro';
-import ResourceCatalog from '../components/ResourceCatalog';
-import allCasts from '../data/casts.json';
-
-const categories = [...new Set(allCasts.map((c: any) => c.category).filter(Boolean))].sort();
-const languages = [...new Set(allCasts.map((c: any) => c.langName).filter(Boolean))].sort();
-
-// Server-render first 24 items for instant HTML & SEO
-const initialItems = allCasts.slice(0, 24);
+import CatalogPage from '../components/CatalogPage.astro';
+import casts from '../data/casts.json';
 ---
 
-<Layout
-  title="Free Podcasts & Screencasts | DevFreeBooks"
-  description={`Browse ${allCasts.length.toLocaleString()} free tech podcasts and screencasts across ${categories.length} topics.`}
->
-  <SearchWrapper />
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="mb-10">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="text-4xl">🎧</span>
-        <div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-white">
-            Free Podcasts & <span class="gradient-text">Screencasts</span>
-          </h1>
-          <p class="text-slate-400 mt-1">
-            Browse {allCasts.length.toLocaleString()} free tech podcasts and screencasts across {categories.length} topics
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <ResourceCatalog
-      client:load
-      type="casts"
-      initialItems={initialItems}
-      categories={categories}
-      languages={languages}
-      totalCount={allCasts.length}
-    />
-  </section>
-</Layout>
+<CatalogPage
+  type="casts"
+  emoji="🎧"
+  pageTitle="Free Podcasts & Screencasts | DevFreeBooks"
+  headingStart="Free Podcasts &"
+  headingAccent="Screencasts"
+  items={casts}
+  itemLabel="free tech podcasts and screencasts"
+  navLabel="Podcasts"
+/>

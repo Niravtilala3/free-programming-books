@@ -8,7 +8,13 @@ export interface BookmarkItem {
   authors: string;
   formats: string[];
   langName?: string;
+  categorySlug?: string;
   savedAt: number;
+}
+
+/** Only http(s) destinations may ever be rendered as links. */
+export function isSafeResourceUrl(url: unknown): url is string {
+  return typeof url === 'string' && /^https?:\/\/\S+/i.test(url.trim());
 }
 
 export const STORAGE_KEY = 'devfreebooks-bookmarks';
@@ -51,6 +57,7 @@ export function getBookmarks(): BookmarkItem[] {
             authors: String(entry.authors || ''),
             formats: Array.isArray(entry.formats) ? entry.formats : ['WEB'],
             langName: entry.langName ? String(entry.langName) : undefined,
+            categorySlug: entry.categorySlug ? String(entry.categorySlug) : undefined,
             savedAt: typeof entry.savedAt === 'number' ? entry.savedAt : Date.now(),
           };
         });
@@ -157,7 +164,9 @@ export function exportBookmarksMarkdown(): string {
     list.forEach((item) => {
       const formats = item.formats && item.formats.length ? ` \`[${item.formats.join(', ')}]\`` : '';
       const authors = item.authors ? ` — *${item.authors}*` : '';
-      lines.push(`- [ ] [${item.title}](${item.url}) (${item.category || 'General'})${formats}${authors}`);
+      const title = (item.title || 'Untitled').replace(/\[/g, '\\[').replace(/\]/g, '\\]');
+      const url = (item.url || '').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s/g, '%20');
+      lines.push(`- [ ] [${title}](${url}) (${item.category || 'General'})${formats}${authors}`);
     });
     lines.push('');
   });
@@ -176,26 +185,35 @@ export function importBookmarksJSON(jsonString: string): { success: boolean; cou
     const existingIds = new Set(current.map((i) => i.id));
     const validNewItems: BookmarkItem[] = [];
 
-    data.forEach((item: any) => {
-      if (item && typeof item === 'object' && item.id && item.title && item.url) {
+    for (const item of data) {
+      if (validNewItems.length >= 5000) break;
+      if (
+        item &&
+        typeof item === 'object' &&
+        item.id &&
+        item.title &&
+        isSafeResourceUrl(item.url) &&
+        !existingIds.has(String(item.id))
+      ) {
         const id = String(item.id);
-        if (!existingIds.has(id)) {
-          validNewItems.push({
-            id,
-            title: String(item.title),
-            url: String(item.url),
-            type: String(item.type || 'books'),
-            category: String(item.category || 'General'),
-            subcategory: item.subcategory ? String(item.subcategory) : undefined,
-            authors: String(item.authors || ''),
-            formats: Array.isArray(item.formats) ? item.formats : ['WEB'],
-            langName: item.langName ? String(item.langName) : undefined,
-            savedAt: typeof item.savedAt === 'number' ? item.savedAt : Date.now(),
-          });
-          existingIds.add(id);
-        }
+        validNewItems.push({
+          id,
+          title: String(item.title).slice(0, 500),
+          url: String(item.url).trim(),
+          type: String(item.type || 'books').slice(0, 32),
+          category: String(item.category || 'General').slice(0, 120),
+          subcategory: item.subcategory ? String(item.subcategory).slice(0, 120) : undefined,
+          authors: item.authors ? String(item.authors).slice(0, 300) : '',
+          formats: Array.isArray(item.formats)
+            ? item.formats.filter((f: unknown) => typeof f === 'string').slice(0, 10)
+            : ['WEB'],
+          langName: item.langName ? String(item.langName).slice(0, 60) : undefined,
+          categorySlug: item.categorySlug ? String(item.categorySlug).slice(0, 200) : undefined,
+          savedAt: typeof item.savedAt === 'number' ? item.savedAt : Date.now(),
+        });
+        existingIds.add(id);
       }
-    });
+    }
 
     const merged = [...validNewItems, ...current];
     saveBookmarks(merged);

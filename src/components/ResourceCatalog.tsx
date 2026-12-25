@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { isBookmarked, toggleBookmark, getBookmarks } from '../utils/bookmarks';
+import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue } from 'react';
+import { getBookmarks, toggleBookmark } from '../utils/bookmarks';
 import { showToast } from '../utils/toast';
+import { fetchCatalog, clearCatalogCache } from '../utils/catalogData';
 import {
   filterAndSortItems,
   type CatalogItem,
@@ -12,26 +13,34 @@ export type { CatalogItem, CatalogSortOption };
 export interface ResourceCatalogProps {
   type: 'books' | 'courses' | 'casts' | 'more' | 'all';
   initialItems: CatalogItem[];
-  categories: string[];
-  languages: string[];
+  categories?: string[];
+  languages?: string[];
   totalCount?: number;
-  typeLabel?: string;
   dataUrl?: string;
   fixedCategory?: string;
+  /** True when `initialItems` already contains every item (small categories). */
+  initialComplete?: boolean;
+  /** Language bundles are already scoped, so the language dropdown is hidden. */
+  hideLanguageFilter?: boolean;
 }
 
 const PAGE_SIZE = 24;
 
-const FORMAT_LIST = ['All', 'PDF', 'EPUB', 'WEB', 'HTML', 'VIDEO', 'IPYNB', 'KINDLE'];
+const FORMAT_LIST = ['All', 'PDF', 'EPUB', 'HTML', 'WEB', 'VIDEO', 'KINDLE', 'IPYNB'];
+const SORT_OPTIONS: CatalogSortOption[] = ['title-asc', 'title-desc', 'category'];
 
-const FORMAT_COLORS: Record<string, string> = {
-  PDF: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
-  VIDEO: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
-  WEB: 'bg-slate-600/30 text-slate-300 border-slate-600/40',
-  HTML: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
-  EPUB: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-  IPYNB: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
-  KINDLE: 'bg-amber-600/20 text-amber-400 border-amber-600/30',
+const FORMAT_TONES: Record<string, string> = {
+  PDF: 'tone-blue',
+  VIDEO: 'tone-purple',
+  WEB: 'tone-neutral',
+  HTML: 'tone-teal',
+  EPUB: 'tone-amber',
+  IPYNB: 'tone-orange',
+  KINDLE: 'tone-amber',
+  MARKDOWN: 'tone-neutral',
+  ODT: 'tone-neutral',
+  DOCX: 'tone-neutral',
+  PPTX: 'tone-neutral',
 };
 
 const TYPE_ICONS: Record<string, string> = {
@@ -41,45 +50,70 @@ const TYPE_ICONS: Record<string, string> = {
   more: '📋',
 };
 
+function categoryHref(item: CatalogItem): string {
+  return `/category/${encodeURIComponent(item.categorySlug || item.category)}`;
+}
+
 export default function ResourceCatalog({
   type,
   initialItems = [],
   categories = [],
   languages = [],
   totalCount,
-  typeLabel,
   dataUrl,
   fixedCategory,
+  initialComplete = false,
+  hideLanguageFilter = false,
 }: ResourceCatalogProps) {
   const [allItems, setAllItems] = useState<CatalogItem[]>(initialItems || []);
-  const [hasLoadedFull, setHasLoadedFull] = useState(false);
+  const [hasLoadedFull, setHasLoadedFull] = useState(initialComplete);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Filters & Sorting state
+  // Filters & sorting
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [selectedLang, setSelectedLang] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(fixedCategory || '');
   const [selectedFormat, setSelectedFormat] = useState('All');
-  const [sortBy, setSortBy] = useState<'title-asc' | 'title-desc' | 'category'>('title-asc');
+  const [sortBy, setSortBy] = useState<CatalogSortOption>('title-asc');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  // Bookmarks reactive set
+  // Bookmarks
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(new Set());
 
-  // Guards and refs to prevent race conditions during URL syncing
   const isMountedRef = useRef(false);
   const loadingRef = useRef(false);
-  const hasLoadedFullRef = useRef(false);
+  const hasLoadedFullRef = useRef(initialComplete);
+  const urlReadyRef = useRef(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const resolvedDataUrl = dataUrl || (type === 'all' ? '/data/catalog.json' : `/data/${type}.json`);
+  const resolvedDataUrl =
+    dataUrl || (type === 'all' ? '/data/catalog.json' : `/data/${type}.json`);
 
-  // Sync bookmarks from storage and custom event listener
+  // Press "/" anywhere on the page to jump into catalog search.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      const input = searchInputRef.current;
+      if (!input) return;
+      event.preventDefault();
+      input.scrollIntoView({ block: 'center' });
+      input.focus();
+      input.select();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Keep bookmark state in sync with other cards, the modal and other tabs.
   useEffect(() => {
     const updateBookmarks = () => {
-      const items = getBookmarks();
-      setBookmarkedIds(new Set(items.map((b) => b.id)));
+      setBookmarkedIds(new Set(getBookmarks().map((b) => b.id)));
     };
-
     updateBookmarks();
     window.addEventListener('reading-list-updated', updateBookmarks);
     window.addEventListener('storage', updateBookmarks);
@@ -89,29 +123,31 @@ export default function ResourceCatalog({
     };
   }, []);
 
-  // Fetch full dataset on-demand
-  const fetchFullCatalog = useCallback(async () => {
-    if (hasLoadedFullRef.current || loadingRef.current) return;
-    loadingRef.current = true;
-    setLoading(true);
-    try {
-      const res = await fetch(resolvedDataUrl);
-      if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-      const data: CatalogItem[] = await res.json();
-      setAllItems(data);
-      hasLoadedFullRef.current = true;
-      setHasLoadedFull(true);
-    } catch (e) {
-      console.error('Failed to load full catalog', e);
-    } finally {
-      loadingRef.current = false;
-      setLoading(false);
-    }
-  }, [resolvedDataUrl]);
+  const fetchFullCatalog = useCallback(
+    async (force = false) => {
+      if (!force && (hasLoadedFullRef.current || loadingRef.current)) return;
+      if (force) clearCatalogCache(resolvedDataUrl);
+      loadingRef.current = true;
+      setLoading(true);
+      setLoadError(null);
+      try {
+        const data = await fetchCatalog(resolvedDataUrl);
+        setAllItems(data);
+        hasLoadedFullRef.current = true;
+        setHasLoadedFull(true);
+      } catch (err) {
+        console.error('Failed to load full catalog', err);
+        setLoadError('We could not load the full catalog. Check your connection and try again.');
+      } finally {
+        loadingRef.current = false;
+        setLoading(false);
+      }
+    },
+    [resolvedDataUrl]
+  );
 
-  // Read URL params on initial mount
+  // Read URL parameters on first mount.
   useEffect(() => {
-    if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const q = params.get('q') || '';
     const lang = params.get('lang') || '';
@@ -119,68 +155,60 @@ export default function ResourceCatalog({
     const format = params.get('format') || 'All';
     const sort = params.get('sort');
 
-    let hasFilter = false;
+    let needsFull = false;
     if (q) {
       setSearch(q);
-      hasFilter = true;
+      needsFull = true;
     }
-    if (lang) {
-      setSelectedLang(lang);
-      hasFilter = true;
+    if (!hideLanguageFilter && lang) {
+      setSelectedLang(lang.startsWith('English') ? 'English' : lang);
+      needsFull = true;
     }
     if (!fixedCategory && cat) {
       setSelectedCategory(cat);
-      hasFilter = true;
+      needsFull = true;
     }
-    if (format && format !== 'All') {
+    if (format !== 'All' && FORMAT_LIST.includes(format)) {
       setSelectedFormat(format);
-      hasFilter = true;
+      needsFull = true;
     }
-    if (sort === 'title-asc' || sort === 'title-desc' || sort === 'category') {
-      setSortBy(sort);
-    }
-
-    // If query parameters exist, fetch full dataset immediately to satisfy filters
-    if (hasFilter) {
-      fetchFullCatalog();
+    if (sort && SORT_OPTIONS.includes(sort as CatalogSortOption)) {
+      setSortBy(sort as CatalogSortOption);
+      if (sort !== 'title-asc') needsFull = true;
     }
 
-    // Delay enabling URL synchronization until initial params are safely populated
-    const timer = setTimeout(() => {
+    if (needsFull) fetchFullCatalog();
+
+    const timer = window.setTimeout(() => {
       isMountedRef.current = true;
-    }, 50);
+      urlReadyRef.current = true;
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [fetchFullCatalog, fixedCategory, hideLanguageFilter]);
 
-    return () => clearTimeout(timer);
-  }, [fetchFullCatalog, fixedCategory]);
-
-  // Update URL params when filters change (debounced 200ms + try/catch for Safari rate limits)
+  // Mirror filter state into the address bar for shareable deep links.
   useEffect(() => {
-    if (!isMountedRef.current || typeof window === 'undefined') return;
-
-    const timer = setTimeout(() => {
+    if (!isMountedRef.current || !urlReadyRef.current) return;
+    const timer = window.setTimeout(() => {
       try {
         const params = new URLSearchParams();
         if (search.trim()) params.set('q', search.trim());
-        if (selectedLang) params.set('lang', selectedLang);
+        if (!hideLanguageFilter && selectedLang) params.set('lang', selectedLang);
         if (!fixedCategory && selectedCategory) params.set('cat', selectedCategory);
-        if (selectedFormat && selectedFormat !== 'All') params.set('format', selectedFormat);
-        if (sortBy && sortBy !== 'title-asc') params.set('sort', sortBy);
-
-        const queryString = params.toString();
-        const newUrl = queryString ? `${window.location.pathname}?${queryString}` : window.location.pathname;
-        window.history.replaceState(window.history.state, '', newUrl);
-      } catch (err) {
-        // Safari rate limits replaceState (max 100 calls per 30 seconds) or SecurityError
-        console.warn('Failed to update URL history state:', err);
+        if (selectedFormat !== 'All') params.set('format', selectedFormat);
+        if (sortBy !== 'title-asc') params.set('sort', sortBy);
+        const query = params.toString();
+        const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+        window.history.replaceState(window.history.state, '', nextUrl);
+      } catch {
+        /* Safari rate-limits replaceState; ignoring keeps filters working. */
       }
-    }, 200);
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [search, selectedLang, selectedCategory, selectedFormat, sortBy, fixedCategory, hideLanguageFilter]);
 
-    return () => clearTimeout(timer);
-  }, [search, selectedLang, selectedCategory, selectedFormat, sortBy, fixedCategory]);
-
-  // Handle browser popstate navigation (back/forward)
+  // Restore state on browser back/forward.
   useEffect(() => {
-    if (typeof window === 'undefined') return;
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search);
       const q = params.get('q') || '';
@@ -190,55 +218,84 @@ export default function ResourceCatalog({
       const sort = params.get('sort');
 
       setSearch(q);
-      setSelectedLang(lang);
-      if (!fixedCategory) {
-        setSelectedCategory(cat);
-      }
-      setSelectedFormat(format);
-      if (sort === 'title-asc' || sort === 'title-desc' || sort === 'category') {
-        setSortBy(sort);
+      if (!hideLanguageFilter) setSelectedLang(lang.startsWith('English') ? 'English' : lang);
+      if (!fixedCategory) setSelectedCategory(cat);
+      setSelectedFormat(FORMAT_LIST.includes(format) ? format : 'All');
+      if (sort && SORT_OPTIONS.includes(sort as CatalogSortOption)) {
+        setSortBy(sort as CatalogSortOption);
       } else {
         setSortBy('title-asc');
       }
+      setVisibleCount(PAGE_SIZE);
 
-      if (q || lang || (!fixedCategory && cat) || (format && format !== 'All')) {
-        fetchFullCatalog();
-      }
+      if (q || (!hideLanguageFilter && lang) || (!fixedCategory && cat) || format !== 'All') fetchFullCatalog();
     };
-
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [fetchFullCatalog, fixedCategory]);
+  }, [fetchFullCatalog, fixedCategory, hideLanguageFilter]);
 
-  // Filter change handlers that automatically trigger catalog fetch if needed
-  const handleSearchChange = (val: string) => {
-    setSearch(val);
-    setVisibleCount(PAGE_SIZE);
+  // Warm the full bundle while the browser is idle so the first interaction is instant.
+  useEffect(() => {
+    if (hasLoadedFullRef.current) return;
+    const connection = (navigator as any).connection;
+    if (connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g')) {
+      return;
+    }
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    const schedule = () => {
+      if (!hasLoadedFullRef.current && !loadingRef.current) fetchFullCatalog();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(schedule, { timeout: 2500 });
+    } else {
+      timeoutId = window.setTimeout(schedule, 1400);
+    }
+    return () => {
+      if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [fetchFullCatalog]);
+
+  const ensureFull = useCallback(() => {
     if (!hasLoadedFullRef.current) fetchFullCatalog();
+  }, [fetchFullCatalog]);
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setVisibleCount(PAGE_SIZE);
+    ensureFull();
+  };
+  const handleLangChange = (value: string) => {
+    setSelectedLang(value);
+    setVisibleCount(PAGE_SIZE);
+    ensureFull();
+  };
+  const handleCategoryChange = (value: string) => {
+    setSelectedCategory(value);
+    setVisibleCount(PAGE_SIZE);
+    ensureFull();
+  };
+  const handleFormatChange = (value: string) => {
+    setSelectedFormat(value);
+    setVisibleCount(PAGE_SIZE);
+    ensureFull();
+  };
+  const handleSortChange = (value: CatalogSortOption) => {
+    setSortBy(value);
+    setVisibleCount(PAGE_SIZE);
+    ensureFull();
   };
 
-  const handleLangChange = (val: string) => {
-    setSelectedLang(val);
-    setVisibleCount(PAGE_SIZE);
-    if (!hasLoadedFullRef.current) fetchFullCatalog();
-  };
-
-  const handleCategoryChange = (val: string) => {
-    setSelectedCategory(val);
-    setVisibleCount(PAGE_SIZE);
-    if (!hasLoadedFullRef.current) fetchFullCatalog();
-  };
-
-  const handleFormatChange = (val: string) => {
-    setSelectedFormat(val);
-    setVisibleCount(PAGE_SIZE);
-    if (!hasLoadedFullRef.current) fetchFullCatalog();
-  };
-
-  const handleSortChange = (val: 'title-asc' | 'title-desc' | 'category') => {
-    setSortBy(val);
-    setVisibleCount(PAGE_SIZE);
-  };
+  const isFiltered = Boolean(
+    search.trim() ||
+      selectedLang ||
+      (!fixedCategory && selectedCategory) ||
+      selectedFormat !== 'All' ||
+      sortBy !== 'title-asc'
+  );
 
   const handleResetFilters = () => {
     setSearch('');
@@ -249,24 +306,35 @@ export default function ResourceCatalog({
     setVisibleCount(PAGE_SIZE);
   };
 
-  // Filter and sort items
-  const filteredItems = useMemo(() => {
-    return filterAndSortItems(allItems, {
-      search,
-      selectedLang,
-      selectedCategory: fixedCategory || selectedCategory,
-      selectedFormat,
-      sortBy,
-    });
-  }, [allItems, search, selectedLang, selectedCategory, selectedFormat, sortBy, fixedCategory]);
+  const filteredItems = useMemo(
+    () =>
+      filterAndSortItems(allItems, {
+        search: deferredSearch,
+        selectedLang,
+        selectedCategory: fixedCategory || selectedCategory,
+        selectedFormat,
+        sortBy,
+      }),
+    [allItems, deferredSearch, selectedLang, selectedCategory, selectedFormat, sortBy, fixedCategory]
+  );
 
-  const visibleItems = useMemo(() => {
-    return filteredItems.slice(0, visibleCount);
-  }, [filteredItems, visibleCount]);
+  const visibleItems = useMemo(
+    () => filteredItems.slice(0, visibleCount),
+    [filteredItems, visibleCount]
+  );
 
-  const handleBookmarkToggle = (item: CatalogItem, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const displayTotal =
+    isFiltered || hasLoadedFull ? filteredItems.length : (totalCount ?? filteredItems.length);
+  const remainingCount = hasLoadedFull
+    ? Math.max(0, filteredItems.length - visibleItems.length)
+    : Math.max(0, (totalCount ?? filteredItems.length) - visibleItems.length);
+
+  const blockingLoader = loading && !hasLoadedFull && isFiltered;
+  const blockingError = Boolean(loadError) && !hasLoadedFull && isFiltered;
+
+  const handleBookmarkToggle = (item: CatalogItem, event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
     const added = toggleBookmark({
       id: item.id,
       title: item.title,
@@ -277,17 +345,16 @@ export default function ResourceCatalog({
       authors: item.authors || '',
       formats: Array.isArray(item.formats) ? item.formats : ['WEB'],
       langName: item.langName,
+      categorySlug: item.categorySlug,
     });
-    showToast(
-      added
-        ? `Saved "${item.title.length > 32 ? item.title.slice(0, 32) + '...' : item.title}"`
-        : 'Removed from Reading List'
-    );
+    const shortTitle = item.title.length > 36 ? `${item.title.slice(0, 36)}…` : item.title;
+    if (added) showToast(`Saved “${shortTitle}” to your reading list`, 'success');
+    else showToast('Removed from reading list', 'info');
   };
 
-  const handleCopyLink = async (url: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleCopyLink = async (url: string, event: React.MouseEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(url);
@@ -299,153 +366,144 @@ export default function ResourceCatalog({
         document.body.appendChild(textArea);
         textArea.focus();
         textArea.select();
-        document.execCommand('copy');
+        const copied = document.execCommand('copy');
         document.body.removeChild(textArea);
+        if (!copied) throw new Error('Copy command failed');
       }
-      showToast('Resource link copied to clipboard!');
-    } catch (err) {
-      console.error('Failed to copy link', err);
-      showToast('Failed to copy link to clipboard');
+      showToast('Link copied to clipboard', 'success');
+    } catch {
+      showToast('Failed to copy link', 'error');
     }
   };
-
-  const isFiltered = Boolean(
-    search.trim() ||
-    selectedLang ||
-    (!fixedCategory && selectedCategory) ||
-    (selectedFormat && selectedFormat !== 'All') ||
-    sortBy !== 'title-asc'
-  );
-
-  const displayTotal = isFiltered || hasLoadedFull ? filteredItems.length : (totalCount ?? filteredItems.length);
-  const remainingCount = Math.max(0, displayTotal - visibleItems.length);
 
   const handleLoadMore = () => {
-    if (!hasLoadedFullRef.current) {
-      fetchFullCatalog();
-    }
-    setVisibleCount((prev) => prev + PAGE_SIZE);
+    if (!hasLoadedFullRef.current) fetchFullCatalog();
+    setVisibleCount((previous) => previous + PAGE_SIZE);
   };
+
+  const showSkeletons = blockingLoader;
 
   return (
     <div>
-      {/* Sticky Filter Bar */}
-      <div className="sticky top-16 z-30 glass-panel rounded-2xl p-4 mb-8 shadow-xl shadow-black/20 backdrop-blur-xl border border-slate-700/60 flex flex-col gap-3">
-        {/* Top Controls: Search + Selects */}
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Search Input */}
-          <div className="flex items-center gap-2 flex-1 min-w-[220px] bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700/60 focus-within:border-emerald-500 transition-colors">
-            <svg
-              className="w-4 h-4 text-emerald-400 flex-shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
+      {/* Sticky filter toolbar */}
+      <div className="catalog-toolbar glass-panel rounded-2xl p-3 sm:p-4 mb-8 flex flex-col gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+          <div className="col-span-2 flex items-center gap-2 w-full min-w-0 bg-field/80 px-3 py-2 rounded-xl border border-line/70 focus-within:border-accent transition-colors sm:w-auto sm:flex-1 sm:min-w-[200px]">
+            <svg className="w-4 h-4 text-accent flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
             <input
+              ref={searchInputRef}
               type="text"
               value={search}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Search by title, author, topic..."
+              onChange={(event) => handleSearchChange(event.target.value)}
+              placeholder="Search by title, author, or topic..."
               aria-label="Search resources by title, author, or topic"
-              className="bg-transparent text-sm text-white placeholder-slate-500 outline-none flex-1 font-medium"
+              aria-keyshortcuts="/"
+              enterKeyHint="search"
+              className="bg-transparent text-sm text-ink placeholder:text-ink-faint outline-none flex-1 font-medium min-w-0"
             />
-            {search && (
+            {search ? (
               <button
                 type="button"
                 onClick={() => handleSearchChange('')}
-                className="text-slate-500 hover:text-white text-xs px-1"
+                className="text-ink-muted hover:text-ink text-xs px-1"
                 aria-label="Clear search"
               >
                 ✕
               </button>
+            ) : (
+              <kbd
+                className="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-mono text-ink-muted bg-surface-2 border border-line/70 rounded-md"
+                title="Press / to search"
+                aria-hidden="true"
+              >
+                /
+              </kbd>
             )}
           </div>
 
-          {/* Language Selector */}
-          <select
-            value={selectedLang}
-            onChange={(e) => handleLangChange(e.target.value)}
-            className="bg-slate-900/80 text-sm text-slate-300 border border-slate-700/60 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 transition-colors"
-            aria-label="Filter by language"
-          >
-            <option value="">All Languages</option>
-            {languages.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
-
-          {/* Category Selector */}
-          {!fixedCategory && (
+          {!hideLanguageFilter && (
             <select
-              value={selectedCategory}
-              onChange={(e) => handleCategoryChange(e.target.value)}
-              className="bg-slate-900/80 text-sm text-slate-300 border border-slate-700/60 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 transition-colors max-w-[200px]"
-              aria-label="Filter by category"
+              value={selectedLang}
+              onChange={(event) => handleLangChange(event.target.value)}
+              className="bg-field/80 text-sm text-ink-soft border border-line/70 rounded-xl px-3 py-2 outline-none focus:border-accent transition-colors w-full min-w-0 sm:w-auto sm:max-w-[180px]"
+              aria-label="Filter by language"
             >
-              <option value="">All Categories</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
+              <option value="">All Languages</option>
+              {languages.map((language) => (
+                <option key={language} value={language}>
+                  {language}
                 </option>
               ))}
             </select>
           )}
 
-          {/* Sort Selector */}
+          {!fixedCategory && (
+            <select
+              value={selectedCategory}
+              onChange={(event) => handleCategoryChange(event.target.value)}
+              className={`bg-field/80 text-sm text-ink-soft border border-line/70 rounded-xl px-3 py-2 outline-none focus:border-accent transition-colors w-full min-w-0 sm:w-auto sm:max-w-[200px] ${hideLanguageFilter ? 'col-span-2' : ''}`}
+              aria-label="Filter by category"
+            >
+              <option value="">All Categories</option>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          )}
+
           <select
             value={sortBy}
-            onChange={(e) => handleSortChange(e.target.value as any)}
-            className="bg-slate-900/80 text-sm text-slate-300 border border-slate-700/60 rounded-xl px-3 py-2 outline-none focus:border-emerald-500 transition-colors"
+            onChange={(event) => handleSortChange(event.target.value as CatalogSortOption)}
+            className="col-span-2 bg-field/80 text-sm text-ink-soft border border-line/70 rounded-xl px-3 py-2 outline-none focus:border-accent transition-colors w-full min-w-0 sm:col-span-1 sm:w-auto"
             aria-label="Sort resources"
           >
-            <option value="title-asc">Sort: Title (A-Z)</option>
-            <option value="title-desc">Sort: Title (Z-A)</option>
+            <option value="title-asc">Sort: Title (A–Z)</option>
+            <option value="title-desc">Sort: Title (Z–A)</option>
             <option value="category">Sort: Category</option>
           </select>
         </div>
 
-        {/* Format Chips & Active Status */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
-          {/* Format Chips */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-slate-400 mr-1 font-medium">Format:</span>
-            {FORMAT_LIST.map((fmt) => {
-              const isActive = selectedFormat === fmt;
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line/60">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <span className="hidden sm:inline text-xs text-ink-muted mr-1 font-medium shrink-0">Format:</span>
+            {FORMAT_LIST.map((format) => {
+              const active = selectedFormat === format;
               return (
                 <button
                   type="button"
-                  key={fmt}
-                  onClick={() => handleFormatChange(fmt)}
-                  className={`text-xs px-2.5 py-1 rounded-lg border font-mono transition-all ${
-                    isActive
-                      ? 'bg-emerald-500 text-slate-950 font-bold border-emerald-400 shadow-md shadow-emerald-500/20'
-                      : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                  key={format}
+                  onClick={() => handleFormatChange(format)}
+                  aria-pressed={active}
+                  className={`shrink-0 text-xs px-2.5 py-1 rounded-lg border font-mono transition-colors ${
+                    active
+                      ? 'bg-emerald-500 text-slate-950 font-bold border-emerald-400'
+                      : 'bg-field/60 text-ink-muted border-line/70 hover:text-ink hover:border-line'
                   }`}
                 >
-                  {fmt}
+                  {format}
                 </button>
               );
             })}
           </div>
 
-          {/* Match counter & Reset */}
           <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-400 font-mono">
-              Showing {visibleItems.length.toLocaleString()} of {displayTotal.toLocaleString()}
+            <span className="text-xs text-ink-muted font-mono" aria-live="polite">
+              {blockingLoader
+                ? 'Searching catalog…'
+                : `Showing ${visibleItems.length.toLocaleString()} of ${displayTotal.toLocaleString()}${
+                    loading && !hasLoadedFull ? ' · Loading full catalog…' : ''
+                  }`}
             </span>
             {isFiltered && (
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="text-xs text-rose-400 hover:text-rose-300 underline transition-colors"
+                className="text-xs text-rose-700 dark:text-rose-400 hover:underline transition-colors"
               >
                 Reset filters
               </button>
@@ -454,9 +512,50 @@ export default function ResourceCatalog({
         </div>
       </div>
 
-      {/* Grid of Cards */}
-      {visibleItems.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* Loading skeletons while a filter/sort needs the full dataset */}
+      {showSkeletons && (
+        <div aria-live="polite" aria-busy="true">
+          <div className="flex items-center justify-center gap-3 py-6 text-sm text-ink-muted">
+            <span className="inline-block w-5 h-5 border-2 border-accent border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+            Searching the full catalog…
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div key={index} className="glass-panel rounded-xl p-4 h-44 animate-pulse" aria-hidden="true">
+                <div className="h-4 bg-surface-2 rounded w-3/4 mb-3" />
+                <div className="h-3 bg-surface-2 rounded w-1/2 mb-6" />
+                <div className="h-5 bg-surface-2 rounded-full w-24 mb-3" />
+                <div className="h-3 bg-surface-2 rounded w-2/5" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Error state when a filter needs the full dataset */}
+      {blockingError && (
+        <div className="text-center py-20" role="alert">
+          <p className="text-4xl mb-3" aria-hidden="true">🛰️</p>
+          <h2 className="text-lg font-semibold text-ink">Couldn’t load the full catalog</h2>
+          <p className="text-sm text-ink-muted mt-1 mb-5 max-w-md mx-auto">
+            {loadError} Your connection may be offline.
+          </p>
+          <button
+            type="button"
+            onClick={() => fetchFullCatalog(true)}
+            className="px-5 py-2.5 bg-emerald-500 text-slate-950 rounded-xl text-sm font-bold hover:bg-emerald-400 transition-colors"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
+      {/* Resource grid */}
+      {!showSkeletons && !blockingError && visibleItems.length > 0 && (
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          aria-busy={loading && !hasLoadedFull}
+        >
           {visibleItems.map((item) => {
             const bookmarked = bookmarkedIds.has(item.id);
             return (
@@ -469,93 +568,67 @@ export default function ResourceCatalog({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug flex-1"
+                    className="text-sm font-semibold text-ink group-hover:text-accent transition-colors line-clamp-2 leading-snug flex-1"
                   >
                     {item.title}
                   </a>
                   <div className="flex items-center gap-1 flex-shrink-0">
-                    {/* Bookmark Toggle Button */}
                     <button
                       type="button"
-                      onClick={(e) => handleBookmarkToggle(item, e)}
+                      onClick={(event) => handleBookmarkToggle(item, event)}
                       title={bookmarked ? 'Remove from reading list' : 'Save to reading list'}
-                      className={`p-1.5 rounded-lg border transition-all ${
+                      aria-label={bookmarked ? `Remove ${item.title} from reading list` : `Save ${item.title} to reading list`}
+                      aria-pressed={bookmarked}
+                      className={`p-2 rounded-lg border transition-colors ${
                         bookmarked
-                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-sm shadow-emerald-500/20'
-                          : 'bg-slate-800/60 text-slate-500 border-slate-700/60 hover:text-slate-200 hover:border-slate-600'
+                          ? 'bg-accent/15 text-accent border-accent/40'
+                          : 'bg-field/60 text-ink-muted border-line/70 hover:text-ink hover:border-line'
                       }`}
-                      aria-label={bookmarked ? 'Remove from reading list' : 'Save to reading list'}
                     >
-                      <svg
-                        className="w-3.5 h-3.5"
-                        viewBox="0 0 24 24"
-                        fill={bookmarked ? 'currentColor' : 'none'}
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill={bookmarked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
                       </svg>
                     </button>
-                    {/* Copy Link Button */}
                     <button
                       type="button"
-                      onClick={(e) => handleCopyLink(item.url, e)}
+                      onClick={(event) => handleCopyLink(item.url, event)}
                       title="Copy resource URL"
-                      className="p-1.5 rounded-lg bg-slate-800/60 text-slate-500 border border-slate-700/60 hover:text-slate-200 hover:border-slate-600 transition-all"
-                      aria-label="Copy URL"
+                      aria-label={`Copy URL for ${item.title}`}
+                      className="p-2 rounded-lg bg-field/60 text-ink-muted border border-line/70 hover:text-ink hover:border-line transition-colors"
                     >
-                      <svg
-                        className="w-3.5 h-3.5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
                         <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                       </svg>
                     </button>
-                    <span className="text-lg ml-0.5" title={item.type}>
+                    <span className="text-lg ml-0.5" title={item.type} aria-hidden="true">
                       {TYPE_ICONS[item.type] || '📄'}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <a
-                    href={`/category/${encodeURIComponent(item.category)}`}
-                    className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/25 transition-colors"
-                  >
+                  <a href={categoryHref(item)} className="badge tone-accent hover:brightness-110 transition">
                     {item.category}
                   </a>
-                  {item.subcategory && (
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
-                      {item.subcategory}
-                    </span>
-                  )}
-                  {item.langName && item.langName !== 'English' && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/20">
-                      {item.langName}
-                    </span>
+                  {item.subcategory && <span className="badge tone-cyan">{item.subcategory}</span>}
+                  {item.langName && !item.langName.startsWith('English') && (
+                    <span className="badge tone-purple">{item.langName}</span>
                   )}
                 </div>
 
-                <p className="text-xs text-slate-400 truncate">{item.authors || 'Community Contributed'}</p>
+                <p className="text-xs text-ink-muted truncate" title={item.authors}>
+                  {item.authors || 'Community Contributed'}
+                </p>
 
-                <div className="flex items-center justify-between mt-auto pt-2 border-t border-slate-800/50">
+                <div className="flex items-center justify-between mt-auto pt-2 border-t border-line/50">
                   <div className="flex flex-wrap gap-1">
-                    {(item.formats || ['WEB']).slice(0, 3).map((f) => (
+                    {(item.formats || ['WEB']).slice(0, 3).map((format) => (
                       <span
-                        key={f}
-                        className={`text-[10px] px-1.5 py-0.5 rounded-md border font-mono ${
-                          FORMAT_COLORS[f] || FORMAT_COLORS.WEB
-                        }`}
+                        key={format}
+                        className={`badge ${FORMAT_TONES[format] || 'tone-neutral'} rounded-md font-mono text-[10px] px-1.5 py-0.5 leading-none`}
                       >
-                        {f}
+                        {format}
                       </span>
                     ))}
                   </div>
@@ -563,18 +636,11 @@ export default function ResourceCatalog({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="text-xs text-accent hover:underline font-medium inline-flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity"
+                    aria-label={`Open ${item.title} in a new tab`}
                   >
                     Open
-                    <svg
-                      className="w-3 h-3"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
+                    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M7 17L17 7M17 7H7M17 7v10" />
                     </svg>
                   </a>
@@ -583,41 +649,55 @@ export default function ResourceCatalog({
             );
           })}
         </div>
-      ) : loading ? (
-        <div className="text-center py-20 text-slate-400">
-          <div className="inline-block w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-4" />
-          <p className="text-lg font-medium text-white">Searching full catalog...</p>
-          <p className="text-sm mt-1 text-slate-400">Loading comprehensive resource database</p>
-        </div>
-      ) : (
-        <div className="text-center py-20 text-slate-500">
-          <p className="text-4xl mb-3">🔍</p>
-          <p className="text-lg font-medium text-white">No resources match your filters</p>
-          <p className="text-sm mt-1 mb-4">Try clearing filters or adjusting your search term</p>
+      )}
+
+      {/* Empty state */}
+      {!showSkeletons && !blockingError && visibleItems.length === 0 && (
+        <div className="text-center py-20">
+          <p className="text-4xl mb-3" aria-hidden="true">🔍</p>
+          <h2 className="text-lg font-semibold text-ink">No resources match your filters</h2>
+          <p className="text-sm text-ink-muted mt-1 mb-5">
+            Try a different search term, or clear the filters to browse everything.
+          </p>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="px-4 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-sm font-semibold transition-colors"
+            className="px-5 py-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-accent border border-accent/30 rounded-xl text-sm font-semibold transition-colors"
           >
-            Reset All Filters
+            Reset all filters
           </button>
         </div>
       )}
 
-      {/* Load More Button */}
-      {remainingCount > 0 && (
+      {/* Inline load error when browsing the unfiltered first page */}
+      {loadError && !hasLoadedFull && !isFiltered && !blockingError && (
+        <div className="text-center mt-8 text-sm text-ink-muted" role="status">
+          <p className="mb-3">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => fetchFullCatalog(true)}
+            className="px-4 py-2 bg-field/70 hover:bg-surface-2 text-ink border border-line/70 rounded-xl text-xs font-semibold transition-colors"
+          >
+            Retry loading full catalog
+          </button>
+        </div>
+      )}
+
+      {/* Load more */}
+      {!blockingLoader && !blockingError && remainingCount > 0 && (
         <div className="text-center mt-10">
           <button
             type="button"
             onClick={handleLoadMore}
             disabled={loading}
-            className="px-8 py-3 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-sm font-bold transition-all shadow-lg shadow-emerald-500/5 hover:scale-105 disabled:opacity-50 disabled:pointer-events-none"
+            className="px-8 py-3 bg-emerald-500/10 hover:bg-emerald-500/20 text-accent border border-accent/30 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:pointer-events-none"
           >
-            {loading ? 'Loading catalog...' : `Load More (${remainingCount.toLocaleString()} remaining)`}
+            {loading ? 'Loading catalog…' : `Load more (${remainingCount.toLocaleString()} remaining)`}
           </button>
         </div>
       )}
     </div>
   );
 }
+
 export { ResourceCatalog };

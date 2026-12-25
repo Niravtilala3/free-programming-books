@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 
-const { filterAndSortItems } = await import('../src/utils/catalogFilters.ts');
+const { filterAndSortItems, groupLanguageNames } = await import('../src/utils/catalogFilters.ts');
 
 console.log('Running catalog filter and sort unit tests...\n');
 
@@ -213,5 +213,39 @@ assert.strictEqual(handledMessy[1].title, 'Alpha Book');
 assert.strictEqual(handledMessy[2].title, 'Beta Book');
 
 console.log('✓ Edge cases handle empty, null, and partial item objects gracefully');
+
+// -------------------------------------------------------------
+// Test 8: Sorting ignores leading punctuation
+// -------------------------------------------------------------
+const punctuationItems = [
+  { id: 'p-1', title: '.NET Book Zero', url: 'https://a.example', type: 'books', category: 'C#', authors: '', formats: ['WEB'] },
+  { id: 'p-2', title: '¡Aprende Python!', url: 'https://b.example', type: 'books', category: 'Python', authors: '', formats: ['WEB'] },
+  { id: 'p-3', title: 'Zebra Guide', url: 'https://c.example', type: 'books', category: 'General', authors: '', formats: ['WEB'] },
+  { id: 'p-4', title: 'Alpha Guide', url: 'https://d.example', type: 'books', category: 'General', authors: '', formats: ['WEB'] },
+];
+const punctuationSorted = filterAndSortItems(punctuationItems, { sortBy: 'title-asc' });
+assert.deepStrictEqual(
+  punctuationSorted.map((item) => item.title),
+  ['Alpha Guide', '¡Aprende Python!', '.NET Book Zero', 'Zebra Guide']
+);
+console.log('✓ Sorting ignores leading punctuation so titles alphabetize naturally');
+
+// -------------------------------------------------------------
+// Test 9: Grouped language names & language search
+// -------------------------------------------------------------
+assert.deepStrictEqual(
+  groupLanguageNames(['English', 'English (By Language)', 'Spanish', 'English (By Subject)', undefined, 'Spanish']),
+  ['English', 'Spanish']
+);
+const englishVariants = [
+  { id: 'e-1', title: 'Book A', url: 'https://a.example', type: 'books', category: 'X', authors: '', formats: ['WEB'], langName: 'English' },
+  { id: 'e-2', title: 'Book B', url: 'https://b.example', type: 'books', category: 'X', authors: '', formats: ['WEB'], langName: 'English (By Language)' },
+  { id: 'e-3', title: 'Book C', url: 'https://c.example', type: 'books', category: 'X', authors: '', formats: ['WEB'], langName: 'English (By Subject)' },
+  { id: 'e-4', title: 'Libro D', url: 'https://d.example', type: 'books', category: 'X', authors: '', formats: ['WEB'], langName: 'Spanish' },
+];
+assert.strictEqual(filterAndSortItems(englishVariants, { selectedLang: 'English' }).length, 3);
+assert.strictEqual(filterAndSortItems(englishVariants, { selectedLang: 'Spanish' }).length, 1);
+assert.strictEqual(filterAndSortItems(englishVariants, { search: 'spanish' }).length, 1);
+console.log('✓ English editions group together in language filters and language names are searchable');
 
 console.log('\n✅ All catalog filter and sort tests passed!');

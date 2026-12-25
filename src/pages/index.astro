@@ -5,98 +5,186 @@ import ResourceCard from '../components/ResourceCard.astro';
 import catalog from '../data/catalog.json';
 import meta from '../data/meta.json';
 
-const enResources = catalog.filter((r: any) => r.lang === 'en' || r.lang === 'langs' || r.lang === 'subjects');
-const featured = enResources.sort(() => 0.5 - Math.random()).slice(0, 6);
-const topCategories = (meta as any).topCategories?.slice(0, 12) || [];
+const m = meta as any;
+const all = catalog as any[];
+const categorySlugs: Record<string, string> = m.categorySlugs || {};
+const categoryCounts: Record<string, number> = m.categoryCounts || {};
+
+const featuredPicks: Array<[string, string]> = [
+  ['books', 'eloquentjavascript.net'],
+  ['books', 'doc.rust-lang.org/book'],
+  ['books', 'automatetheboringstuff.com/3e'],
+  ['courses', 'theodinproject.com'],
+  ['casts', 'syntax.fm'],
+  ['more', 'flexboxfroggy.com'],
+];
+const featured = featuredPicks
+  .map(([type, urlPart]) => all.find((item) => item.type === type && item.url.includes(urlPart)))
+  .filter(Boolean)
+  .slice(0, 6);
 
 const typeCards = [
-  { type: 'books', icon: '📚', label: 'Free Books', count: (meta as any).typeCounts?.books || 0, desc: 'Comprehensive programming books and textbooks across every language.', href: '/books', color: 'emerald' },
-  { type: 'courses', icon: '🎓', label: 'Online Courses', count: (meta as any).typeCounts?.courses || 0, desc: 'Interactive video courses, MOOCs, and guided tutorials.', href: '/courses', color: 'cyan' },
-  { type: 'casts', icon: '🎧', label: 'Podcasts & Screencasts', count: (meta as any).typeCounts?.casts || 0, desc: 'Tech podcasts, screencasts, and video channels.', href: '/casts', color: 'purple' },
-  { type: 'more', icon: '📋', label: 'Cheat Sheets & More', count: (meta as any).typeCounts?.more || 0, desc: 'Quick references, cheat sheets, playgrounds, and tools.', href: '/more', color: 'amber' },
+  {
+    href: '/books',
+    icon: '📚',
+    label: 'Free Books',
+    count: m.typeCounts.books || 0,
+    desc: 'Comprehensive programming books and textbooks across every language and subject.',
+    tone: 'tone-accent',
+  },
+  {
+    href: '/courses',
+    icon: '🎓',
+    label: 'Online Courses',
+    count: m.typeCounts.courses || 0,
+    desc: 'Video courses, MOOCs, and guided tutorials from universities and the community.',
+    tone: 'tone-cyan',
+  },
+  {
+    href: '/casts',
+    icon: '🎧',
+    label: 'Podcasts & Screencasts',
+    count: m.typeCounts.casts || 0,
+    desc: 'Tech podcasts, screencasts, and video channels to learn while you commute.',
+    tone: 'tone-purple',
+  },
+  {
+    href: '/more',
+    icon: '📋',
+    label: 'Cheat Sheets & More',
+    count: m.typeCounts.more || 0,
+    desc: 'Quick references, cheat sheets, playgrounds, and interactive practice tools.',
+    tone: 'tone-amber',
+  },
 ];
 
 const stats = [
-  { value: ((meta as any).totalResources || 10585).toLocaleString(), label: 'Total Resources' },
-  { value: Object.keys((meta as any).typeCounts || {}).length.toString(), label: 'Resource Types' },
-  { value: ((meta as any).topLanguages?.length || 54).toString(), label: 'Languages' },
-  { value: ((meta as any).topCategories?.length || 300).toString() + '+', label: 'Topics' },
+  { value: m.totalResources.toLocaleString(), label: 'Total Resources' },
+  { value: (m.typeCounts.books || 0).toLocaleString(), label: 'Free Books' },
+  { value: (m.typeCounts.courses || 0).toLocaleString(), label: 'Free Courses' },
+  { value: String(m.languageCount || 0), label: 'Languages' },
 ];
 
-const categoryEmojis: Record<string, string> = {
-  'JavaScript': '🟨', 'Python': '🐍', 'Java': '☕', 'HTML and CSS': '🎨',
-  'PHP': '🐘', 'C': '⚙️', 'Machine Learning': '🤖', 'Ruby': '💎',
-  'TypeScript': '🔷', 'Git': '🔀', 'Go': '🔵', 'Android': '📱',
-  'C++': '⚡', 'C\\#': '🟣', 'Mathematics': '📐', 'React': '⚛️',
+const popularTopicDefs: Array<[string, string]> = [
+  ['JavaScript', '🟨'],
+  ['Python', '🐍'],
+  ['Java', '☕'],
+  ['HTML and CSS', '🎨'],
+  ['Machine Learning', '🤖'],
+  ['Git', '🔀'],
+  ['Rust', '🦀'],
+  ['Go', '🐹'],
+  ['TypeScript', '🔷'],
+  ['C++', '⚡'],
+  ['C#', '🟣'],
+  ['PHP', '🐘'],
+];
+const popularTopics = popularTopicDefs
+  .filter(([name]) => categorySlugs[name])
+  .map(([name, emoji]) => ({
+    name,
+    emoji,
+    slug: categorySlugs[name],
+    count: categoryCounts[name] || 0,
+  }));
+
+const languageLinks = (m.languages as any[])
+  .filter((language) => language.name !== 'English')
+  .slice(0, 12)
+  .map((language) => ({
+    name: language.name,
+    count: language.count,
+    href: `/language/${encodeURIComponent(language.slug)}`,
+  }));
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'DevFreeBooks — Free Programming Books, Courses & Learning Resources',
+  description:
+    'Explore 10,000+ free programming books, courses, podcasts and cheat sheets in 50+ languages, curated from the Free Ebook Foundation community catalog.',
+  url: site.href,
+  isPartOf: { '@type': 'WebSite', name: 'DevFreeBooks', url: site.href },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: featured.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.title,
+      url: item.url,
+    })),
+  },
 };
 ---
 
-<Layout>
+<Layout jsonLd={jsonLd}>
   <SearchWrapper />
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
-    <!-- Decorative gradient orbs -->
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-emerald-500/15 via-cyan-500/8 to-transparent rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-20 left-20 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute top-40 right-20 w-72 h-72 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
-
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium mb-6">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true"></span>
         Open-Source Knowledge Platform
       </div>
 
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink mb-6 leading-[1.08]">
         Learn to Code<br />
         <span class="gradient-text">Completely Free</span>
       </h1>
 
-      <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Discover <strong class="text-white">{((meta as any).totalResources || 10585).toLocaleString()}+</strong> open-source books, courses, podcasts & cheat sheets — curated by the global developer community.
+      <p class="text-lg sm:text-xl text-ink-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        Discover <strong class="text-ink">{m.totalResources.toLocaleString()}</strong> open books, courses, podcasts, and cheat sheets — curated by the global developer community in {m.languageCount} languages.
       </p>
 
-      <!-- Hero Search Bar (decorative trigger) -->
+      <!-- Search trigger -->
       <button
         id="hero-search"
-        class="w-full max-w-xl mx-auto flex items-center gap-3 px-5 py-4 rounded-2xl bg-slate-900/80 border border-slate-700/70 hover:border-emerald-500/50 text-left transition-all group hover:shadow-lg hover:shadow-emerald-500/5"
+        type="button"
+        aria-label="Open search to explore all resources"
+        aria-haspopup="dialog"
+        class="w-full max-w-xl mx-auto flex items-center gap-3 px-5 py-4 rounded-2xl bg-surface/80 border border-line/70 hover:border-accent/50 text-left transition-colors group shadow-lg shadow-black/10 hover:shadow-emerald-500/10"
       >
-        <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        <svg class="w-5 h-5 text-accent flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
         </svg>
-        <span class="text-slate-500 text-base flex-1">Search books, courses, topics, languages...</span>
-        <kbd class="hidden sm:inline-flex px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-400 border border-slate-700 rounded-lg">⌘K</kbd>
+        <span class="text-ink-faint text-base flex-1 truncate">Search books, courses, topics, languages...</span>
+        <kbd class="hidden sm:inline-flex px-2.5 py-1 text-xs font-mono bg-surface-2 text-ink-muted border border-line/70 rounded-lg">⌘K</kbd>
       </button>
 
-      <!-- Stats Row -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-12 max-w-2xl mx-auto">
+      <!-- Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10 max-w-2xl mx-auto">
         {stats.map((stat) => (
           <div class="glass-panel rounded-xl p-4 text-center">
             <p class="text-2xl sm:text-3xl font-bold gradient-text">{stat.value}</p>
-            <p class="text-xs text-slate-400 mt-1 font-medium">{stat.label}</p>
+            <p class="text-xs text-ink-muted mt-1 font-medium">{stat.label}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Resource Type Cards -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Explore by Type</h2>
-      <p class="text-slate-400 mt-2">Choose how you want to learn</p>
+  <!-- Resource types -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+    <div class="text-center mb-8 sm:mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-ink">Explore by Type</h2>
+      <p class="text-ink-muted mt-2">Choose how you want to learn</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {typeCards.map((card) => (
         <a href={card.href} class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col gap-3 group">
-          <div class="text-4xl">{card.icon}</div>
-          <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">{card.label}</h3>
-          <p class="text-sm text-slate-400 leading-relaxed flex-1">{card.desc}</p>
-          <div class="flex items-center justify-between mt-2 pt-3 border-t border-slate-800/50">
-            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg">{card.count.toLocaleString()} resources</span>
-            <span class="text-sm text-slate-500 group-hover:text-emerald-400 transition-colors font-medium flex items-center gap-1">
+          <div class="text-4xl" aria-hidden="true">{card.icon}</div>
+          <h3 class="text-lg font-bold text-ink group-hover:text-accent transition-colors">{card.label}</h3>
+          <p class="text-sm text-ink-muted leading-relaxed flex-1">{card.desc}</p>
+          <div class="flex items-center justify-between mt-2 pt-3 border-t border-line/50">
+            <span class={`badge ${card.tone} font-mono`}>{card.count.toLocaleString()} resources</span>
+            <span class="text-sm text-ink-muted group-hover:text-accent transition-colors font-medium flex items-center gap-1">
               Browse
-              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
             </span>
           </div>
         </a>
@@ -104,41 +192,62 @@ const categoryEmojis: Record<string, string> = {
     </div>
   </section>
 
-  <!-- Popular Categories -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Popular Topics</h2>
-      <p class="text-slate-400 mt-2">Jump straight into what you want to learn</p>
+  <!-- Popular topics -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" aria-labelledby="popular-topics-heading">
+    <div class="text-center mb-8 sm:mb-10">
+      <h2 id="popular-topics-heading" class="text-2xl sm:text-3xl font-bold text-ink">Popular Topics</h2>
+      <p class="text-ink-muted mt-2">Jump straight into what you want to learn</p>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-      {topCategories.map((cat: any) => {
-        const name = cat.name.replace(/<[^>]+>/g, '').replace(/\\\\/g, '');
-        const emoji = categoryEmojis[name] || '📖';
-        return (
-          <a href={`/category/${encodeURIComponent(cat.name)}`} class="glass-panel glass-panel-hover rounded-xl p-4 flex items-center gap-3 group">
-            <span class="text-2xl">{emoji}</span>
-            <div class="min-w-0">
-              <p class="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors truncate">{name}</p>
-              <p class="text-xs text-slate-500 font-mono">{cat.count} resources</p>
-            </div>
-          </a>
-        );
-      })}
+      {popularTopics.map((topic) => (
+        <a href={`/category/${encodeURIComponent(topic.slug)}`} class="glass-panel glass-panel-hover rounded-xl p-4 flex items-center gap-3 group">
+          <span class="text-2xl" aria-hidden="true">{topic.emoji}</span>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-ink group-hover:text-accent transition-colors truncate">{topic.name}</p>
+            <p class="text-xs text-ink-faint font-mono">{topic.count.toLocaleString()} resources</p>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 
-  <!-- Featured Resources -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Discover Resources</h2>
-      <p class="text-slate-400 mt-2">Hand-picked from the English catalog</p>
+  <!-- Languages -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" aria-labelledby="languages-heading">
+    <div class="glass-panel rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+        <div>
+          <h2 id="languages-heading" class="text-2xl font-bold text-ink">Learn in Your Language</h2>
+          <p class="text-ink-muted mt-1 text-sm">Free programming books translated and written around the world</p>
+        </div>
+        <a href="/languages" class="text-sm text-accent hover:underline font-medium">Browse all languages →</a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {languageLinks.map((language) => (
+          <a
+            href={language.href}
+            class="badge tone-neutral px-3 py-1.5 text-xs hover:border-accent/50 hover:text-accent transition-colors"
+          >
+            {language.name}
+            <span class="text-[10px] font-mono">{language.count.toLocaleString()}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured resources -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" aria-labelledby="featured-heading">
+    <div class="text-center mb-8 sm:mb-10">
+      <h2 id="featured-heading" class="text-2xl sm:text-3xl font-bold text-ink">Featured Resources</h2>
+      <p class="text-ink-muted mt-2">Hand-picked essentials from across the catalog</p>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {featured.map((item: any) => (
+      {featured.map((item) => (
         <ResourceCard
           title={item.title}
           url={item.url}
           category={item.category}
+          categorySlug={item.categorySlug}
           subcategory={item.subcategory}
           authors={item.authors}
           formats={item.formats}
@@ -147,11 +256,13 @@ const categoryEmojis: Record<string, string> = {
         />
       ))}
     </div>
+    <div class="text-center mt-8">
+      <a href="/books" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-accent border border-accent/30 text-sm font-semibold transition-colors">
+        Explore all {(m.typeCounts.books || 0).toLocaleString()} free books
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14m-7-7 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
   </section>
 </Layout>
-
-<script>
-  document.getElementById('hero-search')?.addEventListener('click', () => {
-    window.dispatchEvent(new CustomEvent('open-search-modal'));
-  });
-</script>

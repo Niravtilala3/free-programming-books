@@ -1,36 +1,62 @@
-export function showToast(message: string, duration = 2500): void {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+export type ToastVariant = 'success' | 'error' | 'info';
 
-  let container = document.getElementById('toast-container');
+function ensureToastStack(): HTMLElement | null {
+  if (typeof document === 'undefined') return null;
+  let container = document.getElementById('toast-stack');
   if (!container) {
     container = document.createElement('div');
-    container.id = 'toast-container';
-    container.className = 'fixed bottom-5 right-5 z-[99999] flex flex-col gap-2 pointer-events-none';
+    container.id = 'toast-stack';
+    container.className = 'toast-stack';
+    container.setAttribute('role', 'status');
+    container.setAttribute('aria-live', 'polite');
+    container.setAttribute('aria-atomic', 'false');
     document.body.appendChild(container);
+  }
+  return container;
+}
+
+/**
+ * Lightweight DOM toast used by both vanilla scripts and React islands.
+ * Styling lives in global.css so it follows the active light/dark theme.
+ */
+export function showToast(
+  message: string,
+  variantOrDuration: ToastVariant | number = 'success',
+  duration = 2600
+): void {
+  const container = ensureToastStack();
+  if (!container) return;
+
+  const variant: ToastVariant =
+    typeof variantOrDuration === 'string' ? variantOrDuration : 'success';
+  const timeout = typeof variantOrDuration === 'number' ? variantOrDuration : duration;
+
+  // Keep the stack compact if several actions fire quickly.
+  while (container.children.length >= 4) {
+    container.removeChild(container.firstElementChild as Element);
   }
 
   const toast = document.createElement('div');
-  toast.className =
-    'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900/95 border border-emerald-500/30 text-white text-sm font-medium shadow-xl shadow-black/50 backdrop-blur-md flex items-center gap-2.5 animate-slide-up transition-all duration-300 transform';
+  toast.className = 'toast';
+  toast.dataset.variant = variant;
 
   const dot = document.createElement('span');
-  dot.className = 'w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0 animate-pulse';
+  dot.className = 'toast-dot';
+  dot.setAttribute('aria-hidden', 'true');
   const text = document.createElement('span');
   text.textContent = message;
   toast.appendChild(dot);
   toast.appendChild(text);
-
   container.appendChild(toast);
 
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
-    setTimeout(() => {
-      if (typeof toast.remove === 'function') {
-        toast.remove();
-      } else if (toast.parentNode) {
-        toast.parentNode.removeChild(toast);
-      }
-    }, 300);
-  }, duration);
+  const remove = () => {
+    toast.classList.add('toast-leave');
+    window.setTimeout(() => toast.remove(), 260);
+  };
+
+  const timer = window.setTimeout(remove, Math.max(600, timeout));
+  // Pause dismissal on hover/focus so messages can be read comfortably.
+  const pause = () => window.clearTimeout(timer);
+  toast.addEventListener('mouseenter', pause, { once: true });
+  toast.addEventListener('focusin', pause, { once: true });
 }
