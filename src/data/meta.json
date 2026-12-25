@@ -1,218 +1,1335 @@
 {
-  "totalResources": 10585,
+  "totalResources": 10634,
   "typeCounts": {
-    "books": 4734,
-    "courses": 4487,
+    "books": 4740,
+    "courses": 4528,
     "casts": 513,
-    "more": 851
+    "more": 853
   },
+  "formatCounts": {
+    "PDF": 1723,
+    "ODT": 5,
+    "HTML": 956,
+    "WEB": 4382,
+    "EPUB": 154,
+    "IPYNB": 8,
+    "KINDLE": 89,
+    "VIDEO": 3779,
+    "PPTX": 1,
+    "DOCX": 2,
+    "MARKDOWN": 14
+  },
+  "categoryCount": 524,
+  "languageCount": 53,
   "topCategories": [
     {
       "name": "JavaScript",
-      "count": 1029
+      "count": 1042,
+      "slug": "javascript"
     },
     {
       "name": "Python",
-      "count": 824
+      "count": 827,
+      "slug": "python"
     },
     {
       "name": "Java",
-      "count": 479
+      "count": 479,
+      "slug": "java"
     },
     {
       "name": "HTML and CSS",
-      "count": 402
+      "count": 403,
+      "slug": "html-and-css"
     },
     {
       "name": "PHP",
-      "count": 340
+      "count": 341,
+      "slug": "php"
     },
     {
       "name": "C++",
-      "count": 235
+      "count": 258,
+      "slug": "c-plusplus"
     },
     {
       "name": "C",
-      "count": 231
-    },
-    {
-      "name": "Machine Learning",
-      "count": 175
+      "count": 231,
+      "slug": "c"
     },
     {
       "name": "C#",
-      "count": 164
+      "count": 180,
+      "slug": "c-sharp"
+    },
+    {
+      "name": "Machine Learning",
+      "count": 175,
+      "slug": "machine-learning"
     },
     {
       "name": "Ruby",
-      "count": 158
+      "count": 158,
+      "slug": "ruby"
     },
     {
       "name": "TypeScript",
-      "count": 155
-    },
-    {
-      "name": "Mathematics",
-      "count": 147
+      "count": 157,
+      "slug": "typescript"
     },
     {
       "name": "Git",
-      "count": 145
+      "count": 147,
+      "slug": "git"
+    },
+    {
+      "name": "Mathematics",
+      "count": 147,
+      "slug": "mathematics"
     },
     {
       "name": "Go",
-      "count": 140
+      "count": 146,
+      "slug": "go"
     },
     {
       "name": "Android",
-      "count": 134
+      "count": 134,
+      "slug": "android"
     },
     {
       "name": "R",
-      "count": 129
-    },
-    {
-      "name": "Linux",
-      "count": 128
+      "count": 130,
+      "slug": "r"
     },
     {
       "name": "Language Agnostic",
-      "count": 128
+      "count": 129,
+      "slug": "language-agnostic"
+    },
+    {
+      "name": "Linux",
+      "count": 128,
+      "slug": "linux"
     },
     {
       "name": "Algorithms & Data Structures",
-      "count": 125
+      "count": 125,
+      "slug": "algorithms-and-data-structures"
     },
     {
       "name": "Rust",
-      "count": 107
-    },
-    {
-      "name": "Misc",
-      "count": 96
+      "count": 107,
+      "slug": "rust"
     },
     {
       "name": "Data Science",
-      "count": 94
+      "count": 101,
+      "slug": "data-science"
+    },
+    {
+      "name": "Misc",
+      "count": 96,
+      "slug": "misc"
     },
     {
       "name": "Nest.js",
-      "count": 90
+      "count": 91,
+      "slug": "nest-js"
     },
     {
       "name": "Flutter",
-      "count": 87
+      "count": 90,
+      "slug": "flutter"
     },
     {
       "name": "Artificial Intelligence",
-      "count": 85
+      "count": 85,
+      "slug": "artificial-intelligence"
     },
     {
       "name": "SQL",
-      "count": 80
-    },
-    {
-      "name": "Kotlin",
-      "count": 79
+      "count": 82,
+      "slug": "sql"
     },
     {
       "name": "Cloud Computing",
-      "count": 74
+      "count": 81,
+      "slug": "cloud-computing"
+    },
+    {
+      "name": "Kotlin",
+      "count": 79,
+      "slug": "kotlin"
     },
     {
       "name": "Software Architecture",
-      "count": 70
+      "count": 70,
+      "slug": "software-architecture"
     },
     {
       "name": "Docker",
-      "count": 66
-    },
-    {
-      "name": "Web Development",
-      "count": 63
-    },
-    {
-      "name": "IDE and editors",
-      "count": 63
-    },
-    {
-      "name": "Databases",
-      "count": 62
-    },
-    {
-      "name": "Haskell",
-      "count": 60
-    },
-    {
-      "name": "Swift",
-      "count": 60
+      "count": 69,
+      "slug": "docker"
     },
     {
       "name": "0 - 言語非依存",
-      "count": 60
+      "count": 65,
+      "slug": "0-言語非依存"
+    },
+    {
+      "name": "Databases",
+      "count": 63,
+      "slug": "databases"
+    },
+    {
+      "name": "IDE and editors",
+      "count": 63,
+      "slug": "ide-and-editors"
+    },
+    {
+      "name": "Web Development",
+      "count": 63,
+      "slug": "web-development"
+    },
+    {
+      "name": "Haskell",
+      "count": 60,
+      "slug": "haskell"
+    },
+    {
+      "name": "Swift",
+      "count": 60,
+      "slug": "swift"
     },
     {
       "name": "Scala",
-      "count": 58
-    },
-    {
-      "name": "Security",
-      "count": 55
+      "count": 58,
+      "slug": "scala"
     },
     {
       "name": "Competitive Programming",
-      "count": 55
+      "count": 56,
+      "slug": "competitive-programming"
+    },
+    {
+      "name": "Security",
+      "count": 55,
+      "slug": "security"
     },
     {
       "name": "Perl",
-      "count": 54
+      "count": 54,
+      "slug": "perl"
     },
     {
       "name": "Programación",
-      "count": 52
-    },
-    {
-      "name": "Problem Sets",
-      "count": 50
+      "count": 52,
+      "slug": "programacion"
     },
     {
       "name": "Game Development",
-      "count": 49
+      "count": 51,
+      "slug": "game-development"
     },
     {
-      "name": "Lisp",
-      "count": 47
+      "name": "Problem Sets",
+      "count": 50,
+      "slug": "problem-sets"
     },
     {
       "name": "Algorithms and Data Structures",
-      "count": 47
+      "count": 47,
+      "slug": "algorithms-and-data-structures-2"
     },
     {
       "name": "DevOps",
-      "count": 45
+      "count": 47,
+      "slug": "devops"
     },
     {
-      "name": "Networking",
-      "count": 44
+      "name": "Lisp",
+      "count": 47,
+      "slug": "lisp"
     },
     {
       "name": "Bash",
-      "count": 43
+      "count": 46,
+      "slug": "bash"
+    },
+    {
+      "name": "WordPress",
+      "count": 46,
+      "slug": "wordpress"
+    },
+    {
+      "name": "Networking",
+      "count": 44,
+      "slug": "networking"
     },
     {
       "name": "Deep Learning",
-      "count": 43
-    },
-    {
-      "name": "Dart",
-      "count": 42
+      "count": 43,
+      "slug": "deep-learning"
     }
   ],
+  "categoryCounts": {
+    "Arduino": 28,
+    "Artificial Intelligence": 85,
+    "DB & DBMS": 1,
+    "Git": 147,
+    "HTML and CSS": 403,
+    "Introduction to Programming in Arabic": 1,
+    "JavaScript": 1042,
+    "Linux": 128,
+    "Open Source Software": 1,
+    "Operating Systems": 33,
+    "Python": 827,
+    "Raspberry Pi": 16,
+    "Scratch": 20,
+    "Security": 55,
+    "SQL": 82,
+    "C": 231,
+    "HTML": 2,
+    "C#": 180,
+    "C++": 258,
+    "Java": 479,
+    "LaTeX": 39,
+    "Algorithms": 5,
+    "Data Science": 101,
+    "Go": 146,
+    "Machine Learning": 175,
+    "Misc": 96,
+    "Problem Sets": 50,
+    "Web Development": 63,
+    "Git and GitHub": 16,
+    "Algorismes i Estructures de Dades": 1,
+    "Ciències de la Computació": 1,
+    "Bash": 46,
+    "Language Agnostic": 129,
+    "OpenSource": 3,
+    "PHP": 341,
+    "Perl": 54,
+    "Ruby": 158,
+    "TeX": 2,
+    "Unity": 24,
+    "Webdesign": 1,
+    "XML": 4,
+    "Pascal": 15,
+    "ABAP": 5,
+    "Action Script": 2,
+    "Android": 134,
+    "Assembly Language": 28,
+    "Component Pascal": 2,
+    "Delphi": 4,
+    "Groovy": 14,
+    "iOS": 40,
+    "Meta-Lists": 1,
+    "MySQL": 37,
+    "Neo4j": 1,
+    "R": 130,
+    "Ruby on Rails": 5,
+    "Rust": 107,
+    "Sage": 6,
+    "Scilab": 7,
+    "Shell": 10,
+    "UML": 2,
+    "Unabhängig von der Programmiersprache": 4,
+    "Unix": 24,
+    "VHDL": 4,
+    "Visual Basic": 5,
+    "MATLAB": 40,
+    "Prolog": 26,
+    "Scala": 58,
+    "0 - Meta-Listas": 9,
+    "1 - Agnósticos": 32,
+    "Ensamblador": 2,
+    "Erlang": 18,
+    "Haskell": 60,
+    "Kotlin": 79,
+    "Lisp": 47,
+    "Matemáticas": 1,
+    ".NET (C# / Visual Studio)": 2,
+    "NoSQL": 27,
+    "Perl 6 / Raku": 1,
+    "Subversion": 1,
+    "TypeScript": 157,
+    "Algoritmid ja andmestruktuurid": 1,
+    "WebGL": 1,
+    "رایانش ابری": 1,
+    "شبکه": 1,
+    "مهندسی نرم‌افزار": 3,
+    "Kieliagnostinen": 6,
+    "OpenGL": 1,
+    "0 - Méta-listes": 1,
+    "1 - Non dépendant du langage": 17,
+    "Ada": 12,
+    "Assembleur": 2,
+    "Bash / Shell": 14,
+    "C / C++": 10,
+    "Caml / OCaml": 3,
+    "Chaîne de blocs / Blockchain": 2,
+    "Fortran": 25,
+    "jQuery": 1,
+    "(La)TeX et associés": 11,
+    "Lua": 21,
+    "Meteor": 1,
+    "Processing": 7,
+    "Rocq Prover": 4,
+    "SPIP": 1,
+    "Systèmes d'exploitation": 1,
+    "TEI": 2,
+    "ללא תלות בשפה": 2,
+    "Assembly": 37,
+    "Deep-Learning": 1,
+    "Computer Architecture": 3,
+    "Data Structure and Algorithms": 1,
+    "Networking": 44,
+    "0 - Programozási nyelv független": 7,
+    "Lego Mindstorms": 2,
+    ".NET": 25,
+    "PowerShell": 26,
+    "Windows Phone": 5,
+    "Game Development": 51,
+    "IDE and editors": 63,
+    "Node.js": 17,
+    "Pemrograman Fungsional": 1,
+    "Pemrograman Kompetitif": 2,
+    "Solidity": 20,
+    "Swift": 60,
+    "0 - Agnostico": 15,
+    "Database": 28,
+    "Golang": 40,
+    "Livecode": 2,
+    "0 - 言語非依存": 65,
+    "AppleScript": 2,
+    "AWK": 10,
+    "Clojure": 33,
+    "CoffeeScript": 16,
+    "D": 4,
+    "Elixir": 32,
+    "Julia": 19,
+    "Maven": 6,
+    "Mercurial": 2,
+    "ML": 1,
+    "Objective-C": 17,
+    "OCaml": 22,
+    "Sather": 1,
+    "Scheme": 18,
+    "sed": 4,
+    "Smalltalk": 11,
+    "SQL(実装非依存)": 3,
+    "Standard ML": 11,
+    "Tcl/Tk": 2,
+    "VBA": 4,
+    "Amazon Web Service": 1,
+    "Docker": 69,
+    "Elastic": 11,
+    "Mathematics": 147,
+    "Operating System": 1,
+    "Software Engineering": 10,
+    "Spring Boot": 10,
+    "Unicode": 1,
+    "Agda": 2,
+    "Alef": 1,
+    "APL": 19,
+    "App Inventor": 2,
+    "ASP.NET": 14,
+    "ASP.NET Core": 6,
+    "AutoHotkey": 2,
+    "AutoIt": 14,
+    "Autotools": 2,
+    "Basic": 4,
+    "BeanShell": 2,
+    "BETA": 5,
+    "Carbon": 1,
+    "Chapel": 3,
+    "CMake": 3,
+    "COBOL": 9,
+    "ColdFusion": 7,
+    "Cool": 1,
+    "Crystal": 3,
+    "CUDA": 10,
+    "Dart": 42,
+    "DB2": 3,
+    "DBMS": 4,
+    "Delphi / Pascal": 5,
+    "DTrace": 2,
+    "Eiffel": 1,
+    "F Sharp": 6,
+    "Firefox OS": 1,
+    "Flutter": 90,
+    "Force.com": 9,
+    "Forth": 7,
+    "FreeBSD": 3,
+    "Graphs": 17,
+    "Hack": 1,
+    "Hadoop": 6,
+    "Haxe": 5,
+    "Icon": 1,
+    "IoT": 3,
+    "Isabelle/HOL": 2,
+    "J": 11,
+    "Jenkins": 7,
+    "LaTeX / TeX": 8,
+    "Limbo": 2,
+    "Make": 3,
+    "Markdown": 14,
+    "Mathematica": 5,
+    "Mercury": 1,
+    "Modelica": 1,
+    "MongoDB": 30,
+    ".NET Core": 4,
+    ".NET Framework": 18,
+    "NewSQL": 1,
+    "Nim": 5,
+    "Oberon": 3,
+    "Octave": 3,
+    "Odin": 1,
+    "OpenMP": 3,
+    "OpenResty": 1,
+    "OpenSCAD": 1,
+    "TrueOS": 1,
+    "PostgreSQL": 26,
+    "PureScript": 1,
+    "Q#": 1,
+    "QML": 2,
+    "Racket": 3,
+    "Raku": 9,
+    "REBOL": 1,
+    "Self": 1,
+    "Snap": 1,
+    "Spark": 8,
+    "Splunk": 1,
+    "SQL (implementation agnostic)": 14,
+    "SQL Server": 37,
+    "Tcl": 2,
+    "Teradata": 1,
+    "Tizen": 1,
+    "TLA": 1,
+    "V": 2,
+    "Verilog": 4,
+    "Visual Prolog": 8,
+    "Web Services": 2,
+    "Windows 8": 1,
+    "Workflow": 1,
+    "xBase (dBase / Clipper / Harbour)": 3,
+    "YAML": 2,
+    "Zig": 4,
+    "Computer Science": 40,
+    "Blockchain": 42,
+    "Programming": 15,
+    "0 - Niezależne od języka programowania": 12,
+    "Agnósticos": 13,
+    "Banco de Dados": 2,
+    "Engenharia de Software": 11,
+    "Fundamentos Matemáticos Computacionais": 7,
+    "Inteligência Artificial": 5,
+    "Internet das Coisas": 2,
+    "Kubernetes": 27,
+    "Logo": 2,
+    "RegEx": 4,
+    "Shell / Bash": 5,
+    "C/C++": 10,
+    "AJAX": 2,
+    "0 - Language Agnostic": 25,
+    "Elasticsearch": 3,
+    "MetaPost": 1,
+    "Symbian": 1,
+    "Operačné systémy": 2,
+    "0 - Meta-Lists": 32,
+    "Algorithms & Data Structures": 125,
+    "Cellular Automata": 4,
+    "Cloud Computing": 81,
+    "Competitive Programming": 56,
+    "Compiler Design": 24,
+    "Computer Organization and Architecture": 13,
+    "Computer Vision": 6,
+    "Containers": 9,
+    "Embedded Systems": 6,
+    "Graphics Programming": 24,
+    "Graphical User Interfaces": 7,
+    "Information Retrieval": 3,
+    "Licensing": 2,
+    "Object Oriented Programming": 3,
+    "Open Source Ecosystem": 23,
+    "Parallel Programming": 7,
+    "Partial Evaluation": 1,
+    "Professional Development": 12,
+    "Programming Paradigms": 11,
+    "Prompt Engineering": 6,
+    "Quantum Computing": 7,
+    "Regular Expressions": 14,
+    "Reverse Engineering": 4,
+    "Search Engines": 4,
+    "Security & Privacy": 26,
+    "Software Architecture": 70,
+    "Standards": 2,
+    "Theoretical Computer Science": 12,
+    "Version Control Systems": 38,
+    "Web Performance": 5,
+    "AR VR MR": 1,
+    "DevOps": 47,
+    "Ezhil": 1,
+    "Git Github": 1,
+    "Pandas Python": 1,
+    "Selenium": 2,
+    "Software Testing": 1,
+    "WordPress": 46,
+    "MERN Web development": 1,
+    "Apache Spark": 1,
+    "IoT (internet of things)": 1,
+    "Algoritma ve Veri Yapıları": 5,
+    "Güvenlik ve Gizlilik": 1,
+    "Yapay Zeka": 1,
+    "C and C++": 1,
+    "ClojureScript": 3,
+    "Học máy": 1,
+    "版本控制": 17,
+    "编程艺术": 3,
+    "编译原理": 1,
+    "操作系统": 22,
+    "程序员杂谈": 1,
+    "大数据": 3,
+    "分布式系统": 1,
+    "管理和监控": 6,
+    "函数式概念": 1,
+    "计算机图形学": 2,
+    "其它": 3,
+    "人工智能": 9,
+    "软件开发方法": 1,
+    "设计模式": 3,
+    "项目相关": 9,
+    "在线教育": 13,
+    "正则表达式": 2,
+    "智能系统": 1,
+    "Web": 28,
+    "WEB服务器": 3,
+    "reStructuredText": 1,
+    "VBA (Microsoft Visual Basic Applications)": 1,
+    "Bootstrap": 13,
+    "Databases": 63,
+    "Deep Learning": 43,
+    "Microservice": 3,
+    "Natural Language Programming": 10,
+    "RabbitMQ": 1,
+    "Redis": 11,
+    "Shell Scripting": 6,
+    "Ansible": 7,
+    "Künstliche Intelligenz": 2,
+    "Spieleentwicklung": 1,
+    "0 - MOOC": 21,
+    "Ballerina": 8,
+    "Compilers": 6,
+    "Cryptography": 4,
+    "Cypress": 3,
+    "Digital Electronics": 3,
+    "Graph Theory": 5,
+    "Astro": 19,
+    "Nest.js": 91,
+    "Pharo": 1,
+    "PLC - Programmable logic controllers": 3,
+    "QB64": 1,
+    "Robotics": 17,
+    "System Design": 13,
+    "Terraform": 14,
+    "Theory": 6,
+    "UI/UX": 4,
+    "Verilog / VHDL / SystemVerilog": 4,
+    "Web3": 2,
+    "Bases de Datos": 9,
+    "Ciencias de la Computación": 18,
+    "Control de Versiones": 4,
+    "Flujos de Trabajo": 10,
+    "Frameworks": 6,
+    "Inteligencia Artificial": 1,
+    "Machine Learning (ML) e Inteligencia Artificial (AI)": 2,
+    "Ofimática": 14,
+    "Procesadores de lenguaje": 5,
+    "Programación": 52,
+    "Programación Web & Móvil": 21,
+    "Redes": 7,
+    "Redes de telefonía": 2,
+    "Robótica": 4,
+    "Seguridad": 7,
+    "Servidores": 1,
+    "Sistemas de gestión de contenidos / CMS": 1,
+    "Técnico de Software & Hardware": 10,
+    "Videojuegos": 4,
+    "VS Code": 2,
+    "Web & Webmaster": 1,
+    "Network": 3,
+    "Django": 7,
+    "FastAPI": 1,
+    "Flask": 4,
+    "Storage": 1,
+    "Other": 4,
+    "Algorithmes": 1,
+    "Intelligence Artificielle": 1,
+    "HTML / CSS": 12,
+    "SysAdmin": 1,
+    "Algorithms and Data Structures": 47,
+    "Angular": 12,
+    "Bash and Shell": 14,
+    "Computer Graphics": 4,
+    "Figma": 6,
+    "Mongo DB": 8,
+    "Natural Language Processing": 4,
+    "Open Source": 1,
+    "CodeIgniter": 6,
+    "Laravel": 9,
+    "Apache Kafka": 1,
+    "AR / VR": 1,
+    "Construct": 1,
+    "Desain dan Arsitektur": 3,
+    "Gradle": 1,
+    "Microservices": 2,
+    "PyTorch": 2,
+    "SASS / SCSS": 3,
+    "Algoritmi e Strutture Dati": 3,
+    "Architettura degli Elaboratori": 2,
+    "Embedded": 5,
+    "Generale": 10,
+    "Misto": 2,
+    "Mobile": 3,
+    "Programmazione": 3,
+    "Sistemi Informativi": 1,
+    "Sistemi Operativi": 2,
+    "Strumenti di sviluppo": 4,
+    "Workshop": 3,
+    "0 - 大規模公開オンライン講座(MOOC)": 1,
+    "人工知能": 1,
+    "PLC": 1,
+    "Generative AI": 1,
+    "Operation System": 1,
+    "Reinforced Learning": 1,
+    "Spring": 1,
+    "WebRTC": 1,
+    "Windows": 1,
+    "Data Structure": 1,
+    "Distributed Computing": 1,
+    "Brainfuck": 1,
+    "Compiladores": 1,
+    "Gulp": 3,
+    "Ionic": 4,
+    "Jekyll": 1,
+    "Postgres": 1,
+    "Programação": 11,
+    "React Native": 3,
+    "Sass": 10,
+    "Sistemas Embarcados": 1,
+    "Segurança da Informação": 4,
+    "SEO": 3,
+    "Algoritmi și Structuri de Date": 1,
+    "Дизайн и Aрхитектура": 1,
+    "React": 30,
+    "AI": 8,
+    "Computer Organisation & Architecture": 3,
+    "Cryptography & Network Security": 7,
+    "Data Structures and Algorithms": 15,
+    "Express JS": 2,
+    "Next JS": 2,
+    "Node JS": 4,
+    "Artificial Intelligence and Machine Learning": 3,
+    "Automata Theory": 2,
+    "Database Management Systems": 2,
+    "Ethical Hacking": 3,
+    "Data Structures": 1,
+    "Algoritmalar": 5,
+    "Temel programlama": 3,
+    "Next.js": 5,
+    "ASP": 13,
+    "Blazor": 1,
+    "Cấu trúc dữ liệu và Giải thuật": 2,
+    "ExpressJS": 9,
+    "Machine-Learning": 8,
+    "NodeJS": 14,
+    "OS": 2,
+    "Miscellaneous": 12,
+    "Podcasty": 6,
+    "Persuasive Technology": 2,
+    "Ciencia de Datos": 4,
+    "Desarrollo Web": 6,
+    "Frontend": 2,
+    "Juegos": 2,
+    "Software Libre": 4,
+    "Variados": 21,
+    "Programming News": 2,
+    "Technology": 7,
+    "General": 7,
+    "Langage Agnostique": 10,
+    "כללי": 7,
+    "Podcast": 3,
+    "Podcasts": 2,
+    "Niezależne od języka programowania": 11,
+    "Algoritmos": 2,
+    "DataScience": 7,
+    "Vue.js": 1,
+    "Desenvolvimento Web": 1,
+    "Ubuntu": 1,
+    "Информационные технологии и безопасность": 4,
+    "Новости и Разработка ПО": 15,
+    "QA": 2,
+    "Webpack": 2,
+    "FOSS": 1,
+    "Dil Bağımsız": 4,
+    "Новини та розробка": 2,
+    "Conda": 2,
+    "Bench": 4,
+    "Chef": 1,
+    "Puppet": 4,
+    "Information Security": 2,
+    "Language Translations": 1,
+    "TensorFlow": 4,
+    "Unit testing": 7,
+    "GLSL": 1,
+    "GraphQL": 1,
+    "Node": 4,
+    "Jupyter": 3,
+    "Веб-разработка": 2,
+    "Облачные вычисления": 1,
+    "Elm": 2,
+    "GDScript": 1,
+    "Gremlin": 1,
+    "Multiple Languages": 4,
+    "Rego": 1,
+    "RxJS": 1,
+    "Svelte": 2,
+    "Vim": 2,
+    "Capture the flag": 17,
+    "Ladders": 5
+  },
+  "categorySlugs": {
+    ".NET": "net",
+    ".NET (C# / Visual Studio)": "net-c-sharp-visual-studio",
+    ".NET Core": "net-core",
+    ".NET Framework": "net-framework",
+    "(La)TeX et associés": "la-tex-et-associes",
+    "0 - Agnostico": "0-agnostico",
+    "0 - Language Agnostic": "0-language-agnostic",
+    "0 - Meta-Listas": "0-meta-listas",
+    "0 - Méta-listes": "0-meta-listes",
+    "0 - Meta-Lists": "0-meta-lists",
+    "0 - MOOC": "0-mooc",
+    "0 - Niezależne od języka programowania": "0-niezalezne-od-jezyka-programowania",
+    "0 - Programozási nyelv független": "0-programozasi-nyelv-fuggetlen",
+    "0 - 大規模公開オンライン講座(MOOC)": "0-大規模公開オンライン講座-mooc",
+    "0 - 言語非依存": "0-言語非依存",
+    "1 - Agnósticos": "1-agnosticos",
+    "1 - Non dépendant du langage": "1-non-dependant-du-langage",
+    "ABAP": "abap",
+    "Action Script": "action-script",
+    "Ada": "ada",
+    "Agda": "agda",
+    "Agnósticos": "agnosticos",
+    "AI": "ai",
+    "AJAX": "ajax",
+    "Alef": "alef",
+    "Algorismes i Estructures de Dades": "algorismes-i-estructures-de-dades",
+    "Algorithmes": "algorithmes",
+    "Algorithms": "algorithms",
+    "Algorithms & Data Structures": "algorithms-and-data-structures",
+    "Algorithms and Data Structures": "algorithms-and-data-structures-2",
+    "Algoritma ve Veri Yapıları": "algoritma-ve-veri-yapıları",
+    "Algoritmalar": "algoritmalar",
+    "Algoritmi e Strutture Dati": "algoritmi-e-strutture-dati",
+    "Algoritmi și Structuri de Date": "algoritmi-si-structuri-de-date",
+    "Algoritmid ja andmestruktuurid": "algoritmid-ja-andmestruktuurid",
+    "Algoritmos": "algoritmos",
+    "Amazon Web Service": "amazon-web-service",
+    "Android": "android",
+    "Angular": "angular",
+    "Ansible": "ansible",
+    "Apache Kafka": "apache-kafka",
+    "Apache Spark": "apache-spark",
+    "APL": "apl",
+    "App Inventor": "app-inventor",
+    "AppleScript": "applescript",
+    "AR / VR": "ar-vr",
+    "AR VR MR": "ar-vr-mr",
+    "Architettura degli Elaboratori": "architettura-degli-elaboratori",
+    "Arduino": "arduino",
+    "Artificial Intelligence": "artificial-intelligence",
+    "Artificial Intelligence and Machine Learning": "artificial-intelligence-and-machine-learning",
+    "ASP": "asp",
+    "ASP.NET": "asp-net",
+    "ASP.NET Core": "asp-net-core",
+    "Assembleur": "assembleur",
+    "Assembly": "assembly",
+    "Assembly Language": "assembly-language",
+    "Astro": "astro",
+    "AutoHotkey": "autohotkey",
+    "AutoIt": "autoit",
+    "Automata Theory": "automata-theory",
+    "Autotools": "autotools",
+    "AWK": "awk",
+    "Ballerina": "ballerina",
+    "Banco de Dados": "banco-de-dados",
+    "Bases de Datos": "bases-de-datos",
+    "Bash": "bash",
+    "Bash / Shell": "bash-shell",
+    "Bash and Shell": "bash-and-shell",
+    "Basic": "basic",
+    "BeanShell": "beanshell",
+    "Bench": "bench",
+    "BETA": "beta",
+    "Blazor": "blazor",
+    "Blockchain": "blockchain",
+    "Bootstrap": "bootstrap",
+    "Brainfuck": "brainfuck",
+    "C": "c",
+    "C / C++": "c-c-plusplus",
+    "C and C++": "c-and-c-plusplus",
+    "C/C++": "c-c-plusplus-2",
+    "C#": "c-sharp",
+    "C++": "c-plusplus",
+    "Caml / OCaml": "caml-ocaml",
+    "Capture the flag": "capture-the-flag",
+    "Carbon": "carbon",
+    "Cấu trúc dữ liệu và Giải thuật": "cau-truc-du-lieu-va-giai-thuat",
+    "Cellular Automata": "cellular-automata",
+    "Chaîne de blocs / Blockchain": "chaine-de-blocs-blockchain",
+    "Chapel": "chapel",
+    "Chef": "chef",
+    "Ciencia de Datos": "ciencia-de-datos",
+    "Ciencias de la Computación": "ciencias-de-la-computacion",
+    "Ciències de la Computació": "ciencies-de-la-computacio",
+    "Clojure": "clojure",
+    "ClojureScript": "clojurescript",
+    "Cloud Computing": "cloud-computing",
+    "CMake": "cmake",
+    "COBOL": "cobol",
+    "CodeIgniter": "codeigniter",
+    "CoffeeScript": "coffeescript",
+    "ColdFusion": "coldfusion",
+    "Competitive Programming": "competitive-programming",
+    "Compiladores": "compiladores",
+    "Compiler Design": "compiler-design",
+    "Compilers": "compilers",
+    "Component Pascal": "component-pascal",
+    "Computer Architecture": "computer-architecture",
+    "Computer Graphics": "computer-graphics",
+    "Computer Organisation & Architecture": "computer-organisation-and-architecture",
+    "Computer Organization and Architecture": "computer-organization-and-architecture",
+    "Computer Science": "computer-science",
+    "Computer Vision": "computer-vision",
+    "Conda": "conda",
+    "Construct": "construct",
+    "Containers": "containers",
+    "Control de Versiones": "control-de-versiones",
+    "Cool": "cool",
+    "Cryptography": "cryptography",
+    "Cryptography & Network Security": "cryptography-and-network-security",
+    "Crystal": "crystal",
+    "CUDA": "cuda",
+    "Cypress": "cypress",
+    "D": "d",
+    "Dart": "dart",
+    "Data Science": "data-science",
+    "Data Structure": "data-structure",
+    "Data Structure and Algorithms": "data-structure-and-algorithms",
+    "Data Structures": "data-structures",
+    "Data Structures and Algorithms": "data-structures-and-algorithms",
+    "Database": "database",
+    "Database Management Systems": "database-management-systems",
+    "Databases": "databases",
+    "DataScience": "datascience",
+    "DB & DBMS": "db-and-dbms",
+    "DB2": "db2",
+    "DBMS": "dbms",
+    "Deep Learning": "deep-learning",
+    "Deep-Learning": "deep-learning-2",
+    "Delphi": "delphi",
+    "Delphi / Pascal": "delphi-pascal",
+    "Desain dan Arsitektur": "desain-dan-arsitektur",
+    "Desarrollo Web": "desarrollo-web",
+    "Desenvolvimento Web": "desenvolvimento-web",
+    "DevOps": "devops",
+    "Digital Electronics": "digital-electronics",
+    "Dil Bağımsız": "dil-bagımsız",
+    "Distributed Computing": "distributed-computing",
+    "Django": "django",
+    "Docker": "docker",
+    "DTrace": "dtrace",
+    "Eiffel": "eiffel",
+    "Elastic": "elastic",
+    "Elasticsearch": "elasticsearch",
+    "Elixir": "elixir",
+    "Elm": "elm",
+    "Embedded": "embedded",
+    "Embedded Systems": "embedded-systems",
+    "Engenharia de Software": "engenharia-de-software",
+    "Ensamblador": "ensamblador",
+    "Erlang": "erlang",
+    "Ethical Hacking": "ethical-hacking",
+    "Express JS": "express-js",
+    "ExpressJS": "expressjs",
+    "Ezhil": "ezhil",
+    "F Sharp": "f-sharp",
+    "FastAPI": "fastapi",
+    "Figma": "figma",
+    "Firefox OS": "firefox-os",
+    "Flask": "flask",
+    "Flujos de Trabajo": "flujos-de-trabajo",
+    "Flutter": "flutter",
+    "Force.com": "force-com",
+    "Forth": "forth",
+    "Fortran": "fortran",
+    "FOSS": "foss",
+    "Frameworks": "frameworks",
+    "FreeBSD": "freebsd",
+    "Frontend": "frontend",
+    "Fundamentos Matemáticos Computacionais": "fundamentos-matematicos-computacionais",
+    "Game Development": "game-development",
+    "GDScript": "gdscript",
+    "General": "general",
+    "Generale": "generale",
+    "Generative AI": "generative-ai",
+    "Git": "git",
+    "Git and GitHub": "git-and-github",
+    "Git Github": "git-github",
+    "GLSL": "glsl",
+    "Go": "go",
+    "Golang": "golang",
+    "Gradle": "gradle",
+    "Graph Theory": "graph-theory",
+    "Graphical User Interfaces": "graphical-user-interfaces",
+    "Graphics Programming": "graphics-programming",
+    "GraphQL": "graphql",
+    "Graphs": "graphs",
+    "Gremlin": "gremlin",
+    "Groovy": "groovy",
+    "Gulp": "gulp",
+    "Güvenlik ve Gizlilik": "guvenlik-ve-gizlilik",
+    "Hack": "hack",
+    "Hadoop": "hadoop",
+    "Haskell": "haskell",
+    "Haxe": "haxe",
+    "Học máy": "hoc-may",
+    "HTML": "html",
+    "HTML / CSS": "html-css",
+    "HTML and CSS": "html-and-css",
+    "Icon": "icon",
+    "IDE and editors": "ide-and-editors",
+    "Information Retrieval": "information-retrieval",
+    "Information Security": "information-security",
+    "Inteligencia Artificial": "inteligencia-artificial",
+    "Inteligência Artificial": "inteligencia-artificial-2",
+    "Intelligence Artificielle": "intelligence-artificielle",
+    "Internet das Coisas": "internet-das-coisas",
+    "Introduction to Programming in Arabic": "introduction-to-programming-in-arabic",
+    "Ionic": "ionic",
+    "iOS": "ios",
+    "IoT": "iot",
+    "IoT (internet of things)": "iot-internet-of-things",
+    "Isabelle/HOL": "isabelle-hol",
+    "J": "j",
+    "Java": "java",
+    "JavaScript": "javascript",
+    "Jekyll": "jekyll",
+    "Jenkins": "jenkins",
+    "jQuery": "jquery",
+    "Juegos": "juegos",
+    "Julia": "julia",
+    "Jupyter": "jupyter",
+    "Kieliagnostinen": "kieliagnostinen",
+    "Kotlin": "kotlin",
+    "Kubernetes": "kubernetes",
+    "Künstliche Intelligenz": "kunstliche-intelligenz",
+    "Ladders": "ladders",
+    "Langage Agnostique": "langage-agnostique",
+    "Language Agnostic": "language-agnostic",
+    "Language Translations": "language-translations",
+    "Laravel": "laravel",
+    "LaTeX": "latex",
+    "LaTeX / TeX": "latex-tex",
+    "Lego Mindstorms": "lego-mindstorms",
+    "Licensing": "licensing",
+    "Limbo": "limbo",
+    "Linux": "linux",
+    "Lisp": "lisp",
+    "Livecode": "livecode",
+    "Logo": "logo",
+    "Lua": "lua",
+    "Machine Learning": "machine-learning",
+    "Machine Learning (ML) e Inteligencia Artificial (AI)": "machine-learning-ml-e-inteligencia-artificial-ai",
+    "Machine-Learning": "machine-learning-2",
+    "Make": "make",
+    "Markdown": "markdown",
+    "Matemáticas": "matematicas",
+    "Mathematica": "mathematica",
+    "Mathematics": "mathematics",
+    "MATLAB": "matlab",
+    "Maven": "maven",
+    "Mercurial": "mercurial",
+    "Mercury": "mercury",
+    "MERN Web development": "mern-web-development",
+    "Meta-Lists": "meta-lists",
+    "MetaPost": "metapost",
+    "Meteor": "meteor",
+    "Microservice": "microservice",
+    "Microservices": "microservices",
+    "Misc": "misc",
+    "Miscellaneous": "miscellaneous",
+    "Misto": "misto",
+    "ML": "ml",
+    "Mobile": "mobile",
+    "Modelica": "modelica",
+    "Mongo DB": "mongo-db",
+    "MongoDB": "mongodb",
+    "Multiple Languages": "multiple-languages",
+    "MySQL": "mysql",
+    "Natural Language Processing": "natural-language-processing",
+    "Natural Language Programming": "natural-language-programming",
+    "Neo4j": "neo4j",
+    "Nest.js": "nest-js",
+    "Network": "network",
+    "Networking": "networking",
+    "NewSQL": "newsql",
+    "Next JS": "next-js",
+    "Next.js": "next-js-2",
+    "Niezależne od języka programowania": "niezalezne-od-jezyka-programowania",
+    "Nim": "nim",
+    "Node": "node",
+    "Node JS": "node-js",
+    "Node.js": "node-js-2",
+    "NodeJS": "nodejs",
+    "NoSQL": "nosql",
+    "Oberon": "oberon",
+    "Object Oriented Programming": "object-oriented-programming",
+    "Objective-C": "objective-c",
+    "OCaml": "ocaml",
+    "Octave": "octave",
+    "Odin": "odin",
+    "Ofimática": "ofimatica",
+    "Open Source": "open-source",
+    "Open Source Ecosystem": "open-source-ecosystem",
+    "Open Source Software": "open-source-software",
+    "OpenGL": "opengl",
+    "OpenMP": "openmp",
+    "OpenResty": "openresty",
+    "OpenSCAD": "openscad",
+    "OpenSource": "opensource",
+    "Operačné systémy": "operacne-systemy",
+    "Operating System": "operating-system",
+    "Operating Systems": "operating-systems",
+    "Operation System": "operation-system",
+    "OS": "os",
+    "Other": "other",
+    "Pandas Python": "pandas-python",
+    "Parallel Programming": "parallel-programming",
+    "Partial Evaluation": "partial-evaluation",
+    "Pascal": "pascal",
+    "Pemrograman Fungsional": "pemrograman-fungsional",
+    "Pemrograman Kompetitif": "pemrograman-kompetitif",
+    "Perl": "perl",
+    "Perl 6 / Raku": "perl-6-raku",
+    "Persuasive Technology": "persuasive-technology",
+    "Pharo": "pharo",
+    "PHP": "php",
+    "PLC": "plc",
+    "PLC - Programmable logic controllers": "plc-programmable-logic-controllers",
+    "Podcast": "podcast",
+    "Podcasts": "podcasts",
+    "Podcasty": "podcasty",
+    "Postgres": "postgres",
+    "PostgreSQL": "postgresql",
+    "PowerShell": "powershell",
+    "Problem Sets": "problem-sets",
+    "Procesadores de lenguaje": "procesadores-de-lenguaje",
+    "Processing": "processing",
+    "Professional Development": "professional-development",
+    "Programação": "programacao",
+    "Programación": "programacion",
+    "Programación Web & Móvil": "programacion-web-and-movil",
+    "Programmazione": "programmazione",
+    "Programming": "programming",
+    "Programming News": "programming-news",
+    "Programming Paradigms": "programming-paradigms",
+    "Prolog": "prolog",
+    "Prompt Engineering": "prompt-engineering",
+    "Puppet": "puppet",
+    "PureScript": "purescript",
+    "Python": "python",
+    "PyTorch": "pytorch",
+    "Q#": "q-sharp",
+    "QA": "qa",
+    "QB64": "qb64",
+    "QML": "qml",
+    "Quantum Computing": "quantum-computing",
+    "R": "r",
+    "RabbitMQ": "rabbitmq",
+    "Racket": "racket",
+    "Raku": "raku",
+    "Raspberry Pi": "raspberry-pi",
+    "React": "react",
+    "React Native": "react-native",
+    "REBOL": "rebol",
+    "Redes": "redes",
+    "Redes de telefonía": "redes-de-telefonia",
+    "Redis": "redis",
+    "RegEx": "regex",
+    "Rego": "rego",
+    "Regular Expressions": "regular-expressions",
+    "Reinforced Learning": "reinforced-learning",
+    "reStructuredText": "restructuredtext",
+    "Reverse Engineering": "reverse-engineering",
+    "Robótica": "robotica",
+    "Robotics": "robotics",
+    "Rocq Prover": "rocq-prover",
+    "Ruby": "ruby",
+    "Ruby on Rails": "ruby-on-rails",
+    "Rust": "rust",
+    "RxJS": "rxjs",
+    "Sage": "sage",
+    "Sass": "sass",
+    "SASS / SCSS": "sass-scss",
+    "Sather": "sather",
+    "Scala": "scala",
+    "Scheme": "scheme",
+    "Scilab": "scilab",
+    "Scratch": "scratch",
+    "Search Engines": "search-engines",
+    "Security": "security",
+    "Security & Privacy": "security-and-privacy",
+    "sed": "sed",
+    "Segurança da Informação": "seguranca-da-informacao",
+    "Seguridad": "seguridad",
+    "Selenium": "selenium",
+    "Self": "self",
+    "SEO": "seo",
+    "Servidores": "servidores",
+    "Shell": "shell",
+    "Shell / Bash": "shell-bash",
+    "Shell Scripting": "shell-scripting",
+    "Sistemas de gestión de contenidos / CMS": "sistemas-de-gestion-de-contenidos-cms",
+    "Sistemas Embarcados": "sistemas-embarcados",
+    "Sistemi Informativi": "sistemi-informativi",
+    "Sistemi Operativi": "sistemi-operativi",
+    "Smalltalk": "smalltalk",
+    "Snap": "snap",
+    "Software Architecture": "software-architecture",
+    "Software Engineering": "software-engineering",
+    "Software Libre": "software-libre",
+    "Software Testing": "software-testing",
+    "Solidity": "solidity",
+    "Spark": "spark",
+    "Spieleentwicklung": "spieleentwicklung",
+    "SPIP": "spip",
+    "Splunk": "splunk",
+    "Spring": "spring",
+    "Spring Boot": "spring-boot",
+    "SQL": "sql",
+    "SQL (implementation agnostic)": "sql-implementation-agnostic",
+    "SQL Server": "sql-server",
+    "SQL(実装非依存)": "sql-実装非依存",
+    "Standard ML": "standard-ml",
+    "Standards": "standards",
+    "Storage": "storage",
+    "Strumenti di sviluppo": "strumenti-di-sviluppo",
+    "Subversion": "subversion",
+    "Svelte": "svelte",
+    "Swift": "swift",
+    "Symbian": "symbian",
+    "SysAdmin": "sysadmin",
+    "System Design": "system-design",
+    "Systèmes d'exploitation": "systemes-dexploitation",
+    "Tcl": "tcl",
+    "Tcl/Tk": "tcl-tk",
+    "Technology": "technology",
+    "Técnico de Software & Hardware": "tecnico-de-software-and-hardware",
+    "TEI": "tei",
+    "Temel programlama": "temel-programlama",
+    "TensorFlow": "tensorflow",
+    "Teradata": "teradata",
+    "Terraform": "terraform",
+    "TeX": "tex",
+    "Theoretical Computer Science": "theoretical-computer-science",
+    "Theory": "theory",
+    "Tizen": "tizen",
+    "TLA": "tla",
+    "TrueOS": "trueos",
+    "TypeScript": "typescript",
+    "Ubuntu": "ubuntu",
+    "UI/UX": "ui-ux",
+    "UML": "uml",
+    "Unabhängig von der Programmiersprache": "unabhangig-von-der-programmiersprache",
+    "Unicode": "unicode",
+    "Unit testing": "unit-testing",
+    "Unity": "unity",
+    "Unix": "unix",
+    "V": "v",
+    "Variados": "variados",
+    "VBA": "vba",
+    "VBA (Microsoft Visual Basic Applications)": "vba-microsoft-visual-basic-applications",
+    "Verilog": "verilog",
+    "Verilog / VHDL / SystemVerilog": "verilog-vhdl-systemverilog",
+    "Version Control Systems": "version-control-systems",
+    "VHDL": "vhdl",
+    "Videojuegos": "videojuegos",
+    "Vim": "vim",
+    "Visual Basic": "visual-basic",
+    "Visual Prolog": "visual-prolog",
+    "VS Code": "vs-code",
+    "Vue.js": "vue-js",
+    "Web": "web",
+    "Web & Webmaster": "web-and-webmaster",
+    "Web Development": "web-development",
+    "Web Performance": "web-performance",
+    "Web Services": "web-services",
+    "Web3": "web3",
+    "Webdesign": "webdesign",
+    "WebGL": "webgl",
+    "Webpack": "webpack",
+    "WebRTC": "webrtc",
+    "WEB服务器": "web服务器",
+    "Windows": "windows",
+    "Windows 8": "windows-8",
+    "Windows Phone": "windows-phone",
+    "WordPress": "wordpress",
+    "Workflow": "workflow",
+    "Workshop": "workshop",
+    "xBase (dBase / Clipper / Harbour)": "xbase-dbase-clipper-harbour",
+    "XML": "xml",
+    "YAML": "yaml",
+    "Yapay Zeka": "yapay-zeka",
+    "Zig": "zig",
+    "Веб-разработка": "веб-разработка",
+    "Дизайн и Aрхитектура": "дизаин-и-aрхитектура",
+    "Информационные технологии и безопасность": "информационные-технологии-и-безопасность",
+    "Новини та розробка": "новини-та-розробка",
+    "Новости и Разработка ПО": "новости-и-разработка-по",
+    "Облачные вычисления": "облачные-вычисления",
+    "כללי": "כללי",
+    "ללא תלות בשפה": "ללא-תלות-בשפה",
+    "رایانش ابری": "رایانش-ابری",
+    "شبکه": "شبکه",
+    "مهندسی نرم‌افزار": "مهندسی-نرم-افزار",
+    "人工智能": "人工智能",
+    "人工知能": "人工知能",
+    "其它": "其它",
+    "函数式概念": "函数式概念",
+    "分布式系统": "分布式系统",
+    "在线教育": "在线教育",
+    "大数据": "大数据",
+    "操作系统": "操作系统",
+    "智能系统": "智能系统",
+    "正则表达式": "正则表达式",
+    "版本控制": "版本控制",
+    "程序员杂谈": "程序员杂谈",
+    "管理和监控": "管理和监控",
+    "编程艺术": "编程艺术",
+    "编译原理": "编译原理",
+    "计算机图形学": "计算机图形学",
+    "设计模式": "设计模式",
+    "软件开发方法": "软件开发方法",
+    "项目相关": "项目相关"
+  },
   "topLanguages": [
     {
       "code": "en",
       "name": "English",
-      "count": 2446
+      "count": 2459
     },
     {
       "code": "langs",
@@ -227,12 +1344,12 @@
     {
       "code": "pt_BR",
       "name": "Portuguese (Brazil)",
-      "count": 545
+      "count": 549
     },
     {
       "code": "hi",
       "name": "Hindi",
-      "count": 513
+      "count": 519
     },
     {
       "code": "es",
@@ -242,7 +1359,7 @@
     {
       "code": "vi",
       "name": "Vietnamese",
-      "count": 393
+      "count": 398
     },
     {
       "code": "zh",
@@ -252,7 +1369,7 @@
     {
       "code": "ar",
       "name": "Arabic",
-      "count": 377
+      "count": 389
     },
     {
       "code": "ru",
@@ -262,12 +1379,12 @@
     {
       "code": "id",
       "name": "Indonesian",
-      "count": 343
+      "count": 345
     },
     {
       "code": "ja",
       "name": "Japanese",
-      "count": 301
+      "count": 306
     },
     {
       "code": "bn",
@@ -282,7 +1399,7 @@
     {
       "code": "ko",
       "name": "Korean",
-      "count": 180
+      "count": 181
     },
     {
       "code": "fr",
@@ -315,13 +1432,13 @@
       "count": 96
     },
     {
-      "code": "fa_IR",
-      "name": "Persian",
+      "code": "ml",
+      "name": "Malayalam",
       "count": 87
     },
     {
-      "code": "ml",
-      "name": "Malayalam",
+      "code": "fa_IR",
+      "name": "Persian",
       "count": 87
     },
     {
@@ -357,7 +1474,7 @@
     {
       "code": "ur",
       "name": "Urdu",
-      "count": 24
+      "count": 25
     },
     {
       "code": "mr",
@@ -366,7 +1483,7 @@
     },
     {
       "code": "my",
-      "name": "my",
+      "name": "Burmese",
       "count": 23
     },
     {
@@ -410,23 +1527,23 @@
       "count": 13
     },
     {
-      "code": "ro",
-      "name": "Romanian",
-      "count": 12
-    },
-    {
       "code": "km",
       "name": "Khmer",
       "count": 12
     },
     {
-      "code": "sr",
-      "name": "Serbian",
-      "count": 10
+      "code": "ro",
+      "name": "Romanian",
+      "count": 12
     },
     {
       "code": "kn",
       "name": "Kannada",
+      "count": 10
+    },
+    {
+      "code": "sr",
+      "name": "Serbian",
       "count": 10
     },
     {
@@ -435,13 +1552,13 @@
       "count": 8
     },
     {
-      "code": "sk",
-      "name": "Slovak",
+      "code": "kk",
+      "name": "Kazakh",
       "count": 5
     },
     {
-      "code": "kk",
-      "name": "kk",
+      "code": "sk",
+      "name": "Slovak",
       "count": 5
     },
     {
@@ -470,169 +1587,503 @@
       "count": 1
     },
     {
-      "code": "sl",
-      "name": "Slovenian",
-      "count": 1
-    },
-    {
       "code": "no",
       "name": "Norwegian",
       "count": 1
     },
     {
       "code": "pa",
-      "name": "pa",
+      "name": "Punjabi",
+      "count": 1
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian",
       "count": 1
     }
   ],
-  "formatCounts": {
-    "PDF": 1659,
-    "ODT": 4,
-    "PDF&RLM;": 1,
-    "HTML": 930,
-    "WEB": 4389,
-    "HTML&RLM;": 1,
-    "EPUB": 140,
-    "[LATEX]HTTPS://GITHUB.COM/BRUTEFORCEMAN/DYNAMIC-PROGRAMMING-BOOK": 1,
-    "[JUPYTER NOTEBOOK]HTTPS://GITHUB.COM/RAQUEEB/ML-PYTHON": 1,
-    "[SCRIPTS]HTTPS://GITHUB.COM/RAQUEEB/MLTRAINING": 1,
-    "GITHUB": 1,
-    "MOBI": 29,
-    "PDFS": 2,
-    "KINDLE": 53,
-    "[HTML]HTTPS://GITHUB.COM/AARONMACARON/THE-LITTLE-GO-BOOK-DE/BLOB/MASTER/DE/GO.MD": 1,
-    "ONLINE": 3,
-    "TEX": 2,
-    "[PDF]HTTPS://GITHUB.COM/PBOUDA/PYQT-UND-PYSIDE-BUCH/RELEASES/LATEST": 1,
-    "HTTPS://SCRUMLEVEL.COM/FILES/SCRUMLEVEL.EPUB": 1,
-    "HTTPS://SCRUMMANAGER.NET/FILES/SCRUM_MASTER.EPUB": 1,
-    "[PDF]HTTPS://RAULEXPOSITO.COM/ASSETS/PDF/GO.PDF": 1,
-    "HTTPS://RAULEXPOSITO.COM/ASSETS/EPUB/GO.EPUB": 1,
-    "[EPUB]HTTPS://PICODOTDEV.GITHUB.IO/BLOG-BITIX/ASSETS/CUSTOM/PLUGINTAPESTRY.EPUB": 1,
-    "HTTPS://GITHUB.COM/PABLOREYES/OCPJP-RESUMEN-ESPANOL/BLOB/MASTER/OCPJP6%20RESUMEN.PDF": 1,
-    "VIDEO": 3728,
-    "HTTPS://WEB.ARCHIVE.ORG/WEB/20150421012120/HTTP://WWW.CURSOSDEPROGRAMACIONADISTANCIA.COM/STATIC/PDF/MATERIAL-SIN-PERSONALIZAR-PYTHON.PDF": 1,
-    "ASCIIDOC": 2,
-    "PDF VERSION ALSO AVAILABLE": 1,
-    "PPTX": 1,
-    "WORD": 3,
-    "PDF - REGISZTRÁCIÓ SZÜKSÉGES": 1,
-    "DOCX": 1,
-    "EMAIL ADDRESS *REQUESTED*": 3,
-    "NOT REQUIRED": 3,
-    "MD": 1,
-    "[HTML]HTTPS://GITHUB.COM/FRANCESCOMALATESTA/THE-LITTLE-GO-BOOK-ITA/BLOB/MASTER/IT/GO.MD": 1,
-    "HTTP://WWW.HTML.IT": 1,
-    "HTTP://GPIANCASTELLI.ALTERVISTA.ORG/DIP3-IT/D/DIVEINTOPYTHON3-IT-PDF-LATEST.ZIP": 1,
-    "HTTP://DO1.DR-CHUCK.COM/PYTHONLEARN/IT_IT/PYTHONLEARN.EPUB": 1,
-    "HTML & PDF": 6,
-    "[PDF]HTTPS://WWW.IPA.GO.JP/FILES/000064005.PDF": 1,
-    "[PDF]HTTPS://RAW.GITHUB.COM/PROGIT-JA/PROGIT/MASTER/PROGIT.JA.PDF": 1,
-    "HTTPS://RAW.GITHUB.COM/PROGIT-JA/PROGIT/MASTER/PROGIT.JA.EPUB": 1,
-    "[PDF]HTTP://GRADLE.MONOCHROMEROAD.COM/DOCS/USERGUIDE/USERGUIDE.PDF": 1,
-    "HTTPS://WWW.KAMISHIMA.NET/ARCHIVE/MLMPYJA.PDF": 1,
-    "HTTPS://WWW.KAMISHIMA.NET/ARCHIVE/MLMPYJA.EPUB": 1,
-    "[PDF]HTTPS://DOC.RUST-JP.RS/BOOK-JA-PDF/BOOK.PDF": 1,
-    "[PDF]HTTPS://FUTURE-ARCHITECT.GITHUB.IO/TYPESCRIPT-GUIDE/TYPESCRIPT-GUIDE.PDF": 1,
-    "[HTML]HTTPS://GITHUB.COM/BYOUNGHOONKIM/THE-LITTLE-GO-BOOK/BLOB/MASTER/KO/GO.MD": 1,
-    "[PDF]HTTPS://WWW.SYNCFUSION.COM/ACCOUNT/LOGON?RETURNURL=%2FRESOURCES%2FTECHPORTAL%2FEBOOKS%2FANDROID": 1,
-    "PDF - OLDER VERSIONS": 1,
-    "IPYNB": 3,
-    "[:PACKAGE: EXAMPLES]HTTPS://GITHUB.COM/3DGEN/CPPWASM-BOOK/TREE/MASTER/EXAMPLES": 2,
-    "HTTP://S.NTNU.NO/BASHGUIDE.PDF": 1,
-    "MARKDOWN": 7,
-    "DOCBOOK": 1,
-    "POSTSCRIPT": 2,
-    "HTTPS://UMANOVSKIS.SE/FILES/ARM-BAREMETAL-EBOOK.PDF": 1,
-    "HTTPS://WWW.GNU.ORG/SOFTWARE/GNU-C-MANUAL/GNU-C-MANUAL.PDF": 1,
-    "[PDF": 2,
-    "EPUB]HTTPS://INTROPROGRAMMING.INFO/ENGLISH-INTRO-CSHARP-BOOK/DOWNLOADS/": 1,
-    "XPS": 1,
-    "LATEX": 4,
-    "HTTPS://CASTLE-ENGINE.IO/MODERN_PASCAL_INTRODUCTION.HTML": 1,
-    "HTTPS://CASTLE-ENGINE.IO/MODERN_PASCAL_INTRODUCTION.PDF": 1,
-    "[PDF]HTTPS://WWW.OPENMYMIND.NET/ASSETS/GO/GO.PDF": 1,
-    "HTTPS://WWW.OPENMYMIND.NET/ASSETS/GO/GO.EPUB": 1,
-    "[PDF]HTTPS://DOCS.GRADLE.ORG/CURRENT/USERGUIDE/USERGUIDE.PDF": 1,
-    "[PDF]HTTP://GRAILS.GITHUB.IO/GRAILS-DOC/LATEST/GUIDE/SINGLE.PDF": 1,
-    "[PDF]HTTP://MISLAV.NET/2011/10/DIVE-INTO-HTML5/": 1,
-    "ZIPPED HTML+IMAGES": 1,
-    "EPUB + EXERCISES": 2,
-    "INTERACTIVE VERSION BY TRINKET": 2,
-    "[PDF]HTTPS://DOCS.SPRING.IO/SPRING-BOOT/DOCS/CURRENT/REFERENCE/PDF/SPRING-BOOT-REFERENCE.PDF": 1,
-    "LIVEBOOK": 1,
-    "KINDLE; EMAIL ADDRESS *REQUESTED*": 1,
-    "[PDF]HTTPS://GOALKICKER.COM/ANGULARJSBOOK/ANGULARJSNOTESFORPROFESSIONALS.PDF": 1,
-    "[:PACKAGE: DEMOS": 1,
-    "OPEN-SOURCED EXAMPLES]HTTPS://GITHUB.COM/NGOKEVIN/ANGULARBOOK": 1,
-    "[PDF]HTTP://NIKHILM.GITHUB.IO/UVBOOK/AN%20INTRODUCTION%20TO%20LIBUV.PDF": 1,
-    "HTTP://NIKHILM.GITHUB.IO/UVBOOK/AN%20INTRODUCTION%20TO%20LIBUV.EPUB": 1,
-    "[PDF]HTTPS://GITHUB.COM/VISIONMEDIA/MASTERINGNODE/BLOB/MASTER/BOOK.PDF": 1,
-    "HTML; *EMAIL REQUIRED FOR PDF*": 1,
-    "[PDF]HTTPS://WEB.ARCHIVE.ORG/WEB/20210713122108/HTTPS://JULIA.QUANTECON.ORG/_DOWNLOADS/PDF/QUANTITATIVE_ECONOMICS_WITH_JULIA.PDF": 1,
-    "PS": 1,
-    "INFO": 1,
-    "HTTPS://DOWNLOADS.MYSQL.COM/DOCS/MYSQL-TUTORIAL-EXCERPT-8.0-EN.PDF": 1,
-    "HTTPS://DOWNLOAD.PINGCAP.ORG/TIDB-STABLE-EN-MANUAL.PDF": 1,
-    "[GITHUB REPO]HTTPS://GITHUB.COM/OCAML/OCAMLUNIX/": 1,
-    "EXERCISES SOURCES": 1,
-    "HTTPS://WWW.ICT.RU.AC.ZA/RESOURCES/CSPW/THINKCSPY3/THINKCSPY3.PDF": 1,
-    "TEXT": 3,
-    "JUPYTER NOTEBOOKS": 1,
-    "PUBLISHED EARLIER AS \"THE DEFINITIVE GUIDE TO LIFT\"": 1,
-    "[PDF]HTTP://GROUPS.GOOGLE.COM/GROUP/THE-LIFT-BOOK": 1,
-    "POSTSCRIPT OR PDF": 1,
-    "[PDF]HTTPS://GOALKICKER.COM/TYPESCRIPTBOOK2/TYPESCRIPTNOTESFORPROFESSIONALS.PDF": 1,
-    "[PDF]HTTPS://GOALKICKER.COM/ANGULAR2BOOK/ANGULAR2NOTESFORPROFESSIONALS.PDF": 1,
-    "[:PACKAGE: CODE SAMPLES]HTTPS://GITHUB.COM/ANKITSHARMA-007/BLOGGING-APP-WITH-ANGULAR-CLOUDFIRESTORE": 1,
-    "TEX AND PDF": 1,
-    "[HTML]HTTPS://GITHUB.COM/NAINGLINAUNG/THE-LITTLE-GO-BOOK/BLOB/MASTER/MM/GO.MD": 1,
-    "HTTPS://GITHUB.COM/NAINGLINAUNG/THE-LITTLE-GO-BOOK/BLOB/MASTER/MM/GO.PDF": 1,
-    "HTTPS://GITHUB.COM/NAINGLINAUNG/THE-LITTLE-GO-BOOK/BLOB/MASTER/MM/GO.EPUB": 1,
-    "[PDF]HTTPS://WWW.INF.UFPR.BR/CURSOS/CI067/DOCS/NOTASAULA.PDF": 1,
-    "HTTP://DO1.DR-CHUCK.COM/PYTHONLEARN/PT_BR/PYTHONLEARN.EPUB": 1,
-    "[HTML]HTTPS://GITHUB.COM/SEFUS/THE-LITTLE-GO-BOOK/BLOB/MASTER/RU/GO.MD": 1,
-    "HTTPS://SEFUS.RU/DL/GO.EPUB": 1,
-    "[PDF]HTTPS://GITHUB.COM/SIM1984/UDR-BOOK/RELEASES/DOWNLOAD/1/UDR.PDF": 1,
-    "SLIDES": 2,
-    "JUPYTER NOTEBOOK": 1,
-    "HTTPS://WWW.COMP.NUS.EDU.SG/~STEVENHA/MYTEACHING/COMPETITIVE_PROGRAMMING/CP1.PDF": 1,
-    "HTTPS://WWW.COMP.NUS.EDU.SG/~STEVENHA/MYTEACHING/COMPETITIVE_PROGRAMMING/CP2.PDF": 1,
-    "VIDEOS": 1,
-    "[PDF]HTTPS://FREERTOS.ORG/FR-CONTENT-SRC/UPLOADS/2018/07/161204_MASTERING_THE_FREERTOS_REAL_TIME_KERNEL-A_HANDS-ON_TUTORIAL_GUIDE.PDF": 1,
-    "EBPUB": 1,
-    "KINDLE...]HTTPS://THEREALPENAZ91.ITCH.IO/2DGD-F0TH#DOWNLOAD": 1,
-    "JUPYTER BOOK": 1,
-    "[PDF]HTTPS://WWW.TUTORIALSPOINT.COM/MACHINE_LEARNING_WITH_PYTHON/MACHINE_LEARNING_WITH_PYTHON_TUTORIAL.PDF": 1,
-    "HTTPS://WWW.PEOPLE.VCU.EDU/~RHAMMACK/BOOKOFPROOF/MAIN.PDF": 1,
-    "USE DOWNLOAD MENU TO DOWNLOAD": 1,
-    "EMAIL ADDRESS REQUIRED FOR PDF": 1,
-    "HTTPS://STITZ-ZEAGER.COM/SZPRECALCULUS07042013.PDF": 1,
-    "[HTML]HTTPS://BASECAMP.COM/GETTINGREAL": 1,
-    "HTTPS://BASECAMP.COM/GETTINGREAL/GETTING-REAL.PDF": 1,
-    "EPUB & ODT": 1,
-    "[PDF]HTTPS://GITHUB.COM/HECTORCORREA/SOLR-FOR-NEWBIES/BLOB/MASTER/TUTORIAL.PDF": 1,
-    "[PDF]HTTPS://GITHUB.COM/OWASP/WSTG/RELEASES/DOWNLOAD/V4.2/WSTG-V4.2.PDF": 1,
-    "AZW3": 1,
-    "[EPUB": 1,
-    "PDF]HTTPS://WWW.MICROSOFT.COM/EN-US/DOWNLOAD/DETAILS.ASPX?ID=34774": 1,
-    "[HTML]HTTPS://GITHUB.COM/UMUTPHP/THE-LITTLE-GO-BOOK/BLOB/MASTER/TR/GO.MD": 1,
-    "HTTPS://GITHUB.COM/UMUTPHP/THE-LITTLE-GO-BOOK/RELEASES/DOWNLOAD/V07/THE-LITTLE-GO-BOOK-TR.PDF": 1,
-    "HTTPS://GITHUB.COM/UMUTPHP/THE-LITTLE-GO-BOOK/RELEASES/DOWNLOAD/V07/THE-LITTLE-GO-BOOK-TR.EPUB": 1,
-    "[HTML]HTTPS://KEVINGO.GITBOOKS.IO/THE-LITTLE-GO-BOOK/": 1,
-    "YOUTUBE": 1,
-    "VIDEO LENGTH 7:13:56": 1,
-    "EDUBE INTERACTIVE": 1,
-    "COURSERA READING MATERIALS WITH YOUTUBE VIDEOS": 1,
-    "NETIDO INTERACTIVE AGENCY": 2,
-    "CURSO EM VIDEO": 2,
-    "VIDEOCAST": 2,
-    "HTML/PDF": 3,
-    "HTML & DOWNLOADABLE AS PNG": 1,
-    "SVG": 1,
-    "[PDF]HTTPS://DOCS.EMMET.IO/CHEATSHEET-A5.PDF": 1,
-    "[PDF]HTTPS://HTMLCHEATSHEET.COM/HTML-CHEAT-SHEET.PDF": 1,
-    "[PDF]HTTPS://WEBSITESETUP.ORG/WP-CONTENT/UPLOADS/2020/09/PHP-CHEAT-SHEET.PDF": 1,
-    "HTML SITE WITH PDF LINKS": 2
-  }
+  "languages": [
+    {
+      "name": "English",
+      "count": 4915,
+      "typeCounts": {
+        "books": 2456,
+        "courses": 1366,
+        "casts": 262,
+        "more": 831
+      },
+      "slug": "english"
+    },
+    {
+      "name": "Portuguese (Brazil)",
+      "count": 549,
+      "typeCounts": {
+        "books": 178,
+        "courses": 318,
+        "casts": 53
+      },
+      "slug": "portuguese-brazil"
+    },
+    {
+      "name": "Hindi",
+      "count": 519,
+      "typeCounts": {
+        "books": 22,
+        "courses": 497
+      },
+      "slug": "hindi"
+    },
+    {
+      "name": "Spanish",
+      "count": 406,
+      "typeCounts": {
+        "books": 173,
+        "courses": 184,
+        "casts": 49
+      },
+      "slug": "spanish"
+    },
+    {
+      "name": "Vietnamese",
+      "count": 398,
+      "typeCounts": {
+        "books": 2,
+        "courses": 396
+      },
+      "slug": "vietnamese"
+    },
+    {
+      "name": "Chinese (Simplified)",
+      "count": 392,
+      "typeCounts": {
+        "books": 374,
+        "courses": 10,
+        "casts": 4,
+        "more": 4
+      },
+      "slug": "chinese-simplified"
+    },
+    {
+      "name": "Arabic",
+      "count": 389,
+      "typeCounts": {
+        "books": 26,
+        "courses": 351,
+        "casts": 12
+      },
+      "slug": "arabic"
+    },
+    {
+      "name": "Russian",
+      "count": 377,
+      "typeCounts": {
+        "books": 243,
+        "courses": 76,
+        "casts": 49,
+        "more": 9
+      },
+      "slug": "russian"
+    },
+    {
+      "name": "Indonesian",
+      "count": 345,
+      "typeCounts": {
+        "books": 98,
+        "courses": 244,
+        "casts": 3
+      },
+      "slug": "indonesian"
+    },
+    {
+      "name": "Japanese",
+      "count": 306,
+      "typeCounts": {
+        "books": 296,
+        "courses": 3,
+        "more": 7
+      },
+      "slug": "japanese"
+    },
+    {
+      "name": "Bengali",
+      "count": 205,
+      "typeCounts": {
+        "books": 26,
+        "courses": 179
+      },
+      "slug": "bengali"
+    },
+    {
+      "name": "Italian",
+      "count": 188,
+      "typeCounts": {
+        "books": 94,
+        "courses": 94
+      },
+      "slug": "italian"
+    },
+    {
+      "name": "Korean",
+      "count": 181,
+      "typeCounts": {
+        "books": 81,
+        "courses": 100
+      },
+      "slug": "korean"
+    },
+    {
+      "name": "French",
+      "count": 164,
+      "typeCounts": {
+        "books": 96,
+        "courses": 56,
+        "casts": 12
+      },
+      "slug": "french"
+    },
+    {
+      "name": "Polish",
+      "count": 137,
+      "typeCounts": {
+        "books": 76,
+        "courses": 50,
+        "casts": 11
+      },
+      "slug": "polish"
+    },
+    {
+      "name": "Tamil",
+      "count": 136,
+      "typeCounts": {
+        "books": 26,
+        "courses": 110
+      },
+      "slug": "tamil"
+    },
+    {
+      "name": "German",
+      "count": 123,
+      "typeCounts": {
+        "books": 91,
+        "courses": 29,
+        "casts": 1,
+        "more": 2
+      },
+      "slug": "german"
+    },
+    {
+      "name": "Turkish",
+      "count": 105,
+      "typeCounts": {
+        "books": 56,
+        "courses": 43,
+        "casts": 6
+      },
+      "slug": "turkish"
+    },
+    {
+      "name": "Telugu",
+      "count": 96,
+      "typeCounts": {
+        "books": 5,
+        "courses": 91
+      },
+      "slug": "telugu"
+    },
+    {
+      "name": "Malayalam",
+      "count": 87,
+      "typeCounts": {
+        "books": 4,
+        "courses": 83
+      },
+      "slug": "malayalam"
+    },
+    {
+      "name": "Persian",
+      "count": 87,
+      "typeCounts": {
+        "books": 26,
+        "courses": 52,
+        "casts": 9
+      },
+      "slug": "persian"
+    },
+    {
+      "name": "Czech",
+      "count": 46,
+      "typeCounts": {
+        "books": 40,
+        "casts": 6
+      },
+      "slug": "czech"
+    },
+    {
+      "name": "Thai",
+      "count": 45,
+      "typeCounts": {
+        "books": 13,
+        "courses": 32
+      },
+      "slug": "thai"
+    },
+    {
+      "name": "Finnish",
+      "count": 43,
+      "typeCounts": {
+        "books": 28,
+        "courses": 8,
+        "casts": 7
+      },
+      "slug": "finnish"
+    },
+    {
+      "name": "Hungarian",
+      "count": 42,
+      "typeCounts": {
+        "books": 42
+      },
+      "slug": "hungarian"
+    },
+    {
+      "name": "Sinhala",
+      "count": 32,
+      "typeCounts": {
+        "courses": 30,
+        "casts": 2
+      },
+      "slug": "sinhala"
+    },
+    {
+      "name": "Greek",
+      "count": 27,
+      "typeCounts": {
+        "books": 26,
+        "courses": 1
+      },
+      "slug": "greek"
+    },
+    {
+      "name": "Urdu",
+      "count": 25,
+      "typeCounts": {
+        "books": 2,
+        "courses": 23
+      },
+      "slug": "urdu"
+    },
+    {
+      "name": "Marathi",
+      "count": 24,
+      "typeCounts": {
+        "courses": 24
+      },
+      "slug": "marathi"
+    },
+    {
+      "name": "Burmese",
+      "count": 23,
+      "typeCounts": {
+        "books": 19,
+        "courses": 3,
+        "casts": 1
+      },
+      "slug": "burmese"
+    },
+    {
+      "name": "Ukrainian",
+      "count": 22,
+      "typeCounts": {
+        "books": 11,
+        "courses": 9,
+        "casts": 2
+      },
+      "slug": "ukrainian"
+    },
+    {
+      "name": "Hebrew",
+      "count": 20,
+      "typeCounts": {
+        "books": 7,
+        "courses": 6,
+        "casts": 7
+      },
+      "slug": "hebrew"
+    },
+    {
+      "name": "Swedish",
+      "count": 20,
+      "typeCounts": {
+        "books": 7,
+        "courses": 1,
+        "casts": 12
+      },
+      "slug": "swedish"
+    },
+    {
+      "name": "Nepali",
+      "count": 19,
+      "typeCounts": {
+        "courses": 19
+      },
+      "slug": "nepali"
+    },
+    {
+      "name": "Estonian",
+      "count": 18,
+      "typeCounts": {
+        "books": 18
+      },
+      "slug": "estonian"
+    },
+    {
+      "name": "Bulgarian",
+      "count": 17,
+      "typeCounts": {
+        "books": 16,
+        "courses": 1
+      },
+      "slug": "bulgarian"
+    },
+    {
+      "name": "Dutch",
+      "count": 13,
+      "typeCounts": {
+        "books": 11,
+        "casts": 2
+      },
+      "slug": "dutch"
+    },
+    {
+      "name": "Portuguese (Portugal)",
+      "count": 13,
+      "typeCounts": {
+        "books": 8,
+        "courses": 2,
+        "casts": 3
+      },
+      "slug": "portuguese-portugal"
+    },
+    {
+      "name": "Khmer",
+      "count": 12,
+      "typeCounts": {
+        "courses": 12
+      },
+      "slug": "khmer"
+    },
+    {
+      "name": "Romanian",
+      "count": 12,
+      "typeCounts": {
+        "books": 7,
+        "courses": 5
+      },
+      "slug": "romanian"
+    },
+    {
+      "name": "Kannada",
+      "count": 10,
+      "typeCounts": {
+        "courses": 10
+      },
+      "slug": "kannada"
+    },
+    {
+      "name": "Serbian",
+      "count": 10,
+      "typeCounts": {
+        "books": 10
+      },
+      "slug": "serbian"
+    },
+    {
+      "name": "Danish",
+      "count": 8,
+      "typeCounts": {
+        "books": 8
+      },
+      "slug": "danish"
+    },
+    {
+      "name": "Kazakh",
+      "count": 5,
+      "typeCounts": {
+        "courses": 5
+      },
+      "slug": "kazakh"
+    },
+    {
+      "name": "Slovak",
+      "count": 5,
+      "typeCounts": {
+        "books": 5
+      },
+      "slug": "slovak"
+    },
+    {
+      "name": "Azerbaijani",
+      "count": 4,
+      "typeCounts": {
+        "books": 4
+      },
+      "slug": "azerbaijani"
+    },
+    {
+      "name": "Latvian",
+      "count": 4,
+      "typeCounts": {
+        "books": 4
+      },
+      "slug": "latvian"
+    },
+    {
+      "name": "Catalan",
+      "count": 3,
+      "typeCounts": {
+        "books": 3
+      },
+      "slug": "catalan"
+    },
+    {
+      "name": "Chinese (Traditional)",
+      "count": 3,
+      "typeCounts": {
+        "courses": 3
+      },
+      "slug": "chinese-traditional"
+    },
+    {
+      "name": "Armenian",
+      "count": 1,
+      "typeCounts": {
+        "books": 1
+      },
+      "slug": "armenian"
+    },
+    {
+      "name": "Norwegian",
+      "count": 1,
+      "typeCounts": {
+        "courses": 1
+      },
+      "slug": "norwegian"
+    },
+    {
+      "name": "Punjabi",
+      "count": 1,
+      "typeCounts": {
+        "courses": 1
+      },
+      "slug": "punjabi"
+    },
+    {
+      "name": "Slovenian",
+      "count": 1,
+      "typeCounts": {
+        "books": 1
+      },
+      "slug": "slovenian"
+    }
+  ]
 }
