@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "node scripts/parse-repo.js && astro dev",
     "build": "node scripts/parse-repo.js && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "parse": "node scripts/parse-repo.js",
-    "test": "node tests/bookmarks.test.mjs && node tests/catalog.test.mjs",
-    "verify": "node scripts/verify-build.mjs"
+    "test": "node tests/bookmarks.test.mjs && node tests/catalog.test.mjs && node tests/parser.test.mjs && node tests/catalogData.test.mjs && node tests/searchRanking.test.mjs",
+    "verify": "node scripts/verify-build.mjs",
+    "e2e": "node scripts/e2e-browser.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.1",
