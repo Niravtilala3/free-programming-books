@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SearchWrapper from '../../components/SearchWrapper.astro';
+import ResourceCatalog from '../../components/ResourceCatalog';
+import catalog from '../../data/catalog.json';
+import meta from '../../data/meta.json';
+import { filterAndSortItems } from '../../utils/catalogFilters';
+
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+
+export function getStaticPaths() {
+  const groupName = (name: string) => (name.startsWith('English') ? 'English' : name);
+  const all = catalog as any[];
+  const byLanguage = new Map<string, any[]>();
+  for (const item of all) {
+    const group = groupName(item.langName || 'English');
+    if (!byLanguage.has(group)) byLanguage.set(group, []);
+    byLanguage.get(group)!.push(item);
+  }
+  const languages = ((meta as any).languages || []) as Array<{
+    name: string;
+    slug: string;
+    count: number;
+    typeCounts: Record<string, number>;
+  }>;
+  return languages.map((language) => ({
+    params: { slug: language.slug },
+    props: { language, items: byLanguage.get(language.name) || [] },
+  }));
+}
+
+const { language, items } = Astro.props as {
+  language: { name: string; slug: string; count: number; typeCounts: Record<string, number> };
+  items: any[];
+};
+
+const sortedItems = filterAndSortItems(items, { sortBy: 'title-asc' });
+const initialItems = sortedItems.slice(0, 24);
+const initialComplete = sortedItems.length <= 24;
+
+const categories = [...new Set(items.map((item) => item.category).filter(Boolean))].sort((a, b) =>
+  collator.compare(a, b)
+);
+
+const typeLabels: Array<[string, string, string]> = [
+  ['books', 'books', 'tone-accent'],
+  ['courses', 'courses', 'tone-cyan'],
+  ['casts', 'podcasts', 'tone-purple'],
+  ['more', 'cheat sheets', 'tone-amber'],
+];
+const typeCounts = language.typeCounts || {};
+const breakdown = typeLabels
+  .filter(([type]) => typeCounts[type])
+  .map(([type, label]) => `${typeCounts[type].toLocaleString()} ${label}`);
+
+const description =
+  `Browse ${items.length.toLocaleString()} free ${language.name} programming resources` +
+  (breakdown.length ? ` — ${breakdown.join(', ')}` : '') +
+  '. Books, courses, podcasts and cheat sheets curated by the open-source community.';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const dataUrl = `/data/languages/${encodeURIComponent(language.slug)}.json`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Free ${language.name} Programming Resources`,
+    description,
+    url: canonical,
+    inLanguage: language.name === 'English' ? 'en' : undefined,
+    isPartOf: { '@type': 'WebSite', name: 'DevFreeBooks', url: site.href },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: sortedItems.slice(0, 10).map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.title,
+        url: item.url,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.href },
+      { '@type': 'ListItem', position: 2, name: 'Languages', item: new URL('/languages/', site).href },
+      { '@type': 'ListItem', position: 3, name: language.name, item: canonical },
+    ],
+  },
+];
+---
+
+<Layout title={`Free ${language.name} Programming Resources | DevFreeBooks`} description={description} jsonLd={jsonLd}>
+  <SearchWrapper />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4 text-sm text-ink-muted flex items-center gap-2 flex-wrap">
+      <a href="/" class="hover:text-accent transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/languages" class="hover:text-accent transition-colors">Languages</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink-soft" aria-current="page">{language.name}</span>
+    </nav>
+
+    <div class="mb-8 sm:mb-10">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink break-words">
+        Free <span class="gradient-text">{language.name}</span> Resources
+      </h1>
+      <p class="text-ink-muted mt-2">
+        {items.length.toLocaleString()} curated books, courses, podcasts and cheat sheets in {language.name}
+      </p>
+      {breakdown.length > 0 && (
+        <ul class="flex flex-wrap items-center gap-1.5 mt-3" aria-label="Resource types in this language">
+          {typeLabels
+            .filter(([type]) => typeCounts[type])
+            .map(([type, label, tone]) => (
+              <li class={`badge ${tone}`}>
+                {typeCounts[type].toLocaleString()} {label}
+              </li>
+            ))}
+        </ul>
+      )}
+    </div>
+
+    <ResourceCatalog
+      client:load
+      type="all"
+      initialItems={initialItems}
+      categories={categories}
+      languages={[language.name]}
+      totalCount={items.length}
+      dataUrl={dataUrl}
+      initialComplete={initialComplete}
+      hideLanguageFilter
+    />
+  </section>
+</Layout>

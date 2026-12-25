@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SearchWrapper from '../components/SearchWrapper.astro';
+---
+
+<Layout
+  title="Page Not Found | DevFreeBooks"
+  description="The page you were looking for could not be found. Explore thousands of free programming books, courses, podcasts and cheat sheets instead."
+  noindex
+>
+  <SearchWrapper />
+
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+    <p class="text-7xl sm:text-8xl font-black gradient-text leading-none mb-4">404</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mb-3">
+      This page is off the shelf
+    </h1>
+    <p class="text-ink-muted text-lg mb-8 max-w-lg mx-auto">
+      The link may be outdated or mistyped. Try searching the catalog, or jump back into one of the collections below.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-10">
+      <a href="/books" class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-slate-950 font-bold rounded-xl hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20">
+        📚 Browse Books
+      </a>
+      <a href="/courses" class="inline-flex items-center gap-2 px-5 py-2.5 bg-field/70 text-ink font-semibold rounded-xl border border-line/70 hover:bg-surface-2 transition-colors">
+        🎓 Browse Courses
+      </a>
+      <a href="/" class="inline-flex items-center gap-2 px-5 py-2.5 bg-field/70 text-ink font-semibold rounded-xl border border-line/70 hover:bg-surface-2 transition-colors">
+        🏠 Back Home
+      </a>
+    </div>
+
+    <button
+      id="hero-search"
+      type="button"
+      aria-label="Open search to explore all resources"
+      aria-haspopup="dialog"
+      class="w-full max-w-lg mx-auto flex items-center gap-3 px-5 py-4 rounded-2xl bg-surface/80 border border-line/70 hover:border-accent/50 text-left transition-colors group"
+    >
+      <svg class="w-5 h-5 text-accent flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span class="text-ink-faint text-base flex-1 truncate">Search 10,000+ free resources...</span>
+      <kbd class="hidden sm:inline-flex px-2.5 py-1 text-xs font-mono bg-surface-2 text-ink-muted border border-line/70 rounded-lg">⌘K</kbd>
+    </button>
+  </section>
+</Layout>
